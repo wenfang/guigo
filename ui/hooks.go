@@ -3,11 +3,11 @@ package ui
 import (
 	"runtime"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // What a widget made outside this package needs of the engine beyond

@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestSelectableTextSelecting checks Selecting on a Selectable text

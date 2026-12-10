@@ -7,7 +7,7 @@ import (
 	"math"
 	"weak"
 
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // weakImage returns a function returning img while something else keeps

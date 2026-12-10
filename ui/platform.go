@@ -2,7 +2,7 @@ package ui
 
 import (
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
+	"github.com/wenfang/guigo/platform/surface"
 )
 
 // What connects native UI to its window and the platform beyond drawing

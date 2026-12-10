@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TextInputActive and TextCaret tell what the window tells the system of

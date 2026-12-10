@@ -4,9 +4,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/wenfang/guigo/style"
-	sa "github.com/wenfang/guigo/styleattr"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/style"
+	sa "github.com/wenfang/guigo/ui/style/styleattr"
+	"github.com/wenfang/guigo/ui/render/text"
 	"github.com/wenfang/guigo/ui"
 )
 

@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A gradient is a value, as before 1.0: the one value fills an element

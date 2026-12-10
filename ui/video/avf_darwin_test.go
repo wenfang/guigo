@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/media"
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/platform/media"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 // TestFailedStays checks that a video AVFoundation gives no picture for

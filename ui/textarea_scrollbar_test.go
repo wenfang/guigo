@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestTextAreaScrollbarDrag drags the thumb of a long text area's scroll

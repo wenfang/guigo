@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A selection stays drawn while the context menu drawn in the window,

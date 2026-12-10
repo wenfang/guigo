@@ -1,7 +1,7 @@
 package main
 
 import (
-	s "github.com/wenfang/guigo/style"
+	s "github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 )
 

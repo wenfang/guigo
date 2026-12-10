@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestTextAreaKeepsViewOnAppText checks that a text the app sets, as a

@@ -5,8 +5,8 @@ import (
 	"image"
 	"time"
 
-	"github.com/wenfang/guigo/raster"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // Elements drag what they stand for out of themselves once the pointer

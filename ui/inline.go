@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // The elements inside a RichText other than its runs each stand in its

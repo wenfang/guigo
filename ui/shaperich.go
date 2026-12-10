@@ -4,8 +4,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // The geometry of text laid out by ShapeText and ShapeRichText, for a

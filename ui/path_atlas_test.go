@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/raster"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/text"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // drawing is a white window of w×h DIPs that draw paints, and the

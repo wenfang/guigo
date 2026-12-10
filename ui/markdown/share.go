@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // sharing are the views with Options.ShareSelection made outside any

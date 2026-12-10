@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Keys typed while an input method composes in the focus are its own, as

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestRecorderSize makes frames of the size asked for, whatever the

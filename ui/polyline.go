@@ -3,8 +3,8 @@ package ui
 import (
 	"math"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // StrokePolyline draws a line through points in DIPs, width DIPs wide,

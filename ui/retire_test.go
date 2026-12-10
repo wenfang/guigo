@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Taking a subtree out runs the cleanups of what is in it, as a row

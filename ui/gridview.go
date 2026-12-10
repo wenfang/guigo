@@ -3,8 +3,8 @@ package ui
 import (
 	"math"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // gridChunk is a row of a GridView: the items from start, cols of them,

@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	sty "github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 var fzAlign = map[string]sty.Alignment{

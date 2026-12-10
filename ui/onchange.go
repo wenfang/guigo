@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/reactive"
+import "github.com/wenfang/guigo/ui/state/reactive"
 
 // OnChange runs fn after the user changes the value the element edits: a
 // check box or a switch turned, a text typed, a slider moved, an option

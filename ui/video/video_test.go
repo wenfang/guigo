@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 // rgb.mp4 is 1.2 s of H.264 at 10 fps, 64×48, and silent AAC: 0.4 s red,

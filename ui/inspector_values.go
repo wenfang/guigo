@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/wenfang/guigo/gamut"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style/gamut"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // The values of a Style's fields as the inspector writes them, in Go, and

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // Animated values: numbers that move to their targets frame by frame, on

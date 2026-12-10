@@ -16,9 +16,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 func picture(t *testing.T, w, h int) []byte {

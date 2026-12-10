@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // listWheelView is a list of 100 rows 40 high in a window 200 by 100.

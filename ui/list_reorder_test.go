@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // reorderTester shows a list of the letters a to f, reordered by

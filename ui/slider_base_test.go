@@ -5,7 +5,7 @@ import (
 
 	"github.com/wenfang/guigo/platform"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A vertical SliderBase goes up from lo at the bottom: a press sets the

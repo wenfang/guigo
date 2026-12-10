@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Resolve returns c as the theme shows it: a color of style.Palette, or one

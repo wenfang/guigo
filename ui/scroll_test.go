@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Pre-1.0's tests of ScrollState and ScrollIntoView (ui/scroll_test.go

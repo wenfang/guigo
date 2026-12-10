@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // runsOf describes the runs of a text: their text, marked with what they

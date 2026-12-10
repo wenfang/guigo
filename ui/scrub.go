@@ -3,8 +3,8 @@ package ui
 import (
 	"math"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // ScrubOptions are how dragging an element changes a number (Scrub).

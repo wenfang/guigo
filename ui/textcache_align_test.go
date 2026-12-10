@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A text of one line measured at no width first, as a grid's

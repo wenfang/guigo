@@ -4,9 +4,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/text"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestTextInputBidiSelection selects with Shift and the arrows from the

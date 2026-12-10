@@ -3,7 +3,7 @@ package ui
 import (
 	"time"
 
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // What a drawing that moves needs of the painter: the frame's time, a

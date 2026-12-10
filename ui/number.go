@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/i18n/l10n"
 )
 
 // stepStyle is the look of the buttons stepping a number.

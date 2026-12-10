@@ -3,8 +3,8 @@ package shader
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/gpu/d3d11"
-	"github.com/wenfang/guigo/gpu/gputest"
+	"github.com/wenfang/guigo/ui/render/gpu/d3d11"
+	"github.com/wenfang/guigo/ui/render/gpu/gputest"
 )
 
 // TestDirect3D checks that Direct3D 11 draws a shader, its uniforms and

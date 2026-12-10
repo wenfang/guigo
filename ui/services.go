@@ -4,7 +4,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // After runs fn on the main thread once d has passed, as an event handler

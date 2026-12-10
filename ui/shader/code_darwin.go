@@ -1,11 +1,11 @@
 package shader
 
 import (
-	"github.com/wenfang/guigo/gpu/metal"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/shader"
-	"github.com/wenfang/guigo/shaderir"
-	"github.com/wenfang/guigo/shaderir/msl"
+	"github.com/wenfang/guigo/ui/render/gpu/metal"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/shader"
+	"github.com/wenfang/guigo/ui/render/shaderir"
+	"github.com/wenfang/guigo/ui/render/shaderir/msl"
 )
 
 // code gives fx p's code for the Metal renderer, and returns where the

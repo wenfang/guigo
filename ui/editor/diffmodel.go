@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/wenfang/guigo/diff"
-	"github.com/wenfang/guigo/rope"
+	"github.com/wenfang/guigo/ui/state/diff"
+	"github.com/wenfang/guigo/ui/state/rope"
 )
 
 // diffModel keeps the hunks between the lines of two buffers, old and

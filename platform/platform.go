@@ -13,7 +13,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // ErrDownloadCanceled is the cause a download the app canceled ends with;

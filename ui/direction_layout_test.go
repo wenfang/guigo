@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // fixedBox makes a w×h box named label that does not shrink.

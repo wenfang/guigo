@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // hsva is a color as its hue, from 0 to 360, saturation, value and alpha,

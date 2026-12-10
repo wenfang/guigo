@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // A row whose button shows while the pointer is over it: deleting the

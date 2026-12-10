@@ -5,7 +5,7 @@ import (
 	"image"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // placeholderTest is the view of the placeholder color tests: a target

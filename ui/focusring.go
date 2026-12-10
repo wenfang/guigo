@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/style"
-	sa "github.com/wenfang/guigo/styleattr"
+	"github.com/wenfang/guigo/ui/style"
+	sa "github.com/wenfang/guigo/ui/style/styleattr"
 )
 
 // ringOpts is how an element's focus ring shows, where the element

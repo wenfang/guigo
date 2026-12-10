@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Reorder lets the user drag rows to another place in the list: the rows

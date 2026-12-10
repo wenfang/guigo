@@ -5,7 +5,7 @@ import (
 	"runtime/debug"
 	"slices"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // PanicError is the error an Errored's fallback gets for a panic, and an

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // The tests of transitions from before 1.0 (docs/rfc/pre-1.0-tests/motion.md).

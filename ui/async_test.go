@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 // fetchCall is a fetch an Async started, which the test answers.

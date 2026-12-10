@@ -7,8 +7,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/wait"
+	sty "github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 // inTurn counts the parallel tests below using the graph: one at a time.

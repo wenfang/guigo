@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // proseTester builds an EditorBase of doc, 10 DIPs an em in theme th,

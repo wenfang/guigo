@@ -12,7 +12,7 @@ import (
 	"testing"
 	"weak"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // stripedImage returns a w×h image of vertical stripes, black and white,

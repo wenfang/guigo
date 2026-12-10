@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // layoutOnly forces a full relayout from root at (w, h) without painting.

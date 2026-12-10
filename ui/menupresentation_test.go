@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // drawingMenus is view in a window that draws its menus (PopoverMenus).

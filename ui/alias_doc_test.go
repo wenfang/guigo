@@ -16,17 +16,23 @@ import (
 // which its users could not look up in an internal package.
 func TestAliasesListTheirMethods(t *testing.T) {
 	ui := parseDir(t, ".")
-	imports := map[string]string{} // the name of an internal package in ui → its directory
+	imports := map[string]string{} // the name of a package of Guigo in ui → its directory
 	for _, f := range ui {
 		for _, im := range f.Imports {
 			p := strings.Trim(im.Path.Value, `"`)
-			if rest, ok := strings.CutPrefix(p, "github.com/wenfang/guigo/internal/"); ok {
-				name := filepath.Base(p)
-				if im.Name != nil {
-					name = im.Name.Name
-				}
-				imports[name] = filepath.Join("..", "internal", rest)
+			var dir string
+			if rest, ok := strings.CutPrefix(p, "github.com/wenfang/guigo/ui/"); ok {
+				dir = rest
+			} else if rest, ok := strings.CutPrefix(p, "github.com/wenfang/guigo/platform"); ok {
+				dir = filepath.Join("..", "platform", rest)
+			} else {
+				continue
 			}
+			name := filepath.Base(p)
+			if im.Name != nil {
+				name = im.Name.Name
+			}
+			imports[name] = dir
 		}
 	}
 	methods := map[string]map[string][]string{} // directory → type → its exported methods

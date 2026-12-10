@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // The tests below, from before 1.0, lay out what Chrome lays out alike:

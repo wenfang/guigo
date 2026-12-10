@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // accessOf returns what assistive technology reads of the element of

@@ -4,7 +4,7 @@ import (
 	"math"
 
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
+	"github.com/wenfang/guigo/platform/surface"
 )
 
 // fitContent is what a window that takes the size of its page's content

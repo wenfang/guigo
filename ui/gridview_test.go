@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // The app takes items chosen away: Shift with the keys or a click goes on

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // inspected returns a tester of view whose window has an inspector, as a

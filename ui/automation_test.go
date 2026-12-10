@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
+	"github.com/wenfang/guigo/platform/surface"
 )
 
 // automationFixture is a view with what plugins/automation drives: a

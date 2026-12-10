@@ -5,7 +5,7 @@ boxes Guigo laid out before 1.0, at commit 53e31139c. To record them again:
 
 ```sh
 git worktree add --detach /tmp/prev 53e31139c
-cp guigo/text/fixed.go /tmp/prev/internal/text/
+cp guigo/ui/render/text/fixed.go /tmp/prev/internal/text/
 cp guigo/ui/layout_fuzz_spec_test.go guigo/ui/testdata/layoutfuzz-record/record_test.go /tmp/prev/ui/
 git -C /tmp/prev apply "$PWD/guigo/ui/testdata/layoutfuzz-record/tester_text.patch"
 cd /tmp/prev/ui

@@ -3,7 +3,7 @@ package ui
 import (
 	"errors"
 
-	"github.com/wenfang/guigo/gpu/d3d11"
+	"github.com/wenfang/guigo/ui/render/gpu/d3d11"
 	"github.com/wenfang/guigo/platform"
 )
 

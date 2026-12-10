@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // One physical side of Padding and Margin set over the others moves the

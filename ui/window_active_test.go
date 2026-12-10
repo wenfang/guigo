@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestWindowActiveFadesAccent checks that the built-in widgets fade their

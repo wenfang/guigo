@@ -11,7 +11,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/wenfang/guigo/i18nlink"
+	"github.com/wenfang/guigo/i18n/link"
 )
 
 // A Catalog holds the messages of an app, or of a library, in the

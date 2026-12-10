@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
+	"github.com/wenfang/guigo/platform/surface"
 )
 
 // TitleBarStyle selects how the title bar of a framed window looks.

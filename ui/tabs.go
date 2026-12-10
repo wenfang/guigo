@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // choiceLooks are the looks of tabs and segmented controls, under the

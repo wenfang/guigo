@@ -3,7 +3,7 @@
 package app
 
 import (
-	"github.com/wenfang/guigo/internal/linux"
+	"github.com/wenfang/guigo/app/internal/linux"
 	"github.com/wenfang/guigo/platform"
 )
 

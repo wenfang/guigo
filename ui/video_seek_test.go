@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/media"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/platform/media"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 // TestVideoRate checks that a video plays as fast as its rate says,

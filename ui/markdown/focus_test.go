@@ -3,7 +3,7 @@ package markdown
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 )
 

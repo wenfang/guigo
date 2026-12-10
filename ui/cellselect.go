@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A CellsStyle paints the block of cells a Table chooses (CellSelect),

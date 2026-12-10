@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // fitTester tests view in a window that takes its content's size, between

@@ -7,11 +7,11 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/gpu"
-	"github.com/wenfang/guigo/raster"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/shader"
-	"github.com/wenfang/guigo/shaderir"
+	"github.com/wenfang/guigo/ui/render/gpu"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/shader"
+	"github.com/wenfang/guigo/ui/render/shaderir"
 )
 
 // testSource reads two images, one exactly and one sampled, and uniforms

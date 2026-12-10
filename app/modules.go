@@ -17,9 +17,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/wenfang/guigo/internal/accelerator"
+	"github.com/wenfang/guigo/app/internal/accelerator"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 var errLoopStopped = errors.New("guigo: the event loop has stopped")

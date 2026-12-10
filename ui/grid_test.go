@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 func nearF(a, b float32) bool { return a-b < 0.01 && b-a < 0.01 }

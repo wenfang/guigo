@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Line backgrounds fill the rows of their lines across the text, not the

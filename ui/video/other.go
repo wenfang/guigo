@@ -2,6 +2,6 @@
 
 package video
 
-import "github.com/wenfang/guigo/media"
+import "github.com/wenfang/guigo/platform/media"
 
 func newEngine(source) (media.Engine, error) { return nil, ErrUnsupported }

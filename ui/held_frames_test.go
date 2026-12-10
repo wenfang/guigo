@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
+	"github.com/wenfang/guigo/platform/surface"
 )
 
 // heldSurface is a surface that can be out of sight, counting the frames

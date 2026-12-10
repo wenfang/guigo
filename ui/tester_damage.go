@@ -6,9 +6,9 @@ import (
 	"reflect"
 	"slices"
 
-	"github.com/wenfang/guigo/gpu"
-	"github.com/wenfang/guigo/raster"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/gpu"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // checkDamage, with GUIGO_CHECK_DAMAGE=1, has every Tester draw each frame

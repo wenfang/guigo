@@ -5,8 +5,8 @@ import (
 	"image"
 	"log"
 
-	"github.com/wenfang/guigo/raster"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // Paths the mask atlas has no room for. The atlas holds at most

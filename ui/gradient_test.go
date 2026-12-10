@@ -5,7 +5,7 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A path filled with a linear gradient shows its first color at the start

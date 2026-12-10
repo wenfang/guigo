@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // luma is how light c is, 0 to 255.

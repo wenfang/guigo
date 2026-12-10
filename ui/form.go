@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/platform"
 )
 

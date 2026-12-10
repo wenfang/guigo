@@ -10,8 +10,8 @@ import (
 
 	"github.com/wenfang/guigo/i18n"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/surface"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // Content is what a window shows in place of a web page: a user interface

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Lines makes a text area as high as its text, from its least lines up

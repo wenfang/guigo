@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // baselineAt returns how far below the window's top el's first baseline

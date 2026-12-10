@@ -5,8 +5,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Shared elements (Transition.Match): an element with a Match appearing

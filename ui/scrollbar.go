@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/style"
+import "github.com/wenfang/guigo/ui/style"
 
 // Scrollbar is the scroll bar of a view that scrolls itself rather than
 // through a scroll container, as a code editor or a terminal does, laid

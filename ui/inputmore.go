@@ -4,9 +4,9 @@ import (
 	"errors"
 	"slices"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // inputExt is what fewer elements do with input than every element does:

@@ -59,7 +59,7 @@ non-virtualized rows (each a bound label and a button) inside a
 | Pointer crosses rows | 0.27 ms | **0.10 ms** (0 bindings, 7 nodes painted) |
 | Mounting 3,000 rows, first frame | — | **9.3 ms** (7.5 KB a row) |
 
-In the reactive core alone (`guigo/reactive`, Apple M5, 3,000 rows):
+In the reactive core alone (`guigo/ui/state/reactive`, Apple M5, 3,000 rows):
 updating one bound label runs 1 binding in ~30 ns with 0 allocations,
 moving a selection through `ui.NewSelector` runs 2 bindings in ~240 ns,
 and mounting and disposing rows costs ~110 ns and 5 allocations per row.

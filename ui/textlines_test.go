@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestTextLines (pre-1.0's, ui/textlines_test.go at 53e31139c):

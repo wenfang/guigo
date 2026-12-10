@@ -1,7 +1,7 @@
 package richtext
 
 import (
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Theme is how the editor's text looks: its colors, the font of code, the

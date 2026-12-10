@@ -4,8 +4,8 @@ import (
 	"encoding/binary"
 	"fmt"
 
-	"github.com/wenfang/guigo/media"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/platform/media"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // A YUVImage is a picture in Y′CbCr with its chroma at half the size both

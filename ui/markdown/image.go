@@ -7,10 +7,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 	"github.com/wenfang/guigo/ui/markdown/parser"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/i18n/l10n"
 )
 
 // imageEntry is an image loading or loaded, and the views waiting for it.

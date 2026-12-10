@@ -5,7 +5,7 @@ import (
 
 	"github.com/wenfang/guigo/ui"
 	"github.com/wenfang/guigo/ui/markdown"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // What is copied from a Markdown view pastes into the editor with its

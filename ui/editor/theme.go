@@ -1,8 +1,8 @@
 package editor
 
 import (
-	"github.com/wenfang/guigo/gamut"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style/gamut"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 )
 

@@ -5,7 +5,7 @@ import (
 	"image"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // hoverControls is a view of controls that look at their hover as they

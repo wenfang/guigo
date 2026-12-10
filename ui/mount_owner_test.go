@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // A window mounted while a binding runs, as one whose first frame comes

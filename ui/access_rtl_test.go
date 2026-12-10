@@ -6,7 +6,7 @@ import (
 
 	"github.com/wenfang/guigo/platform"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // RoleNone leaves out a clickable element, but not its text; a Divider

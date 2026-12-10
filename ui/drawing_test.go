@@ -6,8 +6,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 var (

@@ -8,7 +8,7 @@ import (
 
 	"github.com/wenfang/guigo/ui"
 	"github.com/wenfang/guigo/platform"
-	_ "github.com/wenfang/guigo/locales/zh-Hans"
+	_ "github.com/wenfang/guigo/i18n/locales/zh-Hans"
 )
 
 func TestRanking(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // The Format menu's commands format the selection, as the menu bar sends

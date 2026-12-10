@@ -4,8 +4,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // setScroll scrolls a text area's text to y, kept as the paragraph at the

@@ -4,11 +4,11 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/wenfang/guigo/style"
-	accel "github.com/wenfang/guigo/accelerator"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/ui/style"
+	accel "github.com/wenfang/guigo/ui/accelerator"
+	"github.com/wenfang/guigo/i18n/l10n"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
+	"github.com/wenfang/guigo/platform/surface"
 )
 
 // KeyShortcut is a key with modifiers, as the user sets one in a

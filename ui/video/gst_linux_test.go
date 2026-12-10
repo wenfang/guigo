@@ -15,10 +15,10 @@ import (
 
 	"github.com/ebitengine/purego"
 
-	"github.com/wenfang/guigo/media"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/platform/media"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 // rgb.webm is rgb.mp4 in WebM, VP9 with Opus, a keyframe at each colour,

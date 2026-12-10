@@ -4,7 +4,7 @@ import (
 	"image"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // The copy of an element dragged inside a Themed takes the Themed's

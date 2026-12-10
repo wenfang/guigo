@@ -3,9 +3,9 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/text"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestShapedLineHeight spaces the lines of shaped text as the style's

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // gridOf shows n items, "Item i", in a grid view of cells at least 100

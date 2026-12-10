@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/wenfang/guigo/internal/keepstate"
+	"github.com/wenfang/guigo/app/internal/keepstate"
 	"github.com/wenfang/guigo/platform"
 )
 

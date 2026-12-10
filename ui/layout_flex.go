@@ -1,9 +1,9 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/gridlayout"
-	"github.com/wenfang/guigo/style"
-	sa "github.com/wenfang/guigo/styleattr"
+	"github.com/wenfang/guigo/ui/style/gridlayout"
+	"github.com/wenfang/guigo/ui/style"
+	sa "github.com/wenfang/guigo/ui/style/styleattr"
 )
 
 // The flex layout is CSS flexbox with box-sizing: border-box, as Guigo

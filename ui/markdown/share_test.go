@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // clipboardOf reads what the tester's clipboard holds as text, HTML and

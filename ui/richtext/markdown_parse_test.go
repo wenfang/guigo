@@ -8,7 +8,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // dump writes the paragraphs of t, their styles and runs, to compare.

@@ -5,8 +5,8 @@ import (
 	"image"
 	"testing"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // cacheCard is a card with a shadow, text, a gradient and a child beyond

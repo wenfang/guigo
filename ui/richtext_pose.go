@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // A run of a RichText with a Pose shows its words where the pose puts

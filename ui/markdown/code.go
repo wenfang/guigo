@@ -4,10 +4,10 @@ import (
 	"slices"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 	"github.com/wenfang/guigo/ui/syntax"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/i18n/l10n"
 )
 
 // CodeBlockView is a code block as Options.CodeBlock and Options.Code

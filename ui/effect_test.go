@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // layerSpy is an effect that draws nothing, and counts what it is asked

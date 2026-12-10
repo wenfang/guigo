@@ -6,8 +6,8 @@ import (
 	"math"
 	"slices"
 
-	"github.com/wenfang/guigo/raster"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // Mask is a layer of an element's mask (Element.Mask), as one image of

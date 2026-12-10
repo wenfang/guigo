@@ -5,7 +5,7 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // ObjectPosition places an Image's picture where Fit crops it or leaves

@@ -1,7 +1,7 @@
 package app
 
 import (
-	"github.com/wenfang/guigo/internal/l10n"
+	"github.com/wenfang/guigo/i18n/l10n"
 	"github.com/wenfang/guigo/platform"
 )
 

@@ -5,7 +5,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // Reveal is how Stream shows text as it comes: rather than in the bursts

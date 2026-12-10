@@ -13,9 +13,9 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/wenfang/guigo/gpu/d3d11/device"
-	"github.com/wenfang/guigo/media"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/gpu/d3d11/device"
+	"github.com/wenfang/guigo/platform/media"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // On Windows, Media Foundation plays the video: an IMFMediaEngine in

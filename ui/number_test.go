@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // inputIn returns the text input inside the element labeled s.

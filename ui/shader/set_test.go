@@ -4,8 +4,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/shaderir"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/shaderir"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Uniforms take numbers of any of Go's kinds, alone, in slices and in

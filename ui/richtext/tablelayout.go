@@ -7,7 +7,7 @@ import (
 	"unicode/utf8"
 	"unsafe"
 
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/text"
 	"github.com/wenfang/guigo/ui"
 )
 

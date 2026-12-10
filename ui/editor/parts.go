@@ -4,10 +4,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/i18n/l10n"
 )
 
 // The parts of an editor around its text: its find bar, its go to line

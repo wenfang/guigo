@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // firstGlyphAlpha returns the alpha of the first glyph the last frame

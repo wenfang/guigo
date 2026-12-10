@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // linesOf returns how many lines the text showing s is laid out on.

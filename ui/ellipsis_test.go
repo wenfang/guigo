@@ -5,7 +5,7 @@ import (
 	"image"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A text cut with an ellipsis that is given no room, or almost none,

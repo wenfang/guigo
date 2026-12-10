@@ -4,7 +4,7 @@ import (
 	"math"
 	"slices"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // The edge glow's colors, and how its stops move: every shuffleEvery

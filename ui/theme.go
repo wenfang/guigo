@@ -4,7 +4,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Theme holds the colors and metrics of a window. Styles name its colors

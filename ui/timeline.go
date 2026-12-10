@@ -3,7 +3,7 @@ package ui
 import (
 	"time"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // A Timeline plays several tweens along one playhead, so that motion that

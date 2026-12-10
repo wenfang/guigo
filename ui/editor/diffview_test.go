@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/diff"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/diff"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 // checkHunks checks that hunks turn old's lines into new's.

@@ -3,8 +3,8 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // An attribute of zero sets its property to zero, over a bundle and a

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // ParsePath reads SVG path data: absolute and relative commands, implicit

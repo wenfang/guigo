@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 func closeFloat(t *testing.T, got, want float32) {

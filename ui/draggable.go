@@ -4,8 +4,8 @@ import (
 	"math"
 	"time"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // DraggableOptions are how an element that the pointer drags moves

@@ -3,7 +3,7 @@ package ui
 import (
 	"time"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // dragSel is a drag over a list's rows choosing them (DragSelect): from

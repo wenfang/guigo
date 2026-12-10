@@ -1,6 +1,6 @@
 package shader
 
-import "github.com/wenfang/guigo/gpu/d3d11"
+import "github.com/wenfang/guigo/ui/render/gpu/d3d11"
 
 // WaitPrecompiles waits for the goroutines compiling shaders' code for
 // Direct3D and writing it to the disk cache, whose allocations

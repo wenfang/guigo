@@ -1,7 +1,7 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // An element's ink is the area within which it and what is inside it

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	sty "github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // lcNode is an element of a random tree: its kind, a choice for each of

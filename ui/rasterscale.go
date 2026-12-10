@@ -3,8 +3,8 @@ package ui
 import (
 	"math"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // Text and kept layers (Cache, an opacity's group) under a pose or a

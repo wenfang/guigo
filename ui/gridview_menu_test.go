@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A right-click on a cell between a change of the items and the next

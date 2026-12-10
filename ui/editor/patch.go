@@ -3,7 +3,7 @@ package editor
 import (
 	"errors"
 	"fmt"
-	"github.com/wenfang/guigo/diff"
+	"github.com/wenfang/guigo/ui/state/diff"
 	"strconv"
 	"strings"
 )

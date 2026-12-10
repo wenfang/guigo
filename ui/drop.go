@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // Elements take what is dropped on them: files dragged from other apps,

@@ -4,7 +4,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // changeSig is a signal a getter of Context reads, so that a binding, memo

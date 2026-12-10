@@ -7,7 +7,7 @@ import (
 	"slices"
 
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // DragOptions configures a native data source. See package transfer for

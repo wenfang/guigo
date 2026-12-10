@@ -5,9 +5,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/widecolor"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/style/widecolor"
 )
 
 // Colors outside the sRGB gamut (style.Oklch, style.P3) paint as their

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestFocusRingGeometry draws the ring of a focused button as the theme

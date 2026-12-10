@@ -4,10 +4,10 @@ import (
 	"math"
 	"sync/atomic"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	sa "github.com/wenfang/guigo/styleattr"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	sa "github.com/wenfang/guigo/ui/style/styleattr"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // textShadow is a shadow that text casts, as CSS's text-shadow, which

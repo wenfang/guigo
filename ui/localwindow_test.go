@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 func nearPoint(t *testing.T, what string, x, y, wx, wy float32) {

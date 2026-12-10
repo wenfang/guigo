@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
-	sa "github.com/wenfang/guigo/styleattr"
+	"github.com/wenfang/guigo/ui/style"
+	sa "github.com/wenfang/guigo/ui/style/styleattr"
 )
 
 // styledView is a box keyed "box" with a text inside, in a column that
@@ -233,7 +233,7 @@ func TestGoCallsAreElementMethods(t *testing.T) {
 // styleNames returns the exported names package style declares.
 func styleNames(t *testing.T) map[string]bool {
 	t.Helper()
-	files, err := filepath.Glob(filepath.Join("..", "style", "*.go"))
+	files, err := filepath.Glob(filepath.Join("style", "*.go"))
 	if err != nil || len(files) == 0 {
 		t.Fatalf("no sources of package style: %v", err)
 	}

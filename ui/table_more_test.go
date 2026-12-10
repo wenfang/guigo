@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Revealing a column scrolls the table as little as shows it in what the

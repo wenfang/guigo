@@ -6,7 +6,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestAnimatedPathShowsInEveryFrame draws another wave each frame: the

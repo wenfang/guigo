@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // Async is a value fetched off the main thread, as from a server, a

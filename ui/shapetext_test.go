@@ -3,8 +3,8 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // ShapeText lays a text out as a Text of the same style does, its letter

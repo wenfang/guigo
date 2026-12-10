@@ -28,7 +28,7 @@ import (
 	"time"
 
 	"github.com/wenfang/guigo/examples/internal/demo"
-	s "github.com/wenfang/guigo/style"
+	s "github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 	"github.com/wenfang/guigo/ui/video"
 )

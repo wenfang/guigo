@@ -5,7 +5,7 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // runBoxes returns the boxes of the words of run k of the RichText

@@ -3,12 +3,12 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/i18n/l10n"
 
 	// Guigo's own strings in the languages the tests show.
-	_ "github.com/wenfang/guigo/locales/ja"
-	_ "github.com/wenfang/guigo/locales/zh-Hans"
-	_ "github.com/wenfang/guigo/locales/zh-Hant"
+	_ "github.com/wenfang/guigo/i18n/locales/ja"
+	_ "github.com/wenfang/guigo/i18n/locales/zh-Hans"
+	_ "github.com/wenfang/guigo/i18n/locales/zh-Hant"
 )
 
 // TestControlsSayTheLanguage checks that the controls say Guigo's own

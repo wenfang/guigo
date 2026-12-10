@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/wenfang/guigo/shaderir"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/shaderir"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Uniform is a uniform variable of a shader, found by its name once

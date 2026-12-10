@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 func TestSplitSource(t *testing.T) {

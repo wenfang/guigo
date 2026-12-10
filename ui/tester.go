@@ -9,14 +9,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/wenfang/guigo/raster"
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
-	"github.com/wenfang/guigo/i18nlink"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
+	"github.com/wenfang/guigo/i18n/link"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // Tester runs a view without a window, for tests: it lays out and paints
@@ -305,7 +305,7 @@ func reportOwnedWrite() {
 
 // untrackedAt returns where the app read a signal outside any binding, or
 // wrote one where writes are reported:
-// the first caller outside guigo/reactive and package ui, or in the
+// the first caller outside guigo/ui/state/reactive and package ui, or in the
 // tests of package ui.
 func untrackedAt() string {
 	pcs := make([]uintptr, 16)
@@ -313,7 +313,7 @@ func untrackedAt() string {
 	frames := runtime.CallersFrames(pcs[:n])
 	for {
 		f, more := frames.Next()
-		if !strings.Contains(f.Function, "guigo/reactive.") && (!strings.Contains(f.Function, "guigo/ui.") || strings.HasSuffix(f.File, "_test.go")) {
+		if !strings.Contains(f.Function, "guigo/ui/state/reactive.") && (!strings.Contains(f.Function, "guigo/ui.") || strings.HasSuffix(f.File, "_test.go")) {
 			return fmt.Sprintf("%s:%d", f.File, f.Line)
 		}
 		if !more {

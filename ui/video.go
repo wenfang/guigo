@@ -11,9 +11,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/wenfang/guigo/media"
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/platform/media"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // A VideoDecoder decodes a video's frames one after another, for a

@@ -4,7 +4,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // The Edit menu's Paste, which takes Cmd+V on macOS before the window

@@ -6,10 +6,10 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/i18n"
-	"github.com/wenfang/guigo/i18nlink"
+	"github.com/wenfang/guigo/i18n/link"
 )
 
 // translatedApp has the Testers of the test follow the app's language as

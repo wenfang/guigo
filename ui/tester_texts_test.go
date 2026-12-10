@@ -8,10 +8,10 @@ import (
 	"testing"
 	"weak"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
-	"github.com/wenfang/guigo/i18nlink"
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
+	"github.com/wenfang/guigo/i18n/link"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 // testerTextsMade returns how many text systems Testers made so far.

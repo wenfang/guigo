@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // An item with an automatic margin along the main axis takes the room

@@ -10,7 +10,7 @@ import (
 	"golang.org/x/image/bmp"
 	_ "golang.org/x/image/webp"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestDecodeBitmapOfWebPAndBMP decodes a WebP and a BMP, as an app that

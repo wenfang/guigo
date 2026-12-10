@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/media"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/platform/media"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 var (

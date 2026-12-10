@@ -9,7 +9,7 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // Keep malformed dimensions from turning a thumbnail request into an

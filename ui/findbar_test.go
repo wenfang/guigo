@@ -6,7 +6,7 @@ import (
 
 	"github.com/wenfang/guigo/platform"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 func TestFindBar(t *testing.T) {

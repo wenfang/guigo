@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // lastRowEnd returns where the last row of a list ends, and whether it is

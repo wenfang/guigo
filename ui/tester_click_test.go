@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // abs places an element at (left, top), w×h, over what is in its parent.

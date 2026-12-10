@@ -5,7 +5,7 @@ import (
 	"runtime"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/platform"
 )
 

@@ -3,8 +3,8 @@ package shader
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/gpu/gputest"
-	"github.com/wenfang/guigo/gpu/metal"
+	"github.com/wenfang/guigo/ui/render/gpu/gputest"
+	"github.com/wenfang/guigo/ui/render/gpu/metal"
 )
 
 // TestMetal checks that Metal draws a shader, its uniforms and its

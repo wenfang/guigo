@@ -9,9 +9,9 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // The TextRanges tests are pre-1.0's (ui/editor_layout_spans_test.go,

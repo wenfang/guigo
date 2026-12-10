@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/scene"
+import "github.com/wenfang/guigo/ui/render/scene"
 
 // Opacity fades an element and what is inside it as one group, as CSS's
 // opacity does (CSS Color 4, Compositing and Blending's group opacity):

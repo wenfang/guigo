@@ -3,8 +3,8 @@ package ui
 import (
 	"errors"
 
-	"github.com/wenfang/guigo/gpu/gl"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/gpu/gl"
+	"github.com/wenfang/guigo/ui/render/scene"
 	"github.com/wenfang/guigo/platform"
 )
 

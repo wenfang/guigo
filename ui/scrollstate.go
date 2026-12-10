@@ -3,7 +3,7 @@ package ui
 import (
 	"math"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // ScrollState is where a scroll container shows its content, kept by the

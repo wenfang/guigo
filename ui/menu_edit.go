@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/l10n"
+import "github.com/wenfang/guigo/i18n/l10n"
 
 // EditItems adds the editing commands of the text the menu opened on, as
 // its own menu has them: the platform's text fields' for a text input

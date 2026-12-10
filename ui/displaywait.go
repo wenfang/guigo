@@ -3,7 +3,7 @@ package ui
 import (
 	"time"
 
-	"github.com/wenfang/guigo/pacing"
+	"github.com/wenfang/guigo/ui/pacing"
 	"github.com/wenfang/guigo/platform"
 )
 

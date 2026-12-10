@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Ported from before 1.0 (docs/rfc/pre-1.0-tests/motion.md): Trim keeps

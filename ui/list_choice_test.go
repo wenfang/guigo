@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // laStrings shows the items of a signal of strings as rows of 20 DIPs,

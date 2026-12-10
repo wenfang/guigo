@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"unsafe"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/styleattr"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/style/styleattr"
 )
 
 // The units of a resolved style (cstyle) are what package style's

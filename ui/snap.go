@@ -4,7 +4,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Scroll snapping: a scroll container that comes to rest at the places

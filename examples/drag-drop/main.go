@@ -19,8 +19,8 @@ import (
 	"strings"
 
 	example "github.com/wenfang/guigo/examples/internal/demo"
-	s "github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/transfer"
+	s "github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/platform/transfer"
 	"github.com/wenfang/guigo/ui"
 )
 

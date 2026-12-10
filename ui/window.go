@@ -5,12 +5,12 @@ import (
 	"os"
 	"time"
 
-	"github.com/wenfang/guigo/raster"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
+	"github.com/wenfang/guigo/platform/surface"
 )
 
 // Content is a user interface for a window, the value of

@@ -5,8 +5,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A virtual container makes only the rows in its view, and a few beyond

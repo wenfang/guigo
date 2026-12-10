@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/pacing"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/pacing"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/platform"
 )
 

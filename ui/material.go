@@ -1,9 +1,9 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Preferences are the desktop's settings that controls and materials

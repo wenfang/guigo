@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Tests of InView ported from before 1.0 (docs/rfc/pre-1.0-tests/motion.md).

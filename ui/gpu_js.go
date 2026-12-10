@@ -3,7 +3,7 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/gpu/gl"
+	"github.com/wenfang/guigo/ui/render/gpu/gl"
 	"github.com/wenfang/guigo/platform"
 )
 

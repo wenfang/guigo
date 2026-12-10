@@ -3,7 +3,7 @@ package main
 import (
 	"math"
 
-	s "github.com/wenfang/guigo/style"
+	s "github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 )
 

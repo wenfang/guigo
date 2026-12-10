@@ -4,8 +4,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // shapedWidth returns the width the text system lays element el's text

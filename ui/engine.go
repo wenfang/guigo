@@ -1,16 +1,16 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/gridlayout"
+	"github.com/wenfang/guigo/ui/style/gridlayout"
 	"os"
 	"runtime"
 	"strings"
 	"time"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 	"github.com/wenfang/guigo/platform"
 )
 

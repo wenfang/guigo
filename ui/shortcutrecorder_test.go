@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/i18n/l10n"
 	"github.com/wenfang/guigo/platform"
 )
 

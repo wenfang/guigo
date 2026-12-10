@@ -8,9 +8,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/raster"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // onGPULines has StrokePolyline draw as on a GPU, its segments as rounded

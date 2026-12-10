@@ -6,9 +6,9 @@ import (
 	"sort"
 	"unicode/utf8"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // TextRange styles runes Start up to End of a text input's text, as a

@@ -6,11 +6,11 @@ import (
 	"bytes"
 	"log"
 
-	"github.com/wenfang/guigo/gpu/vulkan"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/shader"
-	"github.com/wenfang/guigo/shaderir"
-	"github.com/wenfang/guigo/shaderir/spirv"
+	"github.com/wenfang/guigo/ui/render/gpu/vulkan"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/shader"
+	"github.com/wenfang/guigo/ui/render/shaderir"
+	"github.com/wenfang/guigo/ui/render/shaderir/spirv"
 )
 
 // code gives fx p's code for the Vulkan renderer, as an effect's: the

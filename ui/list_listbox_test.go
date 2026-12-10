@@ -5,7 +5,7 @@ import (
 
 	"github.com/wenfang/guigo/platform"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A list box built by hand: its options say which one is selected, and

@@ -4,8 +4,8 @@ import (
 	"math"
 	"slices"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/platform"
 )
 
@@ -23,7 +23,7 @@ const (
 // that row alone. It holds the rows chosen of a list whose user chooses
 // several (SelectMany), and the items open in a tree (Expanded).
 //
-// Its methods (go doc github.com/wenfang/guigo/internal/reactive.Set tells more):
+// Its methods (go doc github.com/wenfang/guigo/ui/state/reactive.Set tells more):
 //
 //	Has(k K) bool           whether k is in it, following that answer alone
 //	Keys() []K              its keys, in no order, following the whole set

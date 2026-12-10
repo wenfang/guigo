@@ -5,7 +5,7 @@ package ui
 import (
 	"errors"
 
-	"github.com/wenfang/guigo/gpu/vulkan"
+	"github.com/wenfang/guigo/ui/render/gpu/vulkan"
 	"github.com/wenfang/guigo/platform"
 )
 

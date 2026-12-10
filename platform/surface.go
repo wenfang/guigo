@@ -4,7 +4,7 @@ import (
 	"image"
 	"math"
 
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // FramePixels returns the size in device pixels of the frames of a

@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // laVaried is the height of row i of the tests of this file, rows of

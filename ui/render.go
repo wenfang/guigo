@@ -4,7 +4,7 @@ import (
 	"image"
 	"time"
 
-	"github.com/wenfang/guigo/raster"
+	"github.com/wenfang/guigo/ui/render/raster"
 )
 
 // Render draws a frame of view in a window of width×height DIPs at scale

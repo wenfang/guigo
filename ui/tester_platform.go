@@ -5,7 +5,7 @@ import (
 	"slices"
 
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // What a Tester's window does of the platform features (platform.go):

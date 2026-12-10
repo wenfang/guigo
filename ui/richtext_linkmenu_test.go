@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestLinkMenu: a link of a RichText opens its own context menu; the

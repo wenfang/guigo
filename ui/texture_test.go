@@ -5,11 +5,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/wenfang/guigo/imagesrc"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/texture"
+	"github.com/wenfang/guigo/platform/imagesrc"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/platform/texture"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // fakeTexture is a native module's texture, whose frames are solid

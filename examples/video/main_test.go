@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/media/mediatest"
+	"github.com/wenfang/guigo/platform/media/mediatest"
 	"github.com/wenfang/guigo/ui"
 	"github.com/wenfang/guigo/ui/video"
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 func TestMain(m *testing.M) { mediatest.Main(m) }

@@ -5,7 +5,7 @@ import (
 
 	"github.com/wenfang/guigo/platform"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // imeField is a text input of each kind, focused, with its value read

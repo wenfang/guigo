@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // streamingRow is a list of one row whose paragraph grows as tokens

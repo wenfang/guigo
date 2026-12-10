@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"strings"
 
-	s "github.com/wenfang/guigo/style"
+	s "github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 	"github.com/wenfang/guigo/ui/shader"
 )

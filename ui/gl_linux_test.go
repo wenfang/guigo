@@ -6,9 +6,9 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/wenfang/guigo/gpu/gl"
-	"github.com/wenfang/guigo/gpu/gputest"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/gpu/gl"
+	"github.com/wenfang/guigo/ui/render/gpu/gputest"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestNestedClipKeepsRoundedCornersGPU draws, with OpenGL, a rounded card

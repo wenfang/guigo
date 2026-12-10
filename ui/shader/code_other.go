@@ -3,8 +3,8 @@
 package shader
 
 import (
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/shaderir"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/shaderir"
 )
 
 // code gives fx p's code for the OpenGL and WebGL 2 renderer (glslCode).

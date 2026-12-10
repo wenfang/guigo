@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // showLayout shows the layout of the element keyed k, and returns it.

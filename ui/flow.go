@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"slices"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // group makes a group node: what Show, For and Dynamic make goes in it,

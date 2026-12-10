@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // flexBoxes lays out view in a window w×h and returns the boxes of the

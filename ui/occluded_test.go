@@ -4,9 +4,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/scene"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
+	"github.com/wenfang/guigo/platform/surface"
 )
 
 // occludedGPU is a GPU renderer that hears whether its window shows, as

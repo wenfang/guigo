@@ -4,8 +4,8 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // clipView is a white window with a red box of 100×60 at (20, 20), with

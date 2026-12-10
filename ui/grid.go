@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/gridlayout"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style/gridlayout"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A grid's layout (s.Columns and s.Rows) is package gridlayout's,

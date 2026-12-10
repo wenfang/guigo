@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Scrolling a container by the app, at once or smoothly.

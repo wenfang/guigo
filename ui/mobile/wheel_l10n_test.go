@@ -4,10 +4,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 	"github.com/wenfang/guigo/i18n"
-	_ "github.com/wenfang/guigo/locales/ja"
+	_ "github.com/wenfang/guigo/i18n/locales/ja"
 )
 
 // The wheels of a DatePicker and a TimePicker are named, for screen

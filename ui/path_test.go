@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/raster"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // renderView renders a view width×height DIPs at scale.

@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // liveRows is the frame-cost fixture: n rows, none virtualized, each a

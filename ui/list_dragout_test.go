@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestListDragRows drags rows out of a list onto a row inside it, onto

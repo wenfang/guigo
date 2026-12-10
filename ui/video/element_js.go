@@ -7,8 +7,8 @@ import (
 	"syscall/js"
 	"time"
 
-	"github.com/wenfang/guigo/media"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/platform/media"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // In browsers, a video element plays the video, not in the page: it

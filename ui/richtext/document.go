@@ -3,7 +3,7 @@ package richtext
 import (
 	"time"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // Document is what an Editor edits: a Text, its

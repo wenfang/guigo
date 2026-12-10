@@ -4,7 +4,7 @@ import (
 	"runtime"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // macOS's text fields take Emacs's keys.

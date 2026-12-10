@@ -5,8 +5,8 @@ import (
 	"math/rand/v2"
 	"time"
 
-	s "github.com/wenfang/guigo/style"
-	layout "github.com/wenfang/guigo/text"
+	s "github.com/wenfang/guigo/ui/style"
+	layout "github.com/wenfang/guigo/ui/render/text"
 	"github.com/wenfang/guigo/ui"
 )
 

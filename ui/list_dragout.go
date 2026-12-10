@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // DragRows lets the user drag rows out of the list, to drop them

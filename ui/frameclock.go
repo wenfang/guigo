@@ -4,7 +4,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // The window's frame clock, for what runs frame by frame: a FrameLoop

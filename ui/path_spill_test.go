@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // spillWires returns the i-th of the wires TestEveryPathDrawsWhenTheAtlasIsFull

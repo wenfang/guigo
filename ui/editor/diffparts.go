@@ -1,9 +1,9 @@
 package editor
 
 import (
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/i18n/l10n"
 )
 
 // The parts of a diff viewer around its lines, as Pierre's diffs render

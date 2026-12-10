@@ -5,10 +5,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
-	sa "github.com/wenfang/guigo/styleattr"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
+	sa "github.com/wenfang/guigo/ui/style/styleattr"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // Span is a run of text in a look of its own: of a Spans in a RichText,

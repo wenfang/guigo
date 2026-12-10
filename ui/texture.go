@@ -4,7 +4,7 @@ import (
 	"sync/atomic"
 	"weak"
 
-	"github.com/wenfang/guigo/imagesrc"
+	"github.com/wenfang/guigo/platform/imagesrc"
 )
 
 // The textures of native modules (*native.Texture, internal/texture) show

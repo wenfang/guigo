@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // The flexbox tests below lay out what Chrome lays out alike: the sizes

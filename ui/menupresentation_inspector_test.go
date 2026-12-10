@@ -5,7 +5,7 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestMenuPresentationInspectorFields: the inspector's fields keep the

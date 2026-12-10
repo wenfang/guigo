@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/scene"
-	sty "github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // An icon turned by its Pose paints turned.

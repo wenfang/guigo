@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/wenfang/guigo/i18n"
-	"github.com/wenfang/guigo/i18nlink"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/i18n/link"
+	"github.com/wenfang/guigo/i18n/l10n"
 	"github.com/wenfang/guigo/platform"
 )
 
@@ -352,7 +352,7 @@ func (a *Application) startLocale() {
 	langs := appLanguages(locales.languages)
 	locales.mu.Unlock()
 	for _, missing := range missingTranslations(langs, l10n.Languages, l10n.Catalog.Languages()) {
-		log.Printf("guigo: the app is written in %s, but MyGo's own strings are in English there: import _ \"github.com/wenfang/guigo/locales/%s\", as the code mygo generate writes for an app's catalogs does, or translate them with keys \"mygo.<key>\" in the app's catalog", missing[0], missing[1])
+		log.Printf("guigo: the app is written in %s, but MyGo's own strings are in English there: import _ \"github.com/wenfang/guigo/i18n/locales/%s\", as the code mygo generate writes for an app's catalogs does, or translate them with keys \"mygo.<key>\" in the app's catalog", missing[0], missing[1])
 	}
 }
 

@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/gpu/gputest"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/gpu/gputest"
+	"github.com/wenfang/guigo/ui/render/scene"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
+	"github.com/wenfang/guigo/platform/surface"
 )
 
 // dmabufSurface is GTK 4's surface for tests: it shows DMA-BUFs of the

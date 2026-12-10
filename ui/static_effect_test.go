@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A Watch whose compute returns early on a plain value before it reads a

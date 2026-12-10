@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // Margins keep room around an element in its parent's flow, and an

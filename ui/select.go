@@ -4,9 +4,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/i18n/l10n"
 )
 
 // readList returns the items of a ListValue as they are now.

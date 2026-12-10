@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
+	"github.com/wenfang/guigo/platform/surface"
 )
 
 // automate hands the window's content to plugins/automation, when the app

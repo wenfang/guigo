@@ -4,8 +4,8 @@ import (
 	"testing"
 
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/l10n"
-	_ "github.com/wenfang/guigo/locales/zh-Hans"
+	"github.com/wenfang/guigo/i18n/l10n"
+	_ "github.com/wenfang/guigo/i18n/locales/zh-Hans"
 )
 
 // The Edit menu's commands reach the focused editor, as the menu bar

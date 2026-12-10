@@ -4,7 +4,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // The padding of a button, above and below and on its sides.

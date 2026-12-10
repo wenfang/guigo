@@ -3,9 +3,9 @@ package ui
 import (
 	"unsafe"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
-	sa "github.com/wenfang/guigo/styleattr"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
+	sa "github.com/wenfang/guigo/ui/style/styleattr"
 )
 
 // Style gives the element style attributes (package style, imported as

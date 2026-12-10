@@ -5,7 +5,7 @@ import (
 	"slices"
 
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // ClipboardOptions configures a clipboard write: the lifetime of its

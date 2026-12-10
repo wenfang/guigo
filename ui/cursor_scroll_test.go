@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // A cursor set on a container shows over what is inside it, but where

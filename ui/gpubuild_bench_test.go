@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/gpu"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/gpu"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // BenchmarkTypeGrid600Build types into the input above 600 cells, and

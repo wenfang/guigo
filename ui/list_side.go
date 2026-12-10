@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/style"
+import "github.com/wenfang/guigo/ui/style"
 
 // sideScroll is how a virtual container whose rows are wider than its
 // view (RowWidth) scrolls them sideways: by its own offset, as it scrolls

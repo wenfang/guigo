@@ -1,15 +1,15 @@
 package editor
 
 import (
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 	"io"
 	"slices"
 	"strings"
 	"sync"
 	"time"
 
-	"github.com/wenfang/guigo/diff"
-	"github.com/wenfang/guigo/rope"
+	"github.com/wenfang/guigo/ui/state/diff"
+	"github.com/wenfang/guigo/ui/state/rope"
 )
 
 // Buffer is the text an editor edits, with its undo history and its

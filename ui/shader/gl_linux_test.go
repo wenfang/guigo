@@ -6,10 +6,10 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/wenfang/guigo/gpu/gl"
-	"github.com/wenfang/guigo/gpu/gputest"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/shaderir"
+	"github.com/wenfang/guigo/ui/render/gpu/gl"
+	"github.com/wenfang/guigo/ui/render/gpu/gputest"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/shaderir"
 )
 
 // Linux's windows draw with Vulkan; the GL renderer, of browsers and

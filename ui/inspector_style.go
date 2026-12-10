@@ -7,8 +7,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/wenfang/guigo/style"
-	sa "github.com/wenfang/guigo/styleattr"
+	"github.com/wenfang/guigo/ui/style"
+	sa "github.com/wenfang/guigo/ui/style/styleattr"
 )
 
 // styleField is a field of Style as the Styles tab shows and edits it:

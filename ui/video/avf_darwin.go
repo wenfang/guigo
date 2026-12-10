@@ -14,8 +14,8 @@ import (
 	"github.com/ebitengine/purego"
 	"github.com/ebitengine/purego/objc"
 
-	"github.com/wenfang/guigo/media"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/platform/media"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // On macOS, AVFoundation plays the video: an AVPlayer, which decodes in

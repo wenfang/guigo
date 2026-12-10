@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/style"
+import "github.com/wenfang/guigo/ui/style"
 
 // The order siblings paint and take the pointer in (s.ZIndex), and
 // sticky elements (Position Sticky), which paint above their siblings in

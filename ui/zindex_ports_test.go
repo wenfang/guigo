@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 // A cell growing as the pointer is over it paints over the cell after it,

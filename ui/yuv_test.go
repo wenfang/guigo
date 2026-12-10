@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/gpu/gputest"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/gpu/gputest"
+	"github.com/wenfang/guigo/ui/render/scene"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // yuvFrames returns a w×h picture of gputest's bars in NV12, and the same

@@ -4,7 +4,7 @@ import (
 	"image"
 	"testing"
 
-	"github.com/wenfang/guigo/raster"
+	"github.com/wenfang/guigo/ui/render/raster"
 )
 
 // TestKeptRunsDamageWhatChanged: the scenes a window paints tell what

@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // widestWordOf returns the width the text system lays element el's text

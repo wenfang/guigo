@@ -33,7 +33,7 @@ import (
 	"time"
 
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 )
 

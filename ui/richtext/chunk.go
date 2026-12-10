@@ -3,7 +3,7 @@ package richtext
 import (
 	"sort"
 
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // A paragraph of more than chunkRunes runes, as a log pasted whole or a

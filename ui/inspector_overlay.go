@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // What the inspector paints over the content, in a layer of its own that

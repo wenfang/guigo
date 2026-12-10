@@ -3,8 +3,8 @@ package ui
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // An element faded with what is inside it shows its children each faded

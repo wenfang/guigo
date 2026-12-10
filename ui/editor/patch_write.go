@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/wenfang/guigo/diff"
+	"github.com/wenfang/guigo/ui/state/diff"
 )
 
 // noNewline is the line a patch puts after the last line of a text that

@@ -1,11 +1,11 @@
 package ui
 
 import (
-	sa "github.com/wenfang/guigo/styleattr"
+	sa "github.com/wenfang/guigo/ui/style/styleattr"
 	"math"
 
-	"github.com/wenfang/guigo/gridlayout"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style/gridlayout"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // inf is an unbounded size.

@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/style"
+import "github.com/wenfang/guigo/ui/style"
 
 // ComboboxParts are the parts of a combobox without a look
 // (ComboboxBase): its Input, and its popup of options, which Popup makes

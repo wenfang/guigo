@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/wenfang/guigo/ui"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // sample is a text of every kind of paragraph and run.

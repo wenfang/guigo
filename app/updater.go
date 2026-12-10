@@ -25,8 +25,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/wenfang/guigo/internal/update"
-	"github.com/wenfang/guigo/netproxy"
+	"github.com/wenfang/guigo/app/internal/update"
+	"github.com/wenfang/guigo/app/netproxy"
 )
 
 // Set by `mygo build` with -ldflags -X when mygo.config.ts configures updates:

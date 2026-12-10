@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/styleattr"
+	"github.com/wenfang/guigo/ui/style/styleattr"
 )
 
 var update = flag.Bool("update", false, "write generated files again")
@@ -21,7 +21,7 @@ var update = flag.Bool("update", false, "write generated files again")
 func TestStyleUnits(t *testing.T) {
 	checkTargetLayout(t)
 	for _, f := range styleUnitsFiles() {
-		path := "../styleattr/" + f.name
+		path := "style/styleattr/" + f.name
 		if *update {
 			if err := os.WriteFile(path, f.src, 0o644); err != nil {
 				t.Fatal(err)

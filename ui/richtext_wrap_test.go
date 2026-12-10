@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // A link wrapped over lines of a narrow paragraph is one: a click on any

@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/i18n/l10n"
 )
 
 // SplitButtonParts are the parts of a split button (SplitButton,

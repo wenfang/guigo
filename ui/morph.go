@@ -4,9 +4,9 @@ import (
 	"math"
 	"slices"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/text"
 )
 
 // Morphs (ContentTransition.Morph) pair the texts' clusters, of a

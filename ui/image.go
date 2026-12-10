@@ -12,12 +12,12 @@ import (
 	"slices"
 	"sync/atomic"
 
-	"github.com/wenfang/guigo/imagesrc"
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/svg"
-	"github.com/wenfang/guigo/text"
-	"github.com/wenfang/guigo/texture"
+	"github.com/wenfang/guigo/platform/imagesrc"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/svg"
+	"github.com/wenfang/guigo/ui/render/text"
+	"github.com/wenfang/guigo/platform/texture"
 )
 
 // Bitmap is a raster image to show with Image. Make it once, outside the

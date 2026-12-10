@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // cell is a rune of a naive attributed text: its attributes and the style

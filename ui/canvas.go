@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/scene"
+import "github.com/wenfang/guigo/ui/render/scene"
 
 // A Canvas is a bitmap that a painter draws, on the GPU where the window
 // draws there: render to texture, as SkSurface, LÖVE's Canvas and raylib's

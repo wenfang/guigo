@@ -5,9 +5,9 @@ package shader
 import (
 	"testing"
 
-	"github.com/wenfang/guigo/gpu/gputest"
-	"github.com/wenfang/guigo/gpu/vulkan"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/gpu/gputest"
+	"github.com/wenfang/guigo/ui/render/gpu/vulkan"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // vulkanRender draws sc with Vulkan, skipping the test where there is no

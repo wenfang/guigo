@@ -15,8 +15,8 @@ import (
 
 	"github.com/ebitengine/purego"
 
-	"github.com/wenfang/guigo/media"
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/platform/media"
+	"github.com/wenfang/guigo/ui/render/scene"
 )
 
 // On Linux, GStreamer plays the video: a playbin, which demuxes, decodes

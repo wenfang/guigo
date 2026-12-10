@@ -4,9 +4,9 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/gpu"
-	"github.com/wenfang/guigo/shader"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/gpu"
+	"github.com/wenfang/guigo/ui/render/shader"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 )
 

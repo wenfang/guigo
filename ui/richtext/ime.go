@@ -4,8 +4,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/wenfang/guigo/rope"
-	"github.com/wenfang/guigo/text"
+	"github.com/wenfang/guigo/ui/state/rope"
+	"github.com/wenfang/guigo/ui/render/text"
 	"github.com/wenfang/guigo/ui"
 )
 

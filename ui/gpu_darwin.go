@@ -5,7 +5,7 @@ package ui
 import (
 	"errors"
 
-	"github.com/wenfang/guigo/gpu/metal"
+	"github.com/wenfang/guigo/ui/render/gpu/metal"
 	"github.com/wenfang/guigo/platform"
 )
 

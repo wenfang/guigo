@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/wenfang/guigo/i18n"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/i18n/l10n"
 )
 
 // Dates and times in the user's regional formats, and Guigo's own strings

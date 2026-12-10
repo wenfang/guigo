@@ -12,9 +12,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/wenfang/guigo/gridlayout"
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style/gridlayout"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/platform"
 )
 
@@ -1161,7 +1161,7 @@ func (in *inspector) source(id nodeID) string {
 	for {
 		f, more := frames.Next()
 		if f.Function != "" && !strings.HasPrefix(f.Function, uiPackage) && !strings.HasPrefix(f.Function, "runtime.") &&
-			!strings.HasPrefix(f.Function, "testing.") && !strings.HasPrefix(f.Function, "github.com/wenfang/guigo/reactive.") {
+			!strings.HasPrefix(f.Function, "testing.") && !strings.HasPrefix(f.Function, "github.com/wenfang/guigo/ui/state/reactive.") {
 			return f.File + ":" + strconv.Itoa(f.Line)
 		}
 		if !more {

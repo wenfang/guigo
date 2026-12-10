@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // textAt returns the point of the window at rune at of the text s, half

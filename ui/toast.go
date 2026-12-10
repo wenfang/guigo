@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Toast is a message shown near the bottom of the window for a while, as

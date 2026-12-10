@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/style"
+import "github.com/wenfang/guigo/ui/style"
 
 // textAreaStyle is the look of a TextArea: a text input's, with room for
 // a few lines.

@@ -4,7 +4,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/wenfang/guigo/rope"
+	"github.com/wenfang/guigo/ui/state/rope"
 )
 
 // The codes of line endings that lineEnds keeps, a byte for each.

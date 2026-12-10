@@ -4,8 +4,8 @@ import (
 	"image"
 	"testing"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // nearPixel checks that the pixel of img at x, y is c, within a unit or

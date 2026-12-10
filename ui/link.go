@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/style"
+import "github.com/wenfang/guigo/ui/style"
 
 // linkStyle is the look of a Link.
 var linkStyle = &lazyStyle{make: func() style.Attr {

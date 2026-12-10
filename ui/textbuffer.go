@@ -4,8 +4,8 @@ import (
 	"io"
 	"sync"
 
-	"github.com/wenfang/guigo/reactive"
-	"github.com/wenfang/guigo/rope"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/state/rope"
 )
 
 // TextBuffer holds a text to edit in a persistent tree of chunks, which

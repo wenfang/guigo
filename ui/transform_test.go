@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // The pre-1.0 tests of transforms (ui/transform_test.go at 53e31139c),

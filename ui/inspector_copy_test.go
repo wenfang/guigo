@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // copyView is a view whose tree has keys, labels, an element closed (the

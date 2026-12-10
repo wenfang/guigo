@@ -11,7 +11,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 	xhtml "golang.org/x/net/html"
 	"golang.org/x/net/html/atom"

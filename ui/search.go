@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/l10n"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/i18n/l10n"
 )
 
 // SearchField returns a field for searching, editing query: a magnifying

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/wenfang/guigo/rope"
+	"github.com/wenfang/guigo/ui/state/rope"
 )
 
 // diffPrepared is what the blocks and hidden lines were made of.

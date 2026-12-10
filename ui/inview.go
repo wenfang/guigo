@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/wenfang/guigo/style"
+import "github.com/wenfang/guigo/ui/style"
 
 // InViewOptions say when an element counts as in view (Element.InView).
 type InViewOptions struct {

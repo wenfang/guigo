@@ -4,8 +4,8 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // GradientStop is a color of a gradient and its place along it, from 0 to

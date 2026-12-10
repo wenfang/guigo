@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/scene"
+	"github.com/wenfang/guigo/ui/render/scene"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
-	"github.com/wenfang/guigo/wait"
+	"github.com/wenfang/guigo/platform/surface"
+	"github.com/wenfang/guigo/ui/wait"
 )
 
 // pacedSurface is a test surface whose frames following each other are

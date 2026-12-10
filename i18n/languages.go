@@ -1,7 +1,7 @@
 package i18n
 
 import (
-	"github.com/wenfang/guigo/i18nlink"
+	"github.com/wenfang/guigo/i18n/link"
 
 	"slices"
 	"sync"

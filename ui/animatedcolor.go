@@ -1,7 +1,7 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // AnimatedColor is a color that goes to the colors it is given along a

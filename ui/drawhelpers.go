@@ -3,9 +3,9 @@ package ui
 import (
 	"math"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/svg"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/svg"
 )
 
 // Translation returns the Matrix moving content by x and y DIPs.

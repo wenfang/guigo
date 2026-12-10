@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/wenfang/guigo/pacing"
+	"github.com/wenfang/guigo/ui/pacing"
 )
 
 // Frame statistics: with GUIGO_FRAME_STATS set, the engine logs each frame

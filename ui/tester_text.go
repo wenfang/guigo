@@ -1,10 +1,10 @@
 package ui
 
 import (
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/i18nlink"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/i18n/link"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // ClickCount presses and releases the pointer at p as the clicks-th click

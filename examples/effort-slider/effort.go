@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/wenfang/guigo/platform"
-	s "github.com/wenfang/guigo/style"
+	s "github.com/wenfang/guigo/ui/style"
 
 	"github.com/wenfang/guigo/ui"
 )

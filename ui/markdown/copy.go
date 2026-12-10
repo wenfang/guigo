@@ -9,7 +9,7 @@ import (
 
 	"github.com/wenfang/guigo/ui"
 	"github.com/wenfang/guigo/ui/markdown/parser"
-	"github.com/wenfang/guigo/transfer"
+	"github.com/wenfang/guigo/platform/transfer"
 )
 
 // Copying: as text, a view joins its paragraphs with blank lines, a code

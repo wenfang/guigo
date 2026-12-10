@@ -57,11 +57,11 @@ import (
 	"regexp"
 	"sync"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/shader"
-	"github.com/wenfang/guigo/shaderir"
-	"github.com/wenfang/guigo/shaderir/interp"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/shader"
+	"github.com/wenfang/guigo/ui/render/shaderir"
+	"github.com/wenfang/guigo/ui/render/shaderir/interp"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 )
 

@@ -3,7 +3,7 @@ package ui
 import (
 	"math"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // The bases are the widgets without a look, as Base UI's components: an

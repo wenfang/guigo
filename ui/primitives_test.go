@@ -6,8 +6,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
-	"github.com/wenfang/guigo/vec"
+	"github.com/wenfang/guigo/ui/style"
+	"github.com/wenfang/guigo/ui/render/vec"
 	"github.com/wenfang/guigo/platform"
 )
 

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 func TestLayoutZStack(t *testing.T) {

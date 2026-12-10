@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // trackTester shows a scroll container 100 high of 20 rows 50 high,

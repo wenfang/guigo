@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	sty "github.com/wenfang/guigo/style"
+	sty "github.com/wenfang/guigo/ui/style"
 )
 
 var (

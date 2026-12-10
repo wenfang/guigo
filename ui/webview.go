@@ -3,11 +3,11 @@ package ui
 import (
 	"slices"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/platform"
-	"github.com/wenfang/guigo/surface"
-	"github.com/wenfang/guigo/viewhost"
+	"github.com/wenfang/guigo/platform/surface"
+	"github.com/wenfang/guigo/ui/viewhost"
 )
 
 // NativeWebView is a web view a window made for its content to show,

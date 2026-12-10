@@ -6,8 +6,8 @@ import (
 	"time"
 	"weak"
 
-	"github.com/wenfang/guigo/scene"
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A leaving element paints into a layer of its own when what it holds

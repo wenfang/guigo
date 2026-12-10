@@ -6,7 +6,7 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // A bitmap far smaller than its pixels shows as smooth, from a level of

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"unicode"
 
-	"github.com/wenfang/guigo/style"
+	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/platform"
 )
 

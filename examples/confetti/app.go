@@ -4,7 +4,7 @@ import (
 	"math/rand/v2"
 	"time"
 
-	st "github.com/wenfang/guigo/style"
+	st "github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
 )
 

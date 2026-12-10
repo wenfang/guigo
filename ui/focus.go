@@ -3,7 +3,7 @@ package ui
 import (
 	"slices"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 	"github.com/wenfang/guigo/platform"
 )
 

@@ -3,7 +3,7 @@ package editor
 import (
 	"slices"
 
-	"github.com/wenfang/guigo/diff"
+	"github.com/wenfang/guigo/ui/state/diff"
 )
 
 // gitDiff marks an editor's changes against its DiffBase in the

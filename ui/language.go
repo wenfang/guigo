@@ -6,9 +6,9 @@ import (
 	"unsafe"
 	"weak"
 
-	"github.com/wenfang/guigo/reactive"
+	"github.com/wenfang/guigo/ui/state/reactive"
 	"github.com/wenfang/guigo/i18n"
-	"github.com/wenfang/guigo/i18nlink"
+	"github.com/wenfang/guigo/i18n/link"
 )
 
 // The language the app shows, as its catalogs' messages and Guigo's own

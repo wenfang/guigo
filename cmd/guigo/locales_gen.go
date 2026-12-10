@@ -4,7 +4,7 @@ package main
 
 // Link every translation of Guigo's strings for the Windows installer.
 import (
-	_ "github.com/wenfang/guigo/locales/ja"
-	_ "github.com/wenfang/guigo/locales/zh-Hans"
-	_ "github.com/wenfang/guigo/locales/zh-Hant"
+	_ "github.com/wenfang/guigo/i18n/locales/ja"
+	_ "github.com/wenfang/guigo/i18n/locales/zh-Hans"
+	_ "github.com/wenfang/guigo/i18n/locales/zh-Hant"
 )
