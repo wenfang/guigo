@@ -5,8 +5,8 @@
 // drawn with WebGL 2 by the GL renderer (package gl), or in memory where
 // the browser has no WebGL 2. A window fills the page's element with the
 // ID "mygo", or else the page; windows opened later cover earlier ones.
-// Windows of web pages, menus, trays and the like have nothing in a
-// browser to stand for them, and report so.
+// Menus, trays and the like have nothing in a browser to stand for them,
+// and report so.
 //
 // Go's main goroutine, which runs the event loop (Run), is the main thread.
 // JavaScript calls Go's functions (js.FuncOf) on goroutines of their own:
@@ -179,9 +179,6 @@ func (b *Backend) sync(fn func()) {
 }
 
 func (b *Backend) NewWindow(o *platform.WindowOptions, h platform.WindowHandler) (platform.Window, error) {
-	if !o.Surface {
-		return nil, errors.New("guigo: browsers show windows of native UI (WindowOptions.Content) only")
-	}
 	w, err := newWindow(b, o, h)
 	if err != nil {
 		return nil, err
@@ -218,7 +215,6 @@ func (*Backend) NewTray(string, platform.TrayHandler) (platform.Tray, error) {
 func (*Backend) RegisterHotkey(int, string, platform.HotkeyOptions) error { return errUnsupported }
 func (*Backend) UnregisterHotkey(int)                                     {}
 func (*Backend) NotificationsSupported() bool                             { return false }
-func (*Backend) WebViewAvailable() bool                                   { return false }
 func (*Backend) RemoveNotification(string)                                {}
 func (*Backend) RemoveAllNotifications()                                  {}
 
@@ -250,12 +246,6 @@ func (app) SetOpenAtLogin(bool, string, string, string) error { return errUnsupp
 func (app) OpenAtLogin(string, string, string) bool           { return false }
 func (app) OpenedAtLogin() bool                               { return false }
 func (app) SetDockMenu(*platform.Menu)                        {}
-func (app) ClearBrowsingData(_ platform.DataStore, _ platform.SiteData, done func(error)) {
-	done(errUnsupported)
-}
-func (app) NewDataStore(platform.DataStoreOptions) (platform.DataStore, error) {
-	return nil, errUnsupported
-}
 
 // PreferredLanguages returns the browser's languages, navigator.languages.
 func (app) PreferredLanguages() []string {

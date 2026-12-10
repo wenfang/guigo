@@ -7,7 +7,7 @@
 //	go run ./examples/effort-slider
 //
 // Drag the brain, click the track or press the arrow keys. The demo is a
-// web page, so the card draws as Chrome draws it: the system font without
+// browser, so the card draws as Chrome draws it: the system font without
 // font smoothing (Font.Antialiased), CSS's round corners, filter: blur()
 // on the letters of the level as they change. It is dark whatever the
 // system's appearance. The drag and key interactions are in main_test.go;

@@ -1,7 +1,7 @@
 //go:build windows && (amd64 || arm64)
 
 // Package windows implements the Guigo backend for Windows: Win32 windows
-// hosting WebView2, called through the syscall package (no cgo).
+// hosting the window, called through the syscall package (no cgo).
 package windows
 
 import (
@@ -306,7 +306,7 @@ const (
 	// hint changed (network.go). wmApp + 6 is a flyout's wmAppDismiss.
 	wmAppNetwork = wmApp + 7
 	// wmAppCookieView tells the application window to close the hidden web
-	// view of the cookies, outside the callbacks of that web view (cookies.go).
+	// view of the system, outside the browser callbacks.
 	wmAppCookieView = wmApp + 8
 	// wmAppTrayAdd adds the tray icons made since (tray.go).
 	wmAppTrayAdd = wmApp + 9

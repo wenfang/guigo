@@ -810,7 +810,7 @@ func (e *engine) focusesAsRow(id nodeID) bool {
 // accessAction does what assistive technology, or plugins/automation,
 // asked of a node, as the pointer or keyboard would.
 func (e *engine) accessAction(ev platform.SurfaceEvent) {
-	if ev.ID&linkNodeID != 0 && ev.ID&pageNodeID == 0 {
+	if ev.ID&linkNodeID != 0 {
 		// A link of a RichText.
 		if spanLinkAction != nil {
 			spanLinkAction(e, ev)
@@ -985,7 +985,7 @@ func sameAccessNode(a, b *platform.AccessNode) bool {
 		a.KeyShortcuts == b.KeyShortcuts && a.Level == b.Level && a.Current == b.Current && a.AutoComplete == b.AutoComplete &&
 		a.PosInSet == b.PosInSet && a.SetSize == b.SetSize && a.RowCount == b.RowCount && a.ColCount == b.ColCount &&
 		a.RowIndex == b.RowIndex && a.ColIndex == b.ColIndex && a.RowSpan == b.RowSpan && a.ColSpan == b.ColSpan &&
-		a.Actions == b.Actions && a.RoleDescription == b.RoleDescription && a.HasPopup == b.HasPopup && a.WebView == b.WebView &&
+		a.Actions == b.Actions && a.RoleDescription == b.RoleDescription && a.HasPopup == b.HasPopup &&
 		slices.Equal(a.Controls, b.Controls) && slices.Equal(a.DescribedBy, b.DescribedBy) && slices.Equal(a.ErrorMessage, b.ErrorMessage) &&
 		slices.Equal(a.TextRuns, b.TextRuns) && slices.Equal(a.LineBoxes, b.LineBoxes)
 }

@@ -95,7 +95,7 @@ var (
 )
 
 // A handler is a COM object with a single method besides IUnknown, as the
-// WebView2 event and completion handlers are. All handlers share one
+// COM event and completion handlers are. All handlers share one
 // vtable, whose callbacks are created once; each object routes Invoke to
 // its Go function. Handlers stay reachable through the handlers map until
 // COM releases its last reference.

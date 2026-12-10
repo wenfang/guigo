@@ -1,23 +1,22 @@
 package wire
 
 import (
-	"slices"
 	"testing"
 )
 
 func TestRoundTrip(t *testing.T) {
-	m := CreateWindow{ID: 3, Surface: true, Background: 0xff8000ff, Schemes: []string{"mygo", "app"},
-		UserAgent: "ünïcode", Inspectable: true}
+	m := CreateWindow{ID: 3, OwnScene: true, Background: 0xff8000ff, HasBackground: true,
+		Parent: 2, ViewType: "spin", ViewArgs: "ünïcode"}
 	var w Writer
 	m.Encode(&w)
 	r := Reader{Buf: w.Buf}
 	if op := r.Uvarint(); op != CallCreateWindow {
 		t.Fatalf("op = %d", op)
 	}
-	got := CreateWindow{ID: r.Int(), Surface: r.Bool(), OwnScene: r.Bool(), Background: r.Int(), HasBackground: r.Bool(), Schemes: r.Strings(),
-		Scripts: r.Strings(), ScriptFlags: r.Strings(), UserAgent: r.String(), UserAgentSuffix: r.String(), Inspectable: r.Bool()}
-	if r.Err != nil || got.ID != 3 || !got.Surface || got.Background != 0xff8000ff || !slices.Equal(got.Schemes, m.Schemes) ||
-		got.UserAgent != m.UserAgent || !got.Inspectable {
+	got := CreateWindow{ID: r.Int(), OwnScene: r.Bool(), Background: r.Int(), HasBackground: r.Bool(),
+		Parent: r.Int(), ViewType: r.String(), ViewArgs: r.String()}
+	if r.Err != nil || got.ID != 3 || !got.OwnScene || got.Background != 0xff8000ff || !got.HasBackground ||
+		got.Parent != 2 || got.ViewType != m.ViewType || got.ViewArgs != m.ViewArgs {
 		t.Errorf("decoded %+v (%v)", got, r.Err)
 	}
 	var f Writer

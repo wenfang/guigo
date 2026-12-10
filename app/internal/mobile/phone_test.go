@@ -80,7 +80,7 @@ func surfaceWindow(t *testing.T, b *Backend, h *fakeHost) (*window, *surfaceEven
 	wh := &surfaceEvents{}
 	var w *window
 	onMain(b, func() {
-		pw, err := b.NewWindow(&platform.WindowOptions{Surface: true}, wh)
+		pw, err := b.NewWindow(&platform.WindowOptions{}, wh)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -316,113 +316,6 @@ func TestPluginCall(t *testing.T) {
 	r = wait.For(t, "the error", got)
 	if pe, ok := r.err.(*platform.PluginError); !ok || pe.Code != "Denied" {
 		t.Errorf("error %v", r.err)
-	}
-}
-
-// Web views close with the window that holds them, and hear nothing of it.
-func TestHeldViews(t *testing.T) {
-	b, h := startBackend(t)
-	w, _ := surfaceWindow(t, b, h)
-	var v platform.WebView
-	onMain(b, func() {
-		var err error
-		v, err = w.s.NewWebView(&platform.WindowOptions{}, &winHandler{})
-		if err != nil {
-			t.Error(err)
-		}
-		w.s.PlaceWebViews([]platform.WebViewPlacement{{WebView: v, Clip: platform.RectF{W: 10, H: 10}, Frame: platform.RectF{W: 10, H: 10}}})
-	})
-	wait.Until(t, "the host to hear where it goes", func() bool { return h.called(wire.CallPlaceViews) })
-	child := v.(*window)
-	onMain(b, func() { v.Close() })
-	if !child.closed || len(w.children) != 0 {
-		t.Errorf("closed %v, children %d", child.closed, len(w.children))
-	}
-}
-
-// ScrollToContainer reaches the host on CreateWindow for embedded web views.
-func TestHeldWebViewScrollToContainer(t *testing.T) {
-	b, h := startBackend(t)
-	w, _ := surfaceWindow(t, b, h)
-	var mu sync.Mutex
-	var got []bool
-	h.mu.Lock()
-	h.answer = func(op uint64, r *wire.Reader) []byte {
-		if op == wire.CallCreateWindow {
-			_ = r.Int()     // ID
-			_ = r.Bool()    // Surface
-			_ = r.Bool()    // OwnScene
-			_ = r.Int()     // Background
-			_ = r.Bool()    // HasBackground
-			_ = r.Strings() // Schemes
-			_ = r.Strings() // Scripts
-			_ = r.Strings() // ScriptFlags
-			_ = r.String()  // UserAgent
-			_ = r.String()  // UserAgentSuffix
-			_ = r.Bool()    // Inspectable
-			_ = r.Bool()    // Autoplay
-			_ = r.Bool()    // SwipeNavigation
-			_ = r.Bool()    // PinchZoom
-			_ = r.Bool()    // NoBackgroundThrottling
-			stc := r.Bool() // ScrollToContainer
-			parent := r.Int()
-			if parent == w.id {
-				mu.Lock()
-				got = append(got, stc)
-				mu.Unlock()
-			}
-		}
-		return nil
-	}
-	h.mu.Unlock()
-
-	for _, on := range []bool{true, false} {
-		onMain(b, func() {
-			v, err := w.s.NewWebView(&platform.WindowOptions{ScrollToContainer: on}, &winHandler{})
-			if err != nil {
-				t.Error(err)
-				return
-			}
-			v.Close()
-		})
-	}
-	mu.Lock()
-	defer mu.Unlock()
-	if len(got) != 2 || !got[0] || got[1] {
-		t.Fatalf("CreateWindow.ScrollToContainer = %v, want [true false]", got)
-	}
-}
-
-// Four fingers open the inspector where developer tools are on, and do nothing
-// in a release, whose apps may take them.
-func TestFourFingers(t *testing.T) {
-	b, h := startBackend(t)
-	w, wh := surfaceWindow(t, b, h)
-	touch := func(pointer int) {
-		onMain(b, func() {
-			w.s.touch(&wire.TouchEvent{ID: w.id, Pointer: pointer, Phase: "down", Kind: "touch", X: float64(pointer) * 40, Y: 100})
-		})
-	}
-	lift := func(pointer int) {
-		onMain(b, func() {
-			w.s.touch(&wire.TouchEvent{ID: w.id, Pointer: pointer, Phase: "up", Kind: "touch", X: float64(pointer) * 40, Y: 100})
-		})
-	}
-	for p := 1; p <= 4; p++ {
-		touch(p)
-	}
-	if n := wh.kinds(platform.KeyPressed); n != 0 {
-		t.Errorf("without developer tools, %d keys", n)
-	}
-	for p := 1; p <= 4; p++ {
-		lift(p)
-	}
-	onMain(b, func() { w.devTools = true })
-	for p := 1; p <= 4; p++ {
-		touch(p)
-	}
-	if n := wh.kinds(platform.KeyPressed); n != 1 {
-		t.Errorf("with them, %d keys", n)
 	}
 }
 

@@ -1,5 +1,5 @@
 // Counter-native is a counter in native UI: a window Guigo draws itself from
-// Go, with no web page. The arrow keys count too. The clicks and keys are in
+// Go. The arrow keys count too. The clicks and keys are in
 // main_test.go; set GUIGO_HEADLESS=1 to render one frame to
 // counter-native.png instead.
 //
@@ -8,8 +8,8 @@ package main
 
 import (
 	"github.com/wenfang/guigo/examples/internal/demo"
-	s "github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui"
+	s "github.com/wenfang/guigo/ui/style"
 )
 
 var (

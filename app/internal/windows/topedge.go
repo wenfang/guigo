@@ -7,7 +7,7 @@ import "unsafe"
 // A window without a caption, frameless or with a hidden title bar, has no
 // border at the top: frameCalcSize keeps the left, right and bottom ones,
 // which Windows draws invisible outside the window and which still resize
-// it, and gives the top to the client area, where the webview's or the
+// it, and gives the top to the client area, where the
 // surface's window answers HTCLIENT. The top edge is an invisible window
 // (WS_EX_NOREDIRECTIONBITMAP) above them, as tall as the resize border,
 // along the top: across the whole width of a frameless window, and up to
@@ -39,9 +39,9 @@ func (w *window) newTopEdge() {
 }
 
 // layoutTopEdge puts the top edge along the top of the window, above the
-// webview or the surface, up to the window controls, or hides it while
+// surface, up to the window controls, or hides it while
 // nothing resizes the window. It runs when the window changes size, state
-// or DPI, when the webview appears, and when the window controls change.
+// or DPI, when the surface appears, and when the window controls change.
 func (w *window) layoutTopEdge() {
 	if w.topEdge == 0 || w.IsMinimized() {
 		return
@@ -57,7 +57,7 @@ func (w *window) layoutTopEdge() {
 	if w.fullScreen || w.IsMaximized() || !w.hasStyle(wsThickFrame) {
 		show = swpHideWindow
 	}
-	// HWND_TOP (0): above the webview's window and the surface's.
+	// HWND_TOP (0): above the surface's window.
 	procSetWindowPos.Call(w.topEdge, 0, 0, 0, uintptr(max(width, 0)), uintptr(resizeBorder(dpi)), swpNoActivate|show)
 }
 

@@ -34,11 +34,10 @@ import (
 // detached as it comes out of it, back on its display's Space.
 
 // isChild tells that w is a child window kept above its parent: one with
-// a Parent that is neither a sheet, nor a flyout or popover, nor a web
-// view in native UI.
+// a Parent that is neither a sheet, nor a flyout or popover.
 func (w *window) isChild() bool {
 	return w.parent != nil && !w.parent.closed && !w.closed &&
-		w.host == nil && w.opts.Flyout == nil && !w.opts.Modal && !w.sheet
+		w.opts.Flyout == nil && !w.opts.Modal && !w.sheet
 }
 
 // onScreen tells that a window shows: visible and not in the Dock.
@@ -243,7 +242,7 @@ func childOrder[W comparable](front []W, shows func(W) bool, hidden []W, rank fu
 // when that is higher, as a child window ordered above its parent across
 // levels would go behind it; then its child windows theirs.
 func (w *window) applyLevel() {
-	if w.closed || w.host != nil || w.opts.Flyout != nil {
+	if w.closed || w.opts.Flyout != nil {
 		return
 	}
 	level := nsNormalWindowLevel

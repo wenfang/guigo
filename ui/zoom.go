@@ -3,8 +3,8 @@ package ui
 import (
 	"math"
 
-	"github.com/wenfang/guigo/ui/state/reactive"
 	"github.com/wenfang/guigo/platform"
+	"github.com/wenfang/guigo/ui/state/reactive"
 )
 
 // The zooms SetZoom takes; others are clamped to them.
@@ -51,8 +51,8 @@ func (c *Context) Size() Reader[Size] {
 //
 // What the view sees is zoomed: Size, TitleBar, SafeArea, Bounds and every
 // length are in the content's DIPs, z of them to the window's. The pointer,
-// text input, input methods, accessibility, context menus, drags, web views
-// and the window's drag regions follow it. The window's own sizes are not
+// text input, input methods, accessibility, context menus and the
+// window's drag regions follow it. The window's own sizes are not
 // zoomed: the host's Window.SetContentSize and ContentSize are in the window's
 // DIPs, z times the content's.
 //
@@ -102,8 +102,8 @@ func (e *engine) setZoom(z float32) {
 			e.handle(func() { bar.Set(e.titleBar(h)) })
 		}
 	}
-	// What the window places by the content's boxes, as web views, is
-	// placed anew though nothing moved in the content.
+	// What the window places by the content's boxes, as the system's
+	// glass, is placed anew though nothing moved in the content.
 	e.moved++
 	e.markAll(dirtyPaint)
 	e.wake()
@@ -232,27 +232,6 @@ func (e *engine) windowAccess(t *platform.AccessTree) *platform.AccessTree {
 func (e *engine) windowInput(s platform.TextInputState) platform.TextInputState {
 	s.Caret = e.toWindow(s.Caret)
 	return s
-}
-
-// windowWebViews maps where the frame shows its web views to the window's
-// DIPs, in place.
-func (e *engine) windowWebViews(list []platform.WebViewPlacement) {
-	if !e.zoomed() {
-		return
-	}
-	z := float64(e.zoom.z)
-	for i := range list {
-		p := &list[i]
-		p.Frame, p.Clip = e.toWindow(p.Frame), e.toWindow(p.Clip)
-		// The page lays out at the window's DIPs, unscaled by the zoom.
-		p.Width, p.Height = p.Width*z, p.Height*z
-		for j := range p.Radii {
-			p.Radii[j] *= z
-		}
-		for j := range p.Covers {
-			p.Covers[j] = e.toWindow(p.Covers[j])
-		}
-	}
 }
 
 // windowGlass maps where the frame shows the system's glass to the

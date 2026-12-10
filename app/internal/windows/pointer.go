@@ -214,14 +214,10 @@ func (s *surface) fingerMessage(m uint32, wp uintptr, x, y, pressure float64, t 
 }
 
 // leavesFinger reports whether a finger landing at x, y is left to
-// DefWindowProc's mouse: on an embedded web view, or on an element of a
-// title bar the content draws that moves the window, whose press
-// StartDrag makes the system's move, which a tap, pressing only as the
-// finger lifts, could not start.
+// DefWindowProc's mouse: on an element of a title bar the content draws
+// that moves the window, whose press StartDrag makes the system's move,
+// which a tap, pressing only as the finger lifts, could not start.
 func (s *surface) leavesFinger(x, y float64) bool {
-	if s.layer != nil && s.webViewAt(x, y) != nil {
-		return true
-	}
 	return s.send(platform.SurfaceEvent{Kind: platform.DragRegionAt, X: x, Y: y})
 }
 

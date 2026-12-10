@@ -58,15 +58,13 @@ type WindowOptions struct {
 	// the app's others, which ios.multipleWindows in mygo.json allows. Elsewhere
 	// it's a window as any: on a phone or Android, over the one before.
 	OwnScene bool
-	// Title of the window. Defaults to the application name. The title
-	// follows the page's <title> unless an OnPageTitleUpdated listener
-	// prevents it.
+	// Title of the window. Defaults to the application name.
 	Title string
 
 	// Width and Height of the window in DIPs (default 800x600).
 	Width, Height int
-	// UseContentSize makes Width and Height describe the page area instead
-	// of the whole window.
+	// UseContentSize makes Width and Height describe the surface area
+	// instead of the whole window.
 	UseContentSize bool
 	// X and Y of the top-left corner. The window is centered when both are
 	// zero, unless Position is set.
@@ -77,51 +75,44 @@ type WindowOptions struct {
 	Position            *Point
 	MinWidth, MinHeight int
 	MaxWidth, MaxHeight int
-	// FitContent sizes the page area to its page's content, and follows
-	// it as it changes, as FlyoutOptions.FitContent sizes a flyout: a
-	// panel showing a launcher's results, say. Width and Height are its
-	// size until the page tells its own. MinWidth, MinHeight, MaxWidth
-	// and MaxHeight bound it, and the work area of its display. It changes
+	// FitContent sizes the surface area to the content, and follows it as
+	// it changes, as FlyoutOptions.FitContent sizes a flyout: a panel
+	// showing a launcher's results, say. Width and Height are its size
+	// until the content tells its own. MinWidth, MinHeight, MaxWidth and
+	// MaxHeight bound it, and the work area of its display. It changes
 	// only when the content's size does, and only in the dimension that
 	// changed, so a size the user gives a resizable window holds until
 	// then, and not while the window is maximized or in full screen.
-	// Native UI (Content) does not fit.
 	FitContent bool
 
 	// Hidden creates the window without showing it. Call Show, typically
-	// from OnReadyToShow, to avoid a blank window while the page loads.
+	// from OnReadyToShow, to avoid a blank window while the content draws.
 	Hidden bool
 	// ConsumeActivationClick consumes the click that makes a non-key
 	// window key, without sending the press to its content (macOS,
-	// Windows). It applies to the page, native UI and embedded WebViews;
-	// system window controls keep their own behavior, while custom
-	// title-bar drag regions (`--app-region: drag`, `ui.Element.DragWindow`)
-	// require the window to be active first. On Windows, a regular
-	// WebView2 page (without Content) disables its child control while
-	// inactive so the activation click reaches the host window, which
-	// also prevents wheel scrolling, hover and file drops on that page
-	// until the window is active; native UI and embedded WebViews keep
-	// all three while inactive. By default the activation click also
-	// reaches the content. Other platforms ignore it.
+	// Windows). It applies to the surface; system window controls keep
+	// their own behavior, while custom title-bar drag regions
+	// (`ui.Element.DragWindow`) require the window to be active first.
+	// By default the activation click also reaches the content. Other
+	// platforms ignore it.
 	ConsumeActivationClick bool
 	// Frameless removes the title bar and window chrome. Mark draggable
-	// areas with the CSS `--app-region: drag`.
+	// areas with `ui.Element.DragWindow`.
 	Frameless bool
 	// TitleBarStyle hides the title bar but keeps the window controls, so
-	// the page fills the window and draws its own title bar under them:
+	// the surface fills the window and draws its own title bar under them:
 	// the traffic lights on macOS, and minimize, maximize and close at the
 	// top corner on Linux and Windows. On Linux they are GTK's own title
 	// buttons, and the desktop's button layout decides which show and on
-	// which side, possibly none. Pages keep clear of them with the
-	// --mygo-titlebar-* CSS variables and drag the window by their title
-	// bar with --app-region: drag, as in a frameless window; native UI
-	// with ui.Context.TitleBar and ui.Element.DragWindow.
+	// which side, possibly none. Content keeps clear of them with
+	// ui.Context.TitleBar and drags the window with
+	// ui.Element.DragWindow.
 	TitleBarStyle TitleBarStyle
 	// TrafficLightPosition moves the window controls of a window with a
 	// hidden title bar (macOS): the top-left corner of the close button
 	// goes this far from the top-left corner of the window.
 	TrafficLightPosition *Point
-	// TitleBarHeight is the height of the title bar that the page of a
+	// TitleBarHeight is the height of the title bar that the content of a
 	// window with a hidden title bar draws (Linux, Windows): the window
 	// controls fill it on Windows and are centered in it on Linux. Zero is
 	// 32 on Windows, as Windows 11's own title bars, and the height of the
@@ -130,8 +121,8 @@ type WindowOptions struct {
 	// HideWindowButtons hides the window controls of a window with a hidden
 	// title bar (TitleBarStyle), which keeps the rest of it: the shadow,
 	// the rounded corners and the resizing edges, the top one included,
-	// which a Frameless window lacks on Windows. The page or the view draws
-	// its own controls, anywhere, and calls Minimize, Maximize, Unmaximize
+	// which a Frameless window lacks on Windows. The content draws its own
+	// controls, anywhere, and calls Minimize, Maximize, Unmaximize
 	// and Close; the --mygo-titlebar-* CSS variables and
 	// ui.Context.TitleBar are then zero.
 	HideWindowButtons bool
@@ -246,10 +237,8 @@ type WindowOptions struct {
 	// App.ClearWindowStates forgets them.
 	StateKey string
 
-	// Content makes the window show a user interface MyGo draws itself,
-	// on the GPU where it can, instead of a web page: create it with
-	// package ui. The window then has no page (Window.Page is nil): URL
-	// and Page are ignored.
+	// Content makes the window show a user interface Guigo draws itself,
+	// on the GPU where it can: create it with package ui.
 	//
 	// The view first runs once NewWindow returned, so that it can use the
 	// window NewWindow returns, kept in a variable:
@@ -338,8 +327,8 @@ func (a *Application) SetWindowStateStore(s WindowStateStore) {
 // a window closes or the app quits, tries again.
 func (a *Application) ClearWindowStates() error { return onMainValue(clearWindowStates) }
 
-// Window is a native window hosting a web page, or the Content of package
-// ui. Create windows with NewWindow once the application is ready.
+// Window is a native window hosting the Content of package ui. Create
+// windows with NewWindow once the application is ready.
 type Window struct {
 	id     int
 	parent *Window
@@ -365,16 +354,15 @@ type Window struct {
 	// from focusCount, 0 for never: raiseApp shows the latest. Main
 	// thread only.
 	focusedAt uint64
-	// fit sizes a window that takes its page's size (FitContent), nil
+	// fit sizes a window that takes its content's size (FitContent), nil
 	// for others. Main thread only.
 	fit *fitContent
 	// content tells that the window shows WindowOptions.Content, which
 	// the window hands to its surface as it attaches it and keeps no
 	// reference to: the Content's view, and all it reaches, stays only as
 	// long as the window is open (#1281). conn connects it to the native
-	// surface (main thread only). devTools tells that PageOptions.DevTools
-	// turned the developer tools on: the web inspector, or the inspector
-	// of the Content.
+	// surface (main thread only). devTools tells that the developer tools
+	// of the Content are on.
 	content      bool
 	conn         *surface.Conn
 	devTools     bool
@@ -393,14 +381,14 @@ type Window struct {
 	background *background
 	// vibrancyTint is VibrancyTint, if any. Main thread only.
 	vibrancyTint *background
-	// hiddenTitleBar is a TitleBarStyle that hides the title bar: the pages
-	// hear the room the window controls take. Main thread only.
+	// hiddenTitleBar is a TitleBarStyle that hides the title bar: the
+	// content hears the room the window controls take. Main thread only.
 	hiddenTitleBar bool
 	menu           *Menu
 	// thumbBar is what SetThumbBar set last; a button's Click is looked up
 	// here by the position the shell reports. Main thread only.
 	thumbBar []ThumbButton
-	// title is the title the app or the page set; representedFile and
+	// title is the title the app set; representedFile and
 	// documentEdited are the document the window shows. Main thread only.
 	title           string
 	representedFile string
@@ -473,8 +461,7 @@ func createWindow(caller string, opts WindowOptions, bg, tint *background, flyou
 		w = newWindow(opts, bg, tint, 0, flyout)
 		if !main {
 			// Called from another goroutine, NewWindow returns while the
-			// main thread goes on drawing: the window of native UI shows
-			// before it does, as one of a page.
+			// main thread goes on drawing: show the window before it does.
 			w.settleShow()
 		}
 	})
@@ -548,22 +535,15 @@ func newWindow(opts WindowOptions, bg, tint *background, native uintptr, flyout 
 	w := &Window{id: id, parent: opts.Parent, stateKey: opts.StateKey, background: bg, vibrancyTint: tint, content: opts.Content != nil, panel: opts.Panel && flyout == nil, active: true, cornerRadius: opts.CornerRadius, transparent: opts.Transparent, frameless: opts.Frameless}
 	if flyout != nil {
 		w.fit = flyout.fit
-	} else if opts.Content == nil && opts.FitContent {
-		w.fit = &fitContent{
-			min: platform.Size{Width: opts.MinWidth, Height: opts.MinHeight},
-			max: platform.Size{Width: opts.MaxWidth, Height: opts.MaxHeight},
-		}
 	}
 	w.hiddenTitleBar = !opts.Frameless && (opts.TitleBarStyle == TitleBarHidden || opts.TitleBarStyle == TitleBarHiddenInset)
 	popts := w.platformOptions(&opts)
 	popts.BackgroundColor = w.backgroundColor()
-	popts.Surface = opts.Content != nil
 	popts.OwnScene = opts.OwnScene
 	if opts.Transparent {
 		// Backends keep transparent windows clear; so do theme changes.
 		w.background = nil
 	}
-	popts.Native = native
 	if flyout != nil {
 		w.flyout = flyout.flyout
 		if t := flyout.tray; t != nil {
@@ -677,9 +657,6 @@ func (w *Window) platformOptions(o *WindowOptions) *platform.WindowOptions {
 	if p.Opacity <= 0 || p.Opacity > 1 {
 		p.Opacity = 1
 	}
-	if p.Zoom <= 0 {
-		p.Zoom = 1
-	}
 	if o.TrafficLightPosition != nil {
 		p.TrafficLightPosition = &platform.Point{X: o.TrafficLightPosition.X, Y: o.TrafficLightPosition.Y}
 	}
@@ -689,9 +666,6 @@ func (w *Window) platformOptions(o *WindowOptions) *platform.WindowOptions {
 			p.Center = false
 			p.X, p.Y = overFlyout(o.Parent.native.Bounds(), platform.Size{Width: p.Width, Height: p.Height})
 		}
-	}
-	if w.fit != nil {
-		w.fit.zoom = p.Zoom
 	}
 	return p
 }
@@ -750,7 +724,7 @@ func WindowByID(id int) *Window {
 	return nil
 }
 
-// ID returns the unique id of the window. The page sees it as
+// ID returns the unique id of the window. The content sees it as
 // window.mygo.windowId.
 func (w *Window) ID() int { return w.id }
 
@@ -1055,13 +1029,13 @@ func (w *Window) Bounds() Rectangle {
 	return get(w, func(n platform.Window) Rectangle { return Rectangle(n.Bounds()) })
 }
 
-// SetContentBounds moves and resizes the window so the page area has the
+// SetContentBounds moves and resizes the window so the surface area has the
 // given bounds.
 func (w *Window) SetContentBounds(r Rectangle) {
 	w.do(func(n platform.Window) { n.SetContentBounds(platform.Rect(r)) })
 }
 
-// ContentBounds returns the bounds of the page area.
+// ContentBounds returns the bounds of the surface area.
 func (w *Window) ContentBounds() Rectangle {
 	return get(w, func(n platform.Window) Rectangle { return Rectangle(n.ContentBounds()) })
 }
@@ -1084,13 +1058,12 @@ func (w *Window) Size() (width, height int) {
 	return b.Width, b.Height
 }
 
-// SetContentSize resizes the window so the page area has the given size,
-// in the window's DIPs. A zoom does not change them: a page zoomed by z
-// (Page.SetZoomFactor), or native UI (ui's Context.SetZoom), lays out in
-// width/z × height/z of its own. Multiply a size the view needs by the
-// zoom:
+// SetContentSize resizes the window so the surface area has the given
+// size, in the window's DIPs. A zoom does not change them: content zoomed
+// by z (ui's Context.SetZoom) lays out in width/z × height/z of its own.
+// Multiply a size the view needs by the zoom:
 //
-//	z := c.Zoom() // in native UI; Page.ZoomFactor for a page
+//	z := c.Zoom()
 //	win.SetContentSize(int(math.Ceil(float64(320*z))), int(math.Ceil(float64(400*z))))
 func (w *Window) SetContentSize(width, height int) {
 	w.do(func(n platform.Window) {
@@ -1103,7 +1076,7 @@ func (w *Window) SetContentSize(width, height int) {
 	})
 }
 
-// ContentSize returns the size of the page area, in the window's DIPs:
+// ContentSize returns the size of the surface area, in the window's DIPs:
 // a view zoomed by z sees it divided by z, as ui's Context.Size returns it.
 func (w *Window) ContentSize() (width, height int) {
 	b := w.ContentBounds()

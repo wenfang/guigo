@@ -531,7 +531,7 @@ func (t theme) SetSource(source string) {
 	themeSource = source
 	settings := gtkSettingsGetDefault()
 	// A theme named for its dark variant, as Ubuntu's Yaru-dark in dark
-	// mode, keeps GTK and WebKitGTK's prefers-color-scheme dark whatever
+	// mode, keeps GTK's dark appearance whatever
 	// gtk-application-prefer-dark-theme says: the light appearance takes
 	// the theme of the name without the suffix (Yaru, or GTK's Adwaita
 	// where there is none), and the others the desktop's theme again.
@@ -556,8 +556,7 @@ func followsSystem() bool { return themeSource == "" || themeSource == "system" 
 
 // followSystemScheme brings the desktop's color scheme to GTK: GTK reads
 // its own settings, not always the settings portal's, where GNOME and KDE
-// keep their dark style, and WebKitGTK takes pages' prefers-color-scheme
-// from GTK's (#1120). Where the portal prefers dark,
+// keep their dark style (#1120). Where the portal prefers dark,
 // so does GTK; elsewhere GTK keeps the desktop's own settings, which may
 // prefer dark or name a dark theme, as without the portal. It reports
 // whether it changed GTK's setting, which then tells ThemeChanged.
@@ -569,7 +568,7 @@ func followSystemScheme(settings ptr) bool {
 		return false
 	}
 	preferDarkSet = false
-	// The color scheme first: WebKitGTK reads it as it hears of the
+	// The color scheme first: GTK reads it as it hears of the
 	// other.
 	if hasColorScheme(settings) {
 		gtkSettingsResetProperty(settings, cs(gtkColorScheme))
@@ -578,10 +577,9 @@ func followSystemScheme(settings ptr) bool {
 	return true
 }
 
-// gtkColorScheme is GtkSettings' color scheme (GTK 4.20), which WebKitGTK
-// takes pages' prefers-color-scheme from as it hears that
-// gtk-application-prefer-dark-theme changed. Setting that, deprecated,
-// sets the color scheme too, with a warning, but resetting it leaves the
+// gtkColorScheme is GtkSettings' color scheme (GTK 4.20), which
+// gtk-application-prefer-dark-theme sets too. Setting that, deprecated,
+// sets the color scheme, with a warning, but resetting it leaves the
 // color scheme.
 const gtkColorScheme = "gtk-interface-color-scheme"
 
@@ -602,49 +600,16 @@ func hasColorScheme(settings ptr) bool {
 	return gObjectClassFindProperty(field[ptr](settings, 0), cs(gtkColorScheme)) != 0 // G_OBJECT_GET_CLASS
 }
 
-// setColorScheme sets gtk-interface-color-scheme, and tells WebKitGTK,
-// which hears of gtk-application-prefer-dark-theme alone. WebKitGTK
-// before 2.54 also reads that alone, which then takes the scheme too.
+// setColorScheme sets gtk-interface-color-scheme, telling GTK's styles
+// and the desktop's.
 func setColorScheme(settings ptr, scheme int32) bool {
 	if gObjectSetInt == nil && (!bind(libGObject, &gObjectSetInt, "g_object_set") || !bind(libGObject, &gObjectNotify, "g_object_notify")) {
 		gObjectSetInt = nil
 		return false
 	}
-	if webKitReadsPreferDark() {
-		gObjectSetBool(settings, cs("gtk-application-prefer-dark-theme"), scheme == colorSchemeDark, 0)
-	}
 	gObjectSetInt(settings, cs(gtkColorScheme), scheme, 0)
 	gObjectNotify(settings, cs("gtk-application-prefer-dark-theme"))
 	return true
-}
-
-var webkitGetMinorVersion func() uint32
-
-// webKitReadsPreferDark reports whether the WebKitGTK loaded takes pages'
-// prefers-color-scheme from gtk-application-prefer-dark-theme alone, not
-// from GTK 4.20's color scheme, as before 2.54.
-func webKitReadsPreferDark() bool {
-	if !webKitLoaded.Load() {
-		return false
-	}
-	if webkitGetMinorVersion == nil && !bind(libWebKit, &webkitGetMinorVersion, "webkit_get_minor_version") {
-		return true
-	}
-	return webkitGetMinorVersion() < 54
-}
-
-// colorSchemeToWebKit gives a WebKitGTK loaded after the app set its
-// appearance that appearance, where it reads it from
-// gtk-application-prefer-dark-theme alone.
-func colorSchemeToWebKit() {
-	settings := gtkSettingsGetDefault()
-	if !preferDarkSet || !hasColorScheme(settings) || !webKitReadsPreferDark() {
-		return
-	}
-	// Setting the old setting sets the scheme too: the scheme again after.
-	scheme := interfaceColorScheme(settings)
-	gObjectSetBool(settings, cs("gtk-application-prefer-dark-theme"), scheme == colorSchemeDark, 0)
-	gObjectSetInt(settings, cs(gtkColorScheme), scheme, 0)
 }
 
 // interfaceColorScheme returns gtk-interface-color-scheme, 0 without it.
@@ -816,13 +781,6 @@ func (b *Backend) NotificationsSupported() bool {
 	_, err := bus()
 	return err == nil
 }
-
-// WebViewAvailable reports whether a window showing a web page can have
-// one: WebKitGTK, JavaScriptCore and libsoup, which it needs. Windows
-// showing native UI need GTK alone, so an app whose windows all do runs
-// without them. Loading the libraries is as much as can be known before a
-// page loads.
-func (b *Backend) WebViewAvailable() bool { return webKit() == nil }
 
 func (b *Backend) ShowNotification(n *platform.Notification, done func(error)) {
 	done(b.showNotification(n))

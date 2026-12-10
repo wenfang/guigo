@@ -6,12 +6,11 @@ import (
 )
 
 // What connects native UI to its window and the platform beyond drawing
-// and input: web views and views of the platform under the surface
-// (webview.go), the system's glass (nativeglass.go), title bars drawn by
+// and input: the system's glass (nativeglass.go), title bars drawn by
 // the view (titlebar.go), files and data dragged in and out (drop.go,
 // data_drag.go, dragdrop.go), fingers (touches.go) and plugins/automation
 // (automation.go). Each feature reaches the engine through the hooks below,
-// set by its constructor (WebView, DragWindow, OnFileDrop, …), and the
+// set by its constructor (NativeGlass, DragWindow, OnFileDrop, …), and the
 // window through a small interface of its own that the window's host and a
 // Tester's implement: apps that don't use a feature link none of it.
 

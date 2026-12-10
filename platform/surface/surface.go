@@ -72,7 +72,7 @@ type Conn struct {
 	// nil, what came of it on the main thread.
 	OpenURL func(url string, done func(error))
 	// DevTools tells that the window's developer tools are on
-	// (PageOptions.DevTools): the content then opens its inspector.
+	// (WindowOptions.DevTools): the content then opens its inspector.
 	DevTools bool
 	// Invalidate asks for a frame; it is safe from any goroutine.
 	Invalidate func()
@@ -100,9 +100,6 @@ type Conn struct {
 	// DIPs, once the event being handled returns. chosen receives the ID of
 	// the item chosen, if one is.
 	PopupMenu func(m *platform.Menu, x, y float64, chosen func(id int))
-	// PlaceWebViews shows the window's web views where the content's last
-	// frame shows them (Surface.PlaceWebViews).
-	PlaceWebViews func(views []platform.WebViewPlacement)
 	// ContentSize, set by a window that takes its content's size
 	// (the app's fit-content option), nil in others, hears the size
 	// the content takes, in DIPs, as a frame laid out at the window's
@@ -145,14 +142,6 @@ type Conn struct {
 // Content is implemented by package ui.
 type Content interface {
 	AttachContent(conn *Conn)
-}
-
-// WebView is a web view a window made for its content to show
-// (the host's WebView, of its Window.NewWebView), which package ui places.
-type WebView interface {
-	// SurfaceWebView returns the web view's native side when it is of the
-	// window of conn and not destroyed, else nil. Main thread only.
-	SurfaceWebView(conn *Conn) platform.WebView
 }
 
 // MenuShortcuts gives a shortcut recorder the window's menus, to refuse

@@ -50,8 +50,7 @@ type window struct {
 	h        platform.WindowHandler
 	opts     *platform.WindowOptions
 	win      id
-	view     id // the content view: holds the web view and a docked inspector
-	web      id
+	view     id // the content view
 	delegate id
 	ucc      id
 	// effect is the material behind the content (Vibrancy): an
@@ -62,9 +61,6 @@ type window struct {
 	keepActive bool
 	// tint is the material's tint, which only NSGlassEffectView takes.
 	tint *platform.Color
-	// provisionalURL is the URL of the navigation started last, which a
-	// load failed before it committed is of when its error doesn't tell.
-	provisionalURL string
 	// radius is the corners the content view is cut to (Flyout.Radius,
 	// WindowOptions.CornerRadius), which the material follows.
 	radius int
@@ -133,9 +129,7 @@ type window struct {
 	regionTracking        id
 
 	lastMouseDown id
-	dropped       []string         // DroppedFiles
-	downloads     map[id][2]string // WKDownload: URL and path
-	attention     int              // the request of FlashFrame
+	attention     int // the request of FlashFrame
 	maximized     bool
 	// auxiliary tells that SetVisibleOnAllWorkspaces made a window that
 	// cannot go full screen an auxiliary of full-screen Spaces, to undo.
@@ -144,56 +138,12 @@ type window struct {
 	closed        bool
 	sheet         bool
 	trafficLights *platform.Point
-	// surface shows the content the app draws, in place of the web view.
+	// surface shows the content the app draws.
 	surface *surface
-	// webViews are the web views under the surface (webview.go), and host
-	// the window whose surface a web view is under, in the clip view clip,
-	// in pane, which shows it scaled and cut to its corners; mask is the
-	// layer cutting pane to corners of different radii.
-	webViews []*window
-	host     *window
-	// foreign is set for a view of a native module that the surface shows
-	// as it shows a web view (EmbedView): web is that view, not WebKit's.
-	foreign bool
-	clip    id
-	pane    id
-	mask    id
-	// pointerIn tells that the page of a web view has the pointer, where
-	// nothing the content painted covers it.
-	pointerIn bool
-	// accessParent is the element of the content showing a web view,
-	// which assistive technology finds its page in.
-	accessParent id
-	// observesAudio tells that the window observes its web view's
-	// _isPlayingAudio, which WebKit answers (IsAudible).
-	observesAudio bool
-	// observesCapture tells, by platform.CaptureKind, that the window
-	// observes its web view's capture state (captureKeys), which WebKit
-	// answers.
-	observesCapture [3]bool
-	// captureMuted tells, by platform.CaptureKind, the capture that
-	// SetCaptureState muted, until it stops, which SetAudioMuted keeps
-	// apart for the camera and the microphone. WebKit's own changes, which
-	// may be SetAudioMuted's on their way, don't change it.
-	captureMuted [3]bool
-	// pageCacheOff tells that the window turned WebKit's back/forward
-	// cache off as its page left with a video in picture in picture
-	// (leavingPage).
-	pageCacheOff bool
-	// restoredScroll is the scroll position of the page RestoreSessionState
-	// brought back before its window showed on screen, until the page
-	// loaded (keepRestoredScroll).
-	restoredScroll NSPoint
-	// pipActive tells that the page's document has a video in picture in
-	// picture, as its pipScript last said.
-	pipActive bool
 }
 
 func (b *Backend) NewWindow(o *platform.WindowOptions, h platform.WindowHandler) (platform.Window, error) {
-	if !webViewBuilt && !o.Surface {
-		return nil, errBuiltWithoutWebView
-	}
-	w := &window{b: b, h: h, opts: o, trafficLights: o.TrafficLightPosition, downloads: map[id][2]string{}}
+	w := &window{b: b, h: h, opts: o, trafficLights: o.TrafficLightPosition}
 	if p, ok := o.Parent.(*window); ok && p != nil {
 		w.parent = p
 	}
@@ -483,11 +433,10 @@ func (w *window) createContent(content NSRect) {
 	send(w.view, "addSubview:", uintptr(w.surface.view))
 }
 
-// register lets the delegate, the web view and the window find w.
+// register lets the delegate and the window find w.
 func (w *window) register() {
 	b := w.b
 	b.byDelegate[w.delegate] = w
-	b.byWebView[w.web] = w
 	if w.win != 0 {
 		b.byNSWindow[w.win] = w
 	}
@@ -521,25 +470,6 @@ func (w *window) PlaceFlyout(f platform.Flyout, size platform.Size) {
 	msgSetRectBool(w.win, sel("setFrame:display:"), rectToMac(r), true)
 }
 
-// throttlingPrefs are the preferences with which WebKit slows down a page
-// it can't see, and the value of each that keeps the page running
-// (PageOptions.BackgroundThrottling): the public inactiveSchedulingPolicy,
-// whose WKInactiveSchedulingPolicyNone keeps the web content process of a
-// window behind others from being suspended (macOS 14+), and private
-// ones, looked up with respondsToSelector:, that throttle a hidden page's
-// timers to once a second, suspend its CSS animations and let App Nap
-// slow down its process.
-var throttlingPrefs = [...]struct {
-	get, set string
-	off      uintptr
-	boolean  bool
-}{
-	{"inactiveSchedulingPolicy", "setInactiveSchedulingPolicy:", 2, false},
-	{"_hiddenPageDOMTimerThrottlingEnabled", "_setHiddenPageDOMTimerThrottlingEnabled:", 0, true},
-	{"_hiddenPageCSSAnimationSuspensionEnabled", "_setHiddenPageCSSAnimationSuspensionEnabled:", 0, true},
-	{"_pageVisibilityBasedProcessSuppressionEnabled", "_setPageVisibilityBasedProcessSuppressionEnabled:", 0, true},
-}
-
 func nsColor(c platform.Color) id {
 	return msgColor(class("NSColor"), sel("colorWithSRGBRed:green:blue:alpha:"),
 		float64(c.R)/255, float64(c.G)/255, float64(c.B)/255, float64(c.A)/255)
@@ -554,7 +484,6 @@ func (w *window) cleanup() {
 	if !popover {
 		w.orderOutClosing()
 	}
-	w.closeWebViews()
 	w.closed = true
 	w.releaseChildren()
 	b := w.b
@@ -565,7 +494,6 @@ func (w *window) cleanup() {
 		w.cleanupPopover()
 	}
 	delete(b.byDelegate, w.delegate)
-	delete(b.byWebView, w.web)
 	delete(b.byNSWindow, w.win)
 	if inputRegionClosed != nil {
 		inputRegionClosed(w)
@@ -606,8 +534,7 @@ func (w *window) orderOutClosing() {
 	}
 }
 
-func (w *window) Handle() uintptr        { return uintptr(w.win) }
-func (w *window) WebViewHandle() uintptr { return uintptr(w.web) }
+func (w *window) Handle() uintptr { return uintptr(w.win) }
 
 func (w *window) SetTitle(title string) {
 	withPool(func() { send(w.win, "setTitle:", uintptr(nsString(title))) })
@@ -719,7 +646,7 @@ func (w *window) IsMaximizable() bool {
 
 func (w *window) SetAlwaysOnTop(v bool) {
 	w.onTop = v
-	if w.host != nil || w.opts.Flyout != nil {
+	if w.opts.Flyout != nil {
 		level := uintptr(nsNormalWindowLevel)
 		if v {
 			level = nsFloatingWindowLevel
@@ -1147,12 +1074,6 @@ func (w *window) takeKeyWithoutActivating() {
 }
 
 func (w *window) Focus() {
-	if w.host != nil {
-		if !w.closed {
-			send(w.win, "makeFirstResponder:", uintptr(w.web))
-		}
-		return
-	}
 	if w.opts.Flyout != nil {
 		w.Show() // the key window only when it takes the keyboard
 		return
@@ -1184,7 +1105,7 @@ func (w *window) IsFocused() bool {
 // without one, smaller before. A window in full screen has none.
 func (w *window) CornerRadius() float64 {
 	switch {
-	case w.host != nil || w.IsFullScreen():
+	case w.IsFullScreen():
 		return 0
 	case w.radius > 0:
 		return float64(w.radius)
@@ -1231,9 +1152,6 @@ func (w *window) Center()            { send(w.win, "center") }
 func (w *window) SetBackgroundColor(c platform.Color) {
 	withPool(func() {
 		switch {
-		case w.host != nil:
-			// A web view's window is its host's.
-			w.clipBackground(c)
 		case w.glassClear:
 			// The glass shows what is behind the window, the color once it goes.
 			w.systemBacking = false
@@ -1248,10 +1166,6 @@ func (w *window) SetBackgroundColor(c platform.Color) {
 			send(send(w.view, "layer"), "setBackgroundColor:", uintptr(send(nsColor(c), "CGColor")))
 		default:
 			send(w.win, "setBackgroundColor:", uintptr(nsColor(c)))
-		}
-		send(w.web, "setValue:forKey:", uintptr(nsBool(false)), uintptr(nsString("drawsBackground")))
-		if respondsTo(w.web, "setUnderPageBackgroundColor:") {
-			send(w.web, "setUnderPageBackgroundColor:", uintptr(nsColor(c)))
 		}
 	})
 }
@@ -1357,9 +1271,8 @@ func (w *window) SetVibrancy(material string) {
 				send(w.effect, "setState:", w.effectState())
 			}
 			send(w.effect, "setAutoresizingMask:", nsViewWidthHeightSizable)
-			// Behind the page and a docked inspector.
+			// Behind the content and a docked inspector.
 			send(w.view, "addSubview:positioned:relativeTo:", uintptr(w.effect), ^uintptr(0), 0) // NSWindowBelow
-			send(w.web, "setValue:forKey:", uintptr(nsBool(false)), uintptr(nsString("drawsBackground")))
 			w.roundEffect()
 			if glass {
 				w.clearForGlass()
@@ -1552,10 +1465,6 @@ func (w *window) TitleBarDoubleClicked() {
 }
 
 func (w *window) Close() {
-	if w.host != nil {
-		w.closeWebView()
-		return
-	}
 	if w.closed {
 		return
 	}
@@ -1659,12 +1568,6 @@ func draggedFiles(info id) []string {
 	return paths
 }
 
-func (w *window) DroppedFiles() []string {
-	paths := w.dropped
-	w.dropped = nil
-	return paths
-}
-
 func (b *Backend) windowFor(delegate id) *window {
 	w := b.byDelegate[delegate]
 	if w == nil || w.closed {
@@ -1674,24 +1577,10 @@ func (b *Backend) windowFor(delegate id) *window {
 }
 
 func registerWindowClasses() {
-	// WebKit moves the keyboard out of a page past its ends through the
-	// window's key view loop: a web view in native UI gives it back to
-	// the content.
-	selectKeyView := func(class string, back bool) func(id, objc.SEL, id) {
-		return func(self id, cmd objc.SEL, view id) {
-			if w := webViewOf(view); w != nil && w.host != nil {
-				w.tabOut(back)
-				return
-			}
-			sendSuper(self, class, cmd, uintptr(view))
-		}
-	}
 	classDef("MyGoWindow", "NSWindow", nil, []objc.MethodDef{
 		method("orderWindow:relativeTo:", orderWindowRelativeTo("MyGoWindow")),
 		method("canBecomeKeyWindow", func(self id, _ objc.SEL) bool { return true }),
 		method("canBecomeMainWindow", func(self id, _ objc.SEL) bool { return true }),
-		method("selectKeyViewFollowingView:", selectKeyView("MyGoWindow", false)),
-		method("selectKeyViewPrecedingView:", selectKeyView("MyGoWindow", true)),
 	})
 	// A panel (WindowOptions.Panel) takes the keyboard, without
 	// activating the app, and is never the main window.
@@ -1706,8 +1595,6 @@ func registerWindowClasses() {
 		// past windowShouldClose: the app closes it then, as the user closing
 		// it, which OnClose listeners may prevent.
 		method("cancelOperation:", func(self id, _ objc.SEL, sender id) {}),
-		method("selectKeyViewFollowingView:", selectKeyView("MyGoPanel", false)),
-		method("selectKeyViewPrecedingView:", selectKeyView("MyGoPanel", true)),
 	})
 
 	// A flyout's panel becomes the key window only when it takes the
@@ -1718,15 +1605,11 @@ func registerWindowClasses() {
 			return w != nil && w.flyout.Focusable
 		}),
 		method("canBecomeMainWindow", func(self id, _ objc.SEL) bool { return false }),
-		method("selectKeyViewFollowingView:", selectKeyView("MyGoFlyout", false)),
-		method("selectKeyViewPrecedingView:", selectKeyView("MyGoFlyout", true)),
 	})
-
-	registerClipViewClass()
 
 	b := func() *Backend { return theBackend }
 	classDef("MyGoWindowDelegate", "NSObject",
-		[]string{"NSWindowDelegate", "WKNavigationDelegate", "WKUIDelegate", "WKScriptMessageHandler", "WKDownloadDelegate", "NSPopoverDelegate"},
+		[]string{"NSWindowDelegate", "NSPopoverDelegate"},
 		append(popoverDelegateMethods(), []objc.MethodDef{
 			// NSWindowDelegate
 			method("windowShouldClose:", func(self id, _ objc.SEL, sender id) bool {

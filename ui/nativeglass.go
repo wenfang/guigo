@@ -3,9 +3,9 @@ package ui
 import (
 	"slices"
 
+	"github.com/wenfang/guigo/platform"
 	"github.com/wenfang/guigo/ui/render/scene"
 	"github.com/wenfang/guigo/ui/style"
-	"github.com/wenfang/guigo/platform"
 )
 
 // NativeGlassSpec is how an element asks for the system's glass
@@ -33,7 +33,8 @@ func (p *Painter) NativeGlassSupported() bool { return p.e.ctx.NativeGlassSuppor
 // its Radius, where the window's surface draws it (NativeGlassSupported):
 // the element leaves a hole in the frame, after its background, and the
 // system's glass view, under the surface, shows what is under the window
-// there, as a WebView's page shows. What the element holds paints over
+// there, as the system's glass view shows what is under it. What the
+// element holds paints over
 // the glass. The element paints the hole with Draw: an app's Draw on it
 // replaces it. Where the surface has no glass, it does nothing.
 func (el Element) NativeGlass(spec NativeGlassSpec) Element {
@@ -64,7 +65,7 @@ func (el Element) NativeGlass(spec NativeGlassSpec) Element {
 
 // Hole leaves a hole in the frame, r rounded by radii (from the top-left
 // corner clockwise), through which what is under the window's surface
-// shows: the page of a WebView, or the system's glass (NativeGlass).
+// shows: the system's glass (NativeGlass).
 // What painted before it there is gone; what paints after it paints over
 // it.
 func (p *Painter) Hole(r Rect, radii [4]float32) {

@@ -18,9 +18,8 @@ func FramePixels(width, height, scale float32) (int, int) {
 	return int(math.Ceil(float64(width * scale))), int(math.Ceil(float64(height * scale)))
 }
 
-// Surface is the drawing area of a window created with
-// WindowOptions.Surface, which shows content Guigo draws itself (package
-// ui) instead of a webview. Its methods run on the main thread.
+// Surface is the drawing area of a window, which shows content Guigo
+// draws itself (package ui). Its methods run on the main thread.
 type Surface interface {
 	// Native returns the native objects a GPU renderer draws into, which it
 	// calls before making one: a surface that shows frames drawn in memory
@@ -56,16 +55,6 @@ type Surface interface {
 	CancelDataDrag()
 	// SetDropFormats registers the formats the content can receive.
 	SetDropFormats([]transfer.Format)
-	// NewWebView creates a web view under the surface, hidden until
-	// PlaceWebViews shows it. Of opts, the options of a webview apply
-	// (UserScripts, Schemes, DevTools, UserAgent, Zoom, BackgroundColor,
-	// Transparent); h hears of its page.
-	NewWebView(opts *WindowOptions, h WindowHandler) (WebView, error)
-	// PlaceWebViews shows the web views of the surface where the content's
-	// last frame shows them, in the order it painted them, and hides the
-	// others, which keep their pages. A press on one, which takes it,
-	// comes as WebViewPress.
-	PlaceWebViews(views []WebViewPlacement)
 }
 
 // DMABUFPresenter shows a GPU renderer's frames on a surface by the
@@ -152,21 +141,6 @@ type GlassPlacement struct {
 	Style int
 	// Tint colors the glass, nil for none.
 	Tint *Color
-}
-
-// ViewSurface is a Surface that shows views of the platform's own under
-// it, as it shows web views: those of native modules (package native),
-// shown with ui.NativeView. macOS's and Windows' surfaces are.
-type ViewSurface interface {
-	// EmbedView puts view, an NSView on macOS, or on Windows content
-	// IDCompositionVisual::SetContent takes (an IDXGISwapChain1 made with
-	// CreateSwapChainForComposition, scaled to the element, or an
-	// IDCompositionSurface), under the surface, hidden
-	// until PlaceWebViews shows it as it shows a web view. The WebView it
-	// returns stands for it there; of its Page, only what concerns a view
-	// applies (Focus, TabInto, Close, which takes the view out of the
-	// window and lets go of it). The surface keeps view while it shows it.
-	EmbedView(view uintptr) (WebView, error)
 }
 
 // GlassSurface is a Surface that draws the system's glass under its
@@ -330,14 +304,6 @@ type StackScreen struct {
 	Title string
 	// HideTabs tells that the bar of tabs hides while the screen shows.
 	HideTabs bool
-}
-
-// PluginViewSurface is a Surface that holds native views of plugins' native
-// code, as it does web views: under it, where its frames leave holes. The
-// WebView of one has no page: only its place, its keyboard and Close do
-// anything.
-type PluginViewSurface interface {
-	NewPluginView(viewType string, args []byte, h WindowHandler) (WebView, error)
 }
 
 // IdleSurface is a Surface that can give back memory once frames stop.
@@ -620,21 +586,10 @@ const (
 	DataDragLeave
 	DataDrop
 	// SurfaceRenew reports that the native objects a GPU renderer draws
-	// into changed (Surface.Native), as a window of Windows composes its
-	// frames once it has web views: the content makes its renderer again,
+	// into changed (Surface.Native): the content makes its renderer again,
 	// or, for one that outlives them (Android's EGL context), lets go of
 	// what draws into the old ones and attaches it to the new ones.
 	SurfaceRenew
-	// WebViewPress reports that Button went down at X, Y on a web view
-	// the content shows there (Surface.PlaceWebViews), which takes the
-	// press and what follows: the content notes it, as popovers close for
-	// a press outside them, but handles none of it.
-	WebViewPress
-	// WebViewTabOut reports that Tab moved the keyboard out of WebView
-	// past its page's last element, or Shift+Tab (Mods) past its first:
-	// the surface has the keyboard again, and the content moves the focus
-	// on from the web view's element.
-	WebViewTabOut
 	// SurfaceLowMemory reports that the system is short of memory: the
 	// content lets go of what it can make again.
 	SurfaceLowMemory
@@ -650,14 +605,7 @@ const (
 	// of StackSurface.SetStack, with its back button or a swipe: To is how
 	// many screens stay.
 	SurfaceStackPopped
-	// WebViewKey reports Key with Mods, pressed in the page of WebView,
-	// which has the keyboard, and which the page left unhandled: it did
-	// not cancel it, type it into an editable element or compose with it,
-	// and it is neither Tab nor a modifier key on its own. The content
-	// takes it as if the web view's element had the focus, and the
-	// keyboard stays with the page.
-	WebViewKey
-	// TouchDown, TouchMove, TouchUp and TouchCancel report a finger on a
+	// SurfaceStackPopped reports that the user took screens off the stack
 	// touchscreen landing, moving, lifting or taken by the system (as for
 	// an edge's gesture, where no TouchUp follows) at X, Y, with Pressure
 	// and the size of its contact (Width, Height) where the device tells
@@ -761,8 +709,6 @@ type SurfaceEvent struct {
 	// TouchDown, TouchMove, TouchUp and TouchCancel.
 	ID     uint64
 	Action AccessActionKind
-	// WebView is WebViewTabOut's and WebViewKey's.
-	WebView WebView
 	// Canceled marks a PointerUp of a finger the system took away, as a second
 	// finger or its own gesture does: it clicks nothing and throws nothing.
 	Canceled bool

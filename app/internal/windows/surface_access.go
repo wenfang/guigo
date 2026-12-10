@@ -891,17 +891,8 @@ func initUIA() {
 		return e, sOK
 	}
 
-	// The node of a web view's page is WebView2's provider of the page,
-	// in the place of the window WebView2 shows it with (ifaceHwndOverride):
-	// it answers with that provider (pageCall), and has no runtime
-	// identifier of its own.
 	uiaVtbls[ifaceSimple] = vtbl(
 		cb(func(this, p uintptr) uintptr { // get_ProviderOptions
-			if e := uiaOf(this); e.onPage() {
-				if hr, ok := e.pageCall(uiaGetProviderOptions, p); ok {
-					return hr
-				}
-			}
 			*(*int32)(native(p)) = 0x2 | 0x20 // ServerSideProvider, UseComThreading
 			return sOK
 		}),
@@ -909,11 +900,6 @@ func initUIA() {
 			e, hr := live(this)
 			if e == nil {
 				return hr
-			}
-			if e.onPage() {
-				if hr, ok := e.pageCall(uiaGetPatternProvider, pattern, p); ok && hr != eNotImpl {
-					return hr
-				}
 			}
 			if i, ok := uiaPatterns[pattern]; ok && e.supports(i) {
 				return out(p, e, i)
@@ -927,11 +913,6 @@ func initUIA() {
 			if e == nil {
 				return hr
 			}
-			if e.onPage() {
-				if hr, ok := e.pageCall(uiaGetPropertyValue, property, p); ok && hr != eNotImpl {
-					return hr
-				}
-			}
 			e.property(int(property), v)
 			return sOK
 		}),
@@ -940,11 +921,6 @@ func initUIA() {
 			if e.root && !e.dead {
 				r, _, _ := procUiaHostProviderFromHwnd.Call(e.tree.s.hwnd, p)
 				return r
-			}
-			if e.onPage() {
-				if hr, ok := e.pageCall(uiaGetHostRawElementProvider, p); ok {
-					return hr
-				}
 			}
 			return out(p, nil, 0)
 		}),
@@ -994,7 +970,7 @@ func initUIA() {
 				return hr
 			}
 			id := e.runtimeID()
-			if id == nil || e.page() != nil { // a page's is its window's
+			if id == nil {
 				return sOK
 			}
 			sa, _, _ := procSafeArrayCreateVector.Call(vtI4, 0, uintptr(len(id)))
@@ -1024,10 +1000,6 @@ func initUIA() {
 			e, hr := live(this)
 			if e == nil {
 				return hr
-			}
-			if v := e.page(); v != nil {
-				v.focusWebView()
-				return sOK
 			}
 			procSetFocus.Call(e.tree.s.hwnd)
 			if e.root || e.n.Actions&platform.ActionFocus == 0 {
@@ -1060,17 +1032,6 @@ func initUIA() {
 		return e.setRangeValue(math.Float64frombits(uint64(v)))
 	})
 	fromPoint, setValue := uiaThunks()
-
-	uiaVtbls[ifaceHwndOverride] = vtbl(
-		cb(func(this, hwnd, p uintptr) uintptr { // GetOverrideProviderForHwnd
-			e, hr := live(this)
-			*(*uintptr)(native(p)) = 0
-			if e == nil {
-				return hr
-			}
-			return out(p, e.tree.pageOfWindow(hwnd), ifaceSimple)
-		}),
-	)
 
 	uiaVtbls[ifaceText] = vtbl(textProviderMethods()...)
 	initTextRanges()
@@ -1519,65 +1480,3 @@ const (
 	uiaGetPropertyValue          = 5
 	uiaGetHostRawElementProvider = 6
 )
-
-// page returns the web view whose page the element stands for, if any.
-func (e *uiaElement) page() *window {
-	v, ok := e.n.WebView.(*window)
-	if !ok || v.closed || v.comp == 0 || v.host == nil || v.host.surface != e.tree.s {
-		return nil
-	}
-	return v
-}
-
-// onPage reports whether the element may stand for a web view's page,
-// before its pageCall: making the arguments of one allocates, which the
-// calls UI Automation makes of every other element need not.
-func (e *uiaElement) onPage() bool { return e.n.WebView != nil }
-
-// pageCall calls a method of WebView2's provider of the page the element
-// stands for, and reports whether it is one's.
-func (e *uiaElement) pageCall(method int, args ...uintptr) (uintptr, bool) {
-	v := e.page()
-	if v == nil || e.dead {
-		return 0, false
-	}
-	p := v.automationProvider()
-	if p == 0 {
-		return 0, false
-	}
-	simple := queryInterface(p, &uiaIIDs[ifaceSimple])
-	if simple == 0 {
-		return 0, false
-	}
-	defer release(simple)
-	return comCall(simple, method, args...), true
-}
-
-// pageOfWindow returns the node of the page that WebView2 shows with the
-// window hwnd, a child of the surface's, if one does.
-func (t *uiaTree) pageOfWindow(hwnd uintptr) *uiaElement {
-	env4 := queryInterface(t.s.w.b.env, &iidICoreWebView2Environment4)
-	if env4 == 0 {
-		return nil
-	}
-	defer release(env4)
-	var p uintptr
-	if failed(comCall(env4, env4GetAutomationProviderForWindow, hwnd, uintptr(unsafe.Pointer(&p)))) || p == 0 {
-		return nil
-	}
-	defer release(p)
-	want := queryInterface(p, &iidIUnknown)
-	defer release(want)
-	for _, e := range t.order {
-		if v := e.page(); v != nil {
-			if q := v.automationProvider(); q != 0 {
-				got := queryInterface(q, &iidIUnknown)
-				release(got)
-				if got == want {
-					return e
-				}
-			}
-		}
-	}
-	return nil
-}

@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"slices"
 	"time"
 
 	"github.com/wenfang/guigo/platform"
@@ -63,42 +62,6 @@ func (t *Tester) UsePointer(pointer PointerType, pressure float32) {
 // the user acting (Context.WriteClipboardThen); nil lets them through
 // again.
 func (t *Tester) FailClipboard(err error) { t.h.clip.err = err }
-
-// WebViewAt returns the web view (WebView) that takes the pointer at p,
-// as the window shows it: where the last frame showed it and painted
-// nothing over it that takes the pointer; nil for none.
-func (t *Tester) WebViewAt(p Point) NativeWebView {
-	if w := t.webViewAt(p); w != nil {
-		return w.v
-	}
-	return nil
-}
-
-// webViewAt returns the element showing the web view that takes the
-// pointer at p, in the window's DIPs, nil for none.
-func (t *Tester) webViewAt(p Point) *webElem {
-	w, ok := t.e.web.(*webViews)
-	if !ok {
-		return nil
-	}
-	for i, pl := range slices.Backward(w.placed) {
-		if i < len(w.shown) && pl.At(float64(p.X), float64(p.Y)) {
-			return w.shown[i]
-		}
-	}
-	return nil
-}
-
-// pageTakes reports whether a web view takes a press at the middle of
-// r, a box of id's, as the system gives it the pointer before the
-// window, and whether it is id's own, or one it holds or is in.
-func (t *Tester) pageTakes(id nodeID, r Rect) (taken, own bool) {
-	w := t.webViewAt(t.e.windowPoint(r.Center()))
-	if w == nil {
-		return false, false
-	}
-	return true, t.e.inside(id, w.id) || t.e.inside(w.id, id)
-}
 
 // openURLThen notes a URL OpenURLThen opened, and tells done what
 // FailOpenURL says, at the next frame.

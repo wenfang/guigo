@@ -1,7 +1,6 @@
 // The calls Go makes of the host (HostCalls), on the main thread.
 
 import UIKit
-import WebKit
 import UserNotifications
 import UniformTypeIdentifiers
 import Security
@@ -106,18 +105,16 @@ final class Host: NSObject, HostCalls, UNUserNotificationCenterDelegate, UIDocum
     func createWindow(_ c: CreateWindowCall) -> CreateWindowReply {
         var r = CreateWindowReply()
         let w: HostWindow
-        if c.surface {
-            let s = SurfaceWindow(id: c.id)
-            r.layer = Int(bitPattern: Unmanaged.passUnretained(s.drawHost).toOpaque())
-            w = s
-        } else if !c.viewType.isEmpty {
+        if !c.viewType.isEmpty {
             guard let v = PluginHost.makeView(c.viewType, id: c.id, args: c.viewArgs) else {
                 r.error = "mygo: no view \(c.viewType) in this app"
                 return r
             }
             w = PluginViewWindow(id: c.id, view: v)
         } else {
-            w = WebWindow(id: c.id, c)
+            let s = SurfaceWindow(id: c.id)
+            r.layer = Int(bitPattern: Unmanaged.passUnretained(s.drawHost).toOpaque())
+            w = s
         }
         if c.hasBackground { w.setBackground(UIColor(rgba: c.background)) }
         w.ownScene = c.ownScene && Scenes.available
@@ -208,68 +205,6 @@ final class Host: NSObject, HostCalls, UNUserNotificationCenterDelegate, UIDocum
 
     func setBackground(_ c: SetBackgroundCall) { windows[c.id]?.setBackground(UIColor(rgba: c.color)) }
     func focus(_ c: FocusCall) { windows[c.id]?.focus() }
-
-    // Pages.
-
-    func web(_ id: Int) -> WebWindow? { windows[id] as? WebWindow }
-
-    func loadURL(_ c: LoadURLCall) { web(c.id)?.load(c.url) }
-    func loadHTML(_ c: LoadHTMLCall) { web(c.id)?.loadHTML(c.html, base: c.baseURL) }
-    func reload(_ c: ReloadCall) {
-        if c.ignoreCache { web(c.id)?.webView.reloadFromOrigin() } else { web(c.id)?.webView.reload() }
-    }
-    func stopLoading(_ c: StopLoadingCall) { web(c.id)?.webView.stopLoading() }
-    func goBack(_ c: GoBackCall) { web(c.id)?.webView.goBack() }
-    func goForward(_ c: GoForwardCall) { web(c.id)?.webView.goForward() }
-    func eval(_ c: EvalCall) { web(c.id)?.webView.evaluateJavaScript(c.js, completionHandler: nil) }
-
-    func callAsync(_ c: CallAsyncCall) {
-        guard let w = web(c.id) else {
-            Go.send(Event.asyncResult(req: c.req, result: "", error: "mygo: the window is closed"))
-            return
-        }
-        w.webView.callAsyncJavaScript(c.body, arguments: [:], in: nil, in: .page) { result in
-            switch result {
-            case .success(let v):
-                Go.send(Event.asyncResult(req: c.req, result: (v as? String) ?? "", error: ""))
-            case .failure(let e):
-                // The exception's own message, as "SyntaxError: …", which Eval
-                // looks for to run a script of statements as a function body;
-                // the description is WebKit's "A JavaScript exception occurred".
-                let msg = (e as NSError).userInfo["WKJavaScriptExceptionMessage"] as? String
-                Go.send(Event.asyncResult(req: c.req, result: "", error: msg ?? e.localizedDescription))
-            }
-        }
-    }
-
-    func setZoom(_ c: SetZoomCall) { web(c.id)?.webView.pageZoom = CGFloat(c.factor) }
-    func setUserAgent(_ c: SetUserAgentCall) { web(c.id)?.webView.customUserAgent = c.userAgent.isEmpty ? nil : c.userAgent }
-    func setUserScripts(_ c: SetUserScriptsCall) { web(c.id)?.setScripts(c.scripts, c.scriptFlags) }
-
-    func capturePage(_ c: CapturePageCall) {
-        guard let w = web(c.id) else {
-            Go.send(Event.captured(req: c.req, png: [], error: "mygo: the window is closed"))
-            return
-        }
-        w.webView.takeSnapshot(with: nil) { image, error in
-            if let png = image?.pngData() {
-                Go.send(Event.captured(req: c.req, png: Array(png), error: ""))
-            } else {
-                Go.send(Event.captured(req: c.req, png: [], error: error?.localizedDescription ?? "mygo: no snapshot"))
-            }
-        }
-    }
-
-    func userAgent(_ c: UserAgentCall) -> UserAgentReply {
-        var r = UserAgentReply()
-        r.userAgent = web(c.id)?.userAgent ?? ""
-        return r
-    }
-
-    func schemeRespond(_ c: SchemeRespondCall) { SchemeHandler.respond(c) }
-    func schemeData(_ c: SchemeDataCall) { SchemeHandler.data(c) }
-    func schemeFinish(_ c: SchemeFinishCall) { SchemeHandler.finish(c.req) }
-    func schemeFail(_ c: SchemeFailCall) { SchemeHandler.fail(c.req, c.message) }
 
     // Dialogs.
 

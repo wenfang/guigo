@@ -15,6 +15,4 @@ func linkNotificationImages() { linux.LinkNotificationImages() }
 
 func linkMenuIcons() { linux.LinkMenuIcons() }
 
-func linkDMABUFProbe() { linux.LinkDMABUFProbe() }
-
 func linkTrays() { linux.LinkTrays() }

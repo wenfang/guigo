@@ -131,6 +131,8 @@ func armPass() {
 	caPassArmed = true
 }
 
+const nsWindowBelow = ^uintptr(0) // NSWindowBelow, for addSubview:positioned:relativeTo:
+
 type surface struct {
 	w        *window
 	view     id
@@ -198,18 +200,8 @@ type surface struct {
 	accessDead    bool
 	dataDrag      *macDataSource
 	dragOperation transfer.Operation
-	// pageDrag is the web view the drag came in over last, if any: its
-	// page takes the drag, and hears the rest of it (webViewAtDrag).
-	// pageDropped says the drop came, and the page took it: the rest of the
-	// drag (concludeDragOperation:) is the page's, but draggingExited:
-	// after it is AppKit's afterthought, not the page's.
-	pageDrag    *window
-	pageDropped bool
-	// placed are where the content shows the window's web views, under
-	// it (webview.go).
-	placed []platform.WebViewPlacement
-	// glass are the system's glass views by element, under the content
-	// and above the web views; glassShown is their order, bottom to top.
+	// glass are the system's glass views by element, under the content;
+	// glassShown is their order, bottom to top.
 	glass      map[uint64]id
 	glassShown []id
 }
@@ -722,17 +714,8 @@ var cursorFallbacks = map[platform.Cursor]string{
 	platform.CursorCell:         "crosshairCursor",
 }
 
-// applyCursor sets the content's cursor, unless the pointer is over a
-// web view, whose page sets its own.
+// applyCursor sets the content's cursor.
 func (s *surface) applyCursor() {
-	if len(s.placed) > 0 {
-		p := msgPoint(class("NSEvent"), sel("mouseLocation"))
-		inWindow := msgRectToRect(s.w.win, sel("convertRectFromScreen:"), NSRect{Origin: p})
-		local := msgPointFromView(s.view, sel("convertPoint:fromView:"), inWindow.Origin, 0)
-		if s.webViewAt(local.X, local.Y) != nil {
-			return
-		}
-	}
 	send(nsCursor(s.cursor), "set")
 }
 
@@ -1241,35 +1224,12 @@ func registerSurfaceClass() {
 			}
 		})
 	}
-	// A drag over a web view is its page's. AppKit sends a drag to the view
-	// under the pointer, which is the surface: the web views are under it
-	// (webview.go), and only its hitTest: lets the pointer through, which
-	// AppKit asks the mouse's events, not a drag's. The surface hands the
-	// drag to the web view, whose page gets the events WebKit makes of it,
-	// as in a window of its own.
+	// A drag over the content is the content's.
 	dragged := func(self id, cmd objc.SEL, info id) uint {
 		s := b().surfaceOf(self)
 		if s == nil {
 			return 0
 		}
-		if wv := s.webViewAtDrag(info); wv != nil {
-			// The page the pointer came in over from hears that it left,
-			// as a page of a window does when the pointer goes to another.
-			s.pageDragTo(wv, info, cmd == sel("draggingEntered:"))
-			// draggingEntered: and draggingUpdated: both answer an
-			// NSDragOperation, so the selector goes on as it stands.
-			if op := uint(objc.Send[uintptr](wv.web, cmd, uintptr(info))); op != 0 {
-				return op
-			}
-			// WebKit answers none while its page takes the drag (it asks
-			// the page's handlers during the drop, not here): the surface
-			// takes the drag on the page's behalf, or AppKit would send no
-			// drop to it.
-			return uint(send(info, "draggingSourceOperationMask"))
-		}
-		// The drag is over the content: a page it left hears of that, and
-		// the content takes the drag.
-		s.pageDragTo(nil, info, false)
 		return s.nativeDataOperation(info)
 	}
 	methods := []objc.MethodDef{
@@ -1282,60 +1242,17 @@ func registerSurfaceClass() {
 			}
 		}),
 		// The surface takes any drop itself (nativeDataEvent reads the
-		// pasteboard); a page's awaits the drop, on the web view.
-		method("prepareForDragOperation:", func(self id, _ objc.SEL, info id) bool {
-			s := b().surfaceOf(self)
-			if s == nil {
-				return true
-			}
-			if wv := s.webViewAtDrag(info); wv != nil {
-				// WebKit answers no here even where its page takes the
-				// drop, as a web view of a window answers no too: the page
-				// hears of the drag and takes the drop itself.
-				s.pageDragTo(wv, info, false)
-				objc.Send[bool](wv.web, objc.RegisterName("prepareForDragOperation:"), uintptr(info))
-				return true
-			}
-			return true
-		}),
+		// pasteboard).
 		method("performDragOperation:", func(self id, _ objc.SEL, info id) bool {
 			s := b().surfaceOf(self)
 			if s == nil {
 				return false
 			}
-			if wv := s.pageDrag; wv != nil {
-				// The page concludes its own drag once this returns
-				// (concludeDragOperation:), so its web view is kept until
-				// then; a drop the page refused is the surface's to forget.
-				s.pageDropped = s.pageDrop(wv, info)
-				if !s.pageDropped {
-					s.pageDrag, s.pageDropped = nil, false
-				}
-				return s.pageDropped
-			}
 			return s.nativeDataEvent(info, platform.DataDrop)
-		}),
-		method("concludeDragOperation:", func(self id, _ objc.SEL, info id) {
-			if s := b().surfaceOf(self); s != nil {
-				if wv := s.pageDragEnd(); wv != nil {
-					objc.Send[struct{}](wv.web, objc.RegisterName("concludeDragOperation:"), uintptr(info))
-				}
-			}
 		}),
 	}
 	classDef("MyGoSurfaceView", "NSView", []string{"NSTextInputClient", "NSTextContent"}, append(append(methods, accessViewMethods()...), []objc.MethodDef{
 		method("isFlipped", func(self id, _ objc.SEL) bool { return true }),
-		// The pointer goes through to the web views under the surface
-		// where the content shows them (webview.go).
-		method("hitTest:", func(self id, cmd objc.SEL, p NSPoint) id {
-			if s := b().surfaceOf(self); s != nil && len(s.placed) > 0 {
-				local := msgPointFromView(self, sel("convertPoint:fromView:"), p, send(self, "superview"))
-				if s.webViewAt(local.X, local.Y) != nil {
-					return 0
-				}
-			}
-			return sendSuperPoint(self, "MyGoSurfaceView", cmd, p)
-		}),
 		method("acceptsFirstResponder", func(self id, _ objc.SEL) bool { return true }),
 		method("acceptsFirstMouse:", func(self id, _ objc.SEL, ev id) bool {
 			s := b().surfaceOf(self)

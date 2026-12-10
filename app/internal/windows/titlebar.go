@@ -9,14 +9,13 @@ import (
 	"strings"
 	"unsafe"
 
-	"github.com/wenfang/guigo/app/internal/bridge"
 	"github.com/wenfang/guigo/platform"
 )
 
 // A window with a hidden title bar has no caption: the page fills the
 // window, and the backend puts minimize, maximize or restore, and close over
 // the page's top-right corner, drawn as Windows 11 draws its own. Two child
-// windows sit above the webview:
+// windows sit above the surface:
 //
 //   - The buttons: a layered window whose pixels carry their alpha
 //     (UpdateLayeredWindow), so the page shows around the glyphs; in a
@@ -99,7 +98,7 @@ type captionBar struct {
 func newCaptionBar(w *window) *captionBar {
 	c := &captionBar{w: w, hot: -1, pressed: -1}
 	if w.noRedirect {
-		// Layered, so that it blends over the webview instead of cutting
+		// Layered, so that it blends over the surface instead of cutting
 		// its rectangle out of it, and shown through DirectComposition.
 		c.buttons = createWindow(wsExLayered|wsExNoRedirect, captionClass, "", wsChild|wsClipSiblings, 0, 0, 0, 0, w.hwnd)
 		if c.buttons != 0 {
@@ -166,7 +165,6 @@ func (w *window) TitleBar() platform.TitleBar {
 
 // titleBarScript tells the first page the room of the window controls, at
 // document start.
-func (w *window) titleBarScript() string { return bridge.TitleBarScript(w.TitleBar(), w.opts.Zoom) }
 
 // captionChanged lays the controls out again after the window gained or lost
 // a button, or entered or left full screen, and tells the page.
@@ -179,9 +177,9 @@ func (w *window) captionChanged() {
 	w.h.TitleBarChanged()
 }
 
-// layout puts the buttons at the top-right corner, above the webview, and
+// layout puts the buttons at the top-right corner, above the surface, and
 // paints them. It runs when the window changes size, state or DPI, when the
-// webview appears, and when the buttons change.
+// surface appears, and when the buttons change.
 func (c *captionBar) layout() {
 	w := c.w
 	if w.IsMinimized() {
@@ -201,7 +199,7 @@ func (c *captionBar) layout() {
 	if w.fullScreen || width == 0 {
 		show = swpHideWindow
 	}
-	// HWND_TOP (0): above the webview's window, created after them.
+	// HWND_TOP (0): above the surface's window, created after them.
 	procSetWindowPos.Call(c.buttons, 0, uintptr(x), 0, uintptr(width), uintptr(height), swpNoActivate|show)
 	if c.snap != 0 {
 		placeSnap(c, dpi)

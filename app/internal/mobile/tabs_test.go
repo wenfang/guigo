@@ -78,7 +78,7 @@ func TestSetStackSendsHideTabs(t *testing.T) {
 	var win *window
 	var err error
 	onMain(b, func() {
-		win, err = b.newWindow(&platform.WindowOptions{Surface: true}, quietWindow{})
+		win, err = b.newWindow(&platform.WindowOptions{}, quietWindow{})
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -389,7 +389,7 @@ func TestScrollsAt(t *testing.T) {
 	var win *window
 	onMain(b, func() {
 		var err error
-		win, err = b.newWindow(&platform.WindowOptions{Surface: true}, sh)
+		win, err = b.newWindow(&platform.WindowOptions{}, sh)
 		if err != nil {
 			t.Fatal(err)
 		}

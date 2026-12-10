@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/platform"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // TestSameAccessNodeFields: a node differing from another in any one
@@ -20,8 +20,6 @@ func TestSameAccessNodeFields(t *testing.T) {
 		switch v.Kind() {
 		case reflect.Slice:
 			v.Set(reflect.MakeSlice(v.Type(), 1, 1))
-		case reflect.Interface:
-			v.Set(reflect.ValueOf(&someWebView{}))
 		case reflect.Struct:
 			v.Field(0).Set(reflect.ValueOf(1.0).Convert(v.Field(0).Type()))
 		case reflect.String:
@@ -89,9 +87,6 @@ func TestAccessTreeRetained(t *testing.T) {
 		t.Errorf("typing with a screen reader allocates %v times a key pair", allocs)
 	}
 }
-
-// someWebView is a web view to tell apart from none.
-type someWebView struct{ platform.WebView }
 
 func field(t *platform.AccessTree, placeholder string) string {
 	for _, n := range t.Nodes {

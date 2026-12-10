@@ -43,10 +43,7 @@ import (
 // realizes their contexts, so that GTK can tell of an element added or
 // removed: GTK emits children-changed on the parent as an element's
 // hidden state changes, which an element added turns off and one going
-// turns on. An element whose parent changes is made anew. The page of a
-// web view is inside the element standing for it: its WebKitWebView is
-// the element's child, and the GtkFixed holding the web views is hidden
-// from assistive technology.
+// turns on. An element whose parent changes is made anew.
 //
 // The functions are written into the interfaces' structures at offsets
 // of GTK's headers, only those the running GTK's version has.
@@ -610,9 +607,6 @@ type accessTree struct {
 	// focused is the element of focus, which an element made anew under
 	// the same ID replaces.
 	focused *accessNode
-	// hidden tells that the GtkFixed holding the web views is hidden from
-	// assistive technology, which finds the pages in the elements.
-	hidden bool
 }
 
 // accessNode is an element of the tree, with its object and its context.
@@ -629,9 +623,6 @@ type accessNode struct {
 	// text is the text GtkAccessibleText reads: the value of a text field,
 	// the label of a text.
 	text []rune
-	// page is the WebKitWebView of the web view the element stands for,
-	// its only child.
-	page ptr
 }
 
 // implementSurfaceAccess makes MyGoWidget's first accessible child the
@@ -777,7 +768,6 @@ func (s *surface) destroyAccess() {
 		return
 	}
 	s.access = nil
-	t.graft(nil)
 	for _, an := range t.nodes {
 		an.release()
 	}
@@ -942,7 +932,6 @@ func (t *accessTree) update(tree *platform.AccessTree) {
 			an.setHidden(false)
 		}
 	}
-	t.graft(list)
 	for _, an := range gone {
 		an.release()
 	}
@@ -1094,38 +1083,6 @@ func (an *accessNode) textChanged(prev platform.AccessNode) {
 	}
 	if prev.SelStart != an.n.SelStart && (prev.SelStart != prev.SelEnd || an.n.SelStart != an.n.SelEnd) {
 		gtkAccessibleTextBound(an.obj)
-	}
-}
-
-// graft puts the pages of the surface's web views in the elements of
-// list standing for them, and takes those of the others out.
-func (t *accessTree) graft(list []*accessNode) {
-	if s := t.s; s.web != 0 && !t.hidden && list != nil {
-		t.hidden = true
-		v := gValue{typ: gTypeBoolean, data: [2]uint64{1}}
-		which := int32(stateHidden)
-		gtkAccessibleUpdateStates(s.web, 1, &which, &v)
-	}
-	grafted := map[*window]bool{}
-	for _, an := range list {
-		an.page = 0
-		v, ok := an.n.WebView.(*window)
-		if !ok || grafted[v] || v.closed || v.host == nil || v.host.surface != t.s || v.web == 0 {
-			continue
-		}
-		grafted[v], an.page = true, v.web
-		if v.accessParent != an.obj {
-			v.accessParent = an.obj
-			gtkAccessibleSetParent(v.web, an.obj, 0)
-		}
-	}
-	for _, v := range t.s.w.webViews {
-		if !grafted[v] && v.accessParent != 0 {
-			v.accessParent = 0
-			if !v.closed {
-				gtkAccessibleSetParent(v.web, 0, 0)
-			}
-		}
 	}
 }
 
@@ -1334,11 +1291,7 @@ func initAccessCallbacks() {
 		return 0
 	})
 	firstChild := purego.NewCallback(func(obj ptr) ptr {
-		switch an := node(obj); {
-		case an == nil:
-		case an.page != 0:
-			return ref(an.page)
-		case len(an.children) > 0:
+		if an := node(obj); an != nil && len(an.children) > 0 {
 			return ref(an.children[0].obj)
 		}
 		return 0

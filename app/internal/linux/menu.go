@@ -152,13 +152,13 @@ func loadMenus() {
 // Control, Alt, Super, Hyper and Meta.
 const modifierMask = 1<<0 | 1<<2 | 1<<3 | 1<<26 | 1<<27 | 1<<28
 
-// editCommands are handled by the focused webview itself.
-var editCommands = map[string]string{
-	"undo": "Undo", "redo": "Redo", "cut": "Cut", "copy": "Copy", "paste": "Paste",
-	"pasteAndMatchStyle": "PasteAsPlainText", "delete": "Delete", "selectAll": "SelectAll",
+// editRoles are the items that edit the focused surface's text.
+var editRoles = map[string]bool{
+	"undo": true, "redo": true, "cut": true, "copy": true, "paste": true,
+	"pasteAndMatchStyle": true, "delete": true, "selectAll": true,
 	// The Format menu's.
-	"bold": "Bold", "italic": "Italic", "underline": "Underline", "strikethrough": "Strikethrough",
-	"alignLeft": "JustifyLeft", "alignCenter": "JustifyCenter", "alignRight": "JustifyRight",
+	"bold": true, "italic": true, "underline": true, "strikethrough": true,
+	"alignLeft": true, "alignCenter": true, "alignRight": true,
 }
 
 func initMenuCallbacks() {
@@ -309,7 +309,7 @@ func (n *nativeItem) toggle() {
 func activateItem(id, windowID int) {
 	b := theBackend
 	w := b.window(ptr(windowID))
-	if cmd, ok := editCommands[itemRoles[id]]; ok {
+	if editRoles[itemRoles[id]] {
 		if w == nil {
 			for _, x := range b.windows {
 				if !x.closed && !x.popover && gtkWindowIsActive(x.win) {
@@ -318,18 +318,8 @@ func activateItem(id, windowID int) {
 				}
 			}
 		}
-		var v *window
 		if w != nil {
-			v = w.focusedWebView()
-		}
-		switch {
-		case v != nil:
-			// The page of a web view in the content has the keyboard.
-			webkitWebViewExecuteEditingCommand(v.web, cs(cmd))
-		case w != nil && w.surface != nil:
 			w.h.SurfaceEvent(platform.SurfaceEvent{Kind: platform.SurfaceCommand, Text: itemRoles[id]})
-		case w != nil:
-			webkitWebViewExecuteEditingCommand(w.web, cs(cmd))
 		}
 		return
 	}
@@ -817,7 +807,6 @@ func (n *nativeItem) update(it *platform.MenuItem) {
 // Those of a page keep the app's state: what a page would do is not known
 // before.
 func (w *window) enableEditItems() {
-	native := w.surface != nil && w.focusedWebView() == nil
 	for id, role := range itemRoles {
 		if !platform.EditCommands[role] {
 			continue
@@ -827,7 +816,7 @@ func (w *window) enableEditItems() {
 				continue
 			}
 			on := !n.disabled
-			if on && native {
+			if on {
 				on = w.h.SurfaceEvent(platform.SurfaceEvent{Kind: platform.SurfaceCommandEnabled, Text: role})
 			}
 			gSimpleActionSetEnabled(n.action, on)
@@ -854,7 +843,7 @@ func (b *Backend) PopupMenu(m *platform.Menu, pw platform.Window, pos *platform.
 	if w == nil {
 		return // nowhere to show it
 	}
-	w = w.top()
+	w = w.toplevel()
 	owner := newOwner()
 	defer dropOwner(owner)
 	mb := &menuBuild{owner: owner, windowID: w.id}

@@ -16,7 +16,7 @@ import (
 // it and in its child windows, the controls of a hidden title bar among
 // them. Those show through DirectComposition instead: a surface of
 // premultiplied BGRA on a layered window without a redirection bitmap
-// either, which blends over the webview as a layered window does. Native
+// either, which blends over the surface as a layered window does. Native
 // UI drawn in memory shows the same way on its surface's window; drawn on
 // the GPU, through the renderer's swap chain (d3d11.NewComposed).
 // The renderer borrows the same hardware D3D11 device and has its own

@@ -269,40 +269,6 @@ func TestRightClickRowWithMenuOnItsContent(t *testing.T) {
 	tt.CloseMenu()
 }
 
-// The system gives the pointer to a web view, which IgnoreInput does not
-// stop, nor a container around it that ignores input: Click, a
-// Shift-click and RightClick by its name reach it.
-func TestNamedClickOnWebViewIgnoringInput(t *testing.T) {
-	for _, nested := range []bool{false, true} {
-		t.Run(map[bool]string{false: "direct", true: "container"}[nested], func(t *testing.T) {
-			page := newTestWebView()
-			tt := NewTester(func() {
-				Column().Style(style.Align(style.Start)).Children(func() {
-					if nested {
-						Box().Style(style.Width(100), style.Height(80)).IgnoreInput(true).Children(func() {
-							WebView(page).Label("page").Style(style.Width(style.Fill), style.Height(style.Fill))
-						})
-					} else {
-						WebView(page).Label("page").Style(style.Width(100), style.Height(80)).IgnoreInput(true)
-					}
-				})
-			}, 200, 100)
-			if tt.WebViewAt(Point{50, 40}) != page {
-				t.Fatal("the web view does not take the pointer")
-			}
-			for _, click := range []func() error{
-				func() error { return tt.Click("page") },
-				func() error { tt.HoldModifiers(Shift); defer tt.HoldModifiers(0); return tt.Click("page") },
-				func() error { return tt.RightClick("page") },
-			} {
-				if err := click(); err != nil {
-					t.Error(err)
-				}
-			}
-		})
-	}
-}
-
 // A paragraph showing only an inline link has the link's words too: Click
 // by them clicks the link, not the row around the paragraph, and reports
 // the link covered by an overlay, clicking nothing.

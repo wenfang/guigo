@@ -61,8 +61,7 @@ func For[T any](t testing.TB, what string, ch <-chan T) T {
 }
 
 // Context returns a context for calls that wait on one, as
-// Page.EvalContext and FileWatcher.Next do, canceled after Guard or when
-// the test ends.
+// FileWatcher.Next does, canceled after Guard or when the test ends.
 func Context(t testing.TB) context.Context {
 	ctx, cancel := context.WithTimeout(t.Context(), Guard)
 	t.Cleanup(cancel)

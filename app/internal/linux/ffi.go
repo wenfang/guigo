@@ -1,6 +1,6 @@
 //go:build linux && !android && (amd64 || arm64)
 
-// Package linux implements the Linux backend (GTK 4 + WebKitGTK 6.0) in pure Go:
+// Package linux implements the Linux backend (GTK 4) in pure Go:
 // the libraries are loaded at run time with purego, no cgo.
 package linux
 
@@ -8,8 +8,6 @@ import (
 	"errors"
 	"fmt"
 	"strings"
-	"sync"
-	"sync/atomic"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -19,7 +17,7 @@ type ptr = uintptr
 
 // Library handles.
 var (
-	libGLib, libGObject, libGIO, libGDK, libGTK, libWebKit, libJSC, libSoup, libCairo, libPixbuf ptr
+	libGLib, libGObject, libGIO, libGDK, libGTK, libCairo, libPixbuf ptr
 )
 
 // cs returns a NUL terminated copy of s for C functions.
@@ -476,147 +474,20 @@ var (
 	gtkAboutDialogSetLogo                   func(d, paintable ptr)
 )
 
-// WebKitGTK, JavaScriptCore, libsoup and cairo.
+// GTK's recent files list, and the leaves of what is not a MyGoWidget.
 var (
-	webkitWebContextGetDefault                        func() ptr
-	webkitWebContextRegisterURIScheme                 func(ctx ptr, scheme *byte, cb ptr, data ptr, destroy ptr)
-	webkitWebContextGetSecurityManager                func(ctx ptr) ptr
-	webkitNetworkSessionGetDefault                    func() ptr
-	webkitNetworkSessionNew                           func(dataDir, cacheDir *byte) ptr
-	webkitNetworkSessionNewEphemeral                  func() ptr
-	webkitNetworkSessionGetWebsiteDataManager         func(s ptr) ptr
-	webkitNetworkSessionGetCookieManager              func(s ptr) ptr
-	webkitNetworkSessionAllowTLSCertificateForHost    func(s, cert ptr, host *byte)
-	webkitWebContextSetPreferredLanguages             func(ctx ptr, languages **byte)
-	webkitWebsiteDataManagerClear                     func(m ptr, types uint32, timespan int64, cancellable ptr, cb ptr, data ptr)
-	webkitWebsiteDataManagerClearFinish               func(m, res ptr, err *ptr) bool
-	webkitDownloadGetWebView                          func(d ptr) ptr
-	webkitDownloadGetRequest                          func(d ptr) ptr
-	webkitDownloadSetDestination                      func(d ptr, uri *byte)
-	webkitDownloadSetAllowOverwrite                   func(d ptr, v bool)
-	webkitDownloadCancel                              func(d ptr)
-	webkitResponsePolicyDecisionGetResponse           func(d ptr) ptr
-	webkitResponsePolicyDecisionIsMIMETypeSupported   func(d ptr) bool
-	webkitPolicyDecisionDownload                      func(d ptr)
-	webkitURIResponseGetURI                           func(r ptr) ptr
-	webkitURIResponseGetHTTPHeaders                   func(r ptr) ptr
-	webkitSecurityManagerRegisterSecure               func(m ptr, scheme *byte)
-	webkitSecurityManagerRegisterCORS                 func(m ptr, scheme *byte)
-	webkitUserContentManagerNew                       func() ptr
-	webkitUserContentManagerRegisterHandler           func(ucm ptr, name, world *byte) bool
-	webkitUserContentManagerUnregisterHandler         func(ucm ptr, name, world *byte)
-	webkitUserContentManagerAddScript                 func(ucm, script ptr)
-	webkitUserContentManagerRemoveAllScripts          func(ucm ptr)
-	webkitUserScriptNew                               func(src *byte, frames, time int32, allow, block ptr) ptr
-	webkitUserScriptUnref                             func(s ptr)
-	webkitWebViewGetSettings                          func(wv ptr) ptr
-	webkitSettingsSetEnableDeveloperExtras            func(s ptr, v bool)
-	webkitSettingsSetUserAgent                        func(s ptr, ua *byte)
-	webkitSettingsGetUserAgent                        func(s ptr) ptr
-	webkitSettingsSetAllowFileAccessFromFileURLs      func(s ptr, v bool)
-	webkitSettingsSetJavascriptCanAccessClipboard     func(s ptr, v bool)
-	webkitWebViewLoadURI                              func(wv ptr, uri *byte)
-	webkitWebViewLoadHTML                             func(wv ptr, html *byte, base *byte)
-	webkitWebViewReload                               func(wv ptr)
-	webkitWebViewReloadBypassCache                    func(wv ptr)
-	webkitWebViewStopLoading                          func(wv ptr)
-	webkitWebViewGoBack                               func(wv ptr)
-	webkitWebViewGoForward                            func(wv ptr)
-	webkitWebViewCanGoBack                            func(wv ptr) bool
-	webkitWebViewCanGoForward                         func(wv ptr) bool
-	webkitWebViewIsLoading                            func(wv ptr) bool
-	webkitWebViewGetURI                               func(wv ptr) ptr
-	webkitWebViewGetTitle                             func(wv ptr) ptr
-	webkitWebViewSetZoomLevel                         func(wv ptr, z float64)
-	webkitWebViewGetZoomLevel                         func(wv ptr) float64
-	webkitWebViewSetBackgroundColor                   func(wv ptr, rgba *gdkRGBA)
-	webkitWebViewIsPlayingAudio                       func(wv ptr) bool
-	webkitWebViewSetIsMuted                           func(wv ptr, muted bool) // 2.30+
-	webkitWebViewGetIsMuted                           func(wv ptr) bool        // 2.30+
-	webkitWebViewGetCaptureState                      [3]func(wv ptr) int32
-	webkitWebViewSetCaptureState                      [3]func(wv ptr, state int32)
-	webkitWebViewEvaluateJavascript                   func(wv ptr, script *byte, length int, world, sourceURI *byte, cancellable, cb, data ptr)
-	webkitWebViewCallAsyncJavascriptFunction          func(wv ptr, body *byte, length int, args ptr, world, sourceURI *byte, cancellable, cb, data ptr)
-	webkitWebViewCallAsyncJavascriptFunctionFinish    func(wv, res ptr, err *ptr) ptr
-	webkitWebViewGetInspector                         func(wv ptr) ptr
-	webkitWebInspectorShow                            func(i ptr)
-	webkitWebInspectorClose                           func(i ptr)
-	webkitWebInspectorGetWebView                      func(i ptr) ptr
-	webkitWebViewGetSnapshot                          func(wv ptr, region, options int32, cancellable, cb, data ptr)
-	webkitWebViewGetSnapshotFinish                    func(wv, res ptr, err *ptr) ptr
-	webkitWebViewExecuteEditingCommand                func(wv ptr, cmd *byte)
-	webkitPrintOperationNew                           func(wv ptr) ptr
-	webkitPrintOperationRunDialog                     func(op, parent ptr) int32
-	webkitPrintOperationSetPrintSettings              func(op, settings ptr)
-	webkitPrintOperationSetPageSetup                  func(op, setup ptr)
-	webkitPrintOperationPrint                         func(op ptr)
-	webkitSettingsGetPrintBackgrounds                 func(s ptr) bool
-	gObjectGetData                                    func(obj ptr, key *byte) ptr
-	webkitSettingsSetPrintBackgrounds                 func(s ptr, v bool)
-	webkitUserMediaPermissionRequestGetType           func() uintptr
-	webkitGeolocationPermissionRequestGetType         func() uintptr
-	webkitNotificationPermissionRequestGetType        func() uintptr
-	webkitUserMediaPermissionIsForAudioDevice         func(req ptr) bool
-	webkitUserMediaPermissionIsForVideoDevice         func(req ptr) bool
-	webkitPermissionRequestAllow                      func(req ptr)
-	webkitPermissionRequestDeny                       func(req ptr)
-	gTypeCheckInstanceIsA                             func(instance ptr, typ uintptr) bool
-	gtkPrintSettingsNew                               func() ptr
-	gtkPrintSettingsSet                               func(s ptr, key, value *byte)
-	gtkPageSetupNew                                   func() ptr
-	gtkPageSetupSetPaperSize                          func(setup, size ptr)
-	gtkPageSetupSetOrientation                        func(setup ptr, orientation int32)
-	gtkPageSetupSetTopMargin                          func(setup ptr, margin float64, unit int32)
-	gtkPageSetupSetBottomMargin                       func(setup ptr, margin float64, unit int32)
-	gtkPageSetupSetLeftMargin                         func(setup ptr, margin float64, unit int32)
-	gtkPageSetupSetRightMargin                        func(setup ptr, margin float64, unit int32)
-	gtkPaperSizeNewCustom                             func(name, displayName *byte, width, height float64, unit int32) ptr
-	gtkPaperSizeFree                                  func(size ptr)
-	gtkRecentManagerGetDefault                        func() ptr
-	gtkRecentManagerAddItem                           func(manager ptr, uri *byte) bool
-	gtkRecentManagerGetItems                          func(manager ptr) ptr
-	gtkRecentInfoGetURI                               func(info ptr) ptr
-	gtkRecentInfoHasApplication                       func(info, app ptr) bool
-	gtkRecentInfoUnref                                func(info ptr)
-	gGetApplicationName                               func() ptr
-	gtkRecentManagerRemoveItem                        func(manager ptr, uri *byte, gerr ptr) bool
-	gtkRecentManagerHasItem                           func(manager ptr, uri *byte) bool
-	webkitNavigationPolicyDecisionGetNavigationAction func(d ptr) ptr
-	webkitNavigationActionGetTargetFrameInfo          func(a ptr) ptr  // 2.56+
-	webkitFrameInfoIsMainFrame                        func(f ptr) bool // 2.56+
-	webkitNavigationActionGetRequest                  func(a ptr) ptr
-	webkitNavigationActionGetNavigationType           func(a ptr) int32
-	webkitNavigationActionIsUserGesture               func(a ptr) bool
-	webkitURIRequestGetURI                            func(r ptr) ptr
-	webkitPolicyDecisionUse                           func(d ptr)
-	webkitPolicyDecisionUseWithPolicies               func(d ptr, p ptr)
-	webkitWebsitePoliciesNewWithPolicies              func(name *byte, value int32, end ptr) ptr
-	webkitPolicyDecisionIgnore                        func(d ptr)
-	webkitURISchemeRequestGetURI                      func(r ptr) ptr
-	webkitURISchemeRequestGetHTTPMethod               func(r ptr) ptr
-	webkitURISchemeRequestGetHTTPHeaders              func(r ptr) ptr
-	webkitURISchemeRequestGetHTTPBody                 func(r ptr) ptr
-	webkitURISchemeRequestGetWebView                  func(r ptr) ptr
-	webkitURISchemeRequestFinishWithResponse          func(r, resp ptr)
-	webkitURISchemeRequestFinishError                 func(r, gerr ptr)
-	webkitURISchemeRequestFinish                      func(r ptr, stream ptr, length int64, contentType *byte)
-	webkitURISchemeResponseNew                        func(stream ptr, length int64) ptr
-	webkitURISchemeResponseSetStatus                  func(resp ptr, status uint32, reason *byte)
-	webkitURISchemeResponseSetContentType             func(resp ptr, ct *byte)
-	webkitURISchemeResponseSetHTTPHeaders             func(resp, headers ptr)
+	gTypeCheckInstanceIsA func(instance ptr, typ uintptr) bool
 
-	jscValueToString func(v ptr) ptr
-
-	soupMessageHeadersNew     func(typ int32) ptr
-	soupMessageHeadersAppend  func(h ptr, name, value *byte)
-	soupMessageHeadersForeach func(h ptr, fn ptr, data ptr)
-	soupMessageHeadersGetOne  func(h ptr, name *byte) ptr
-
-	cairoSurfaceWriteToPNGStream func(surface ptr, write ptr, closure ptr) int32
-	cairoSurfaceDestroy          func(s ptr)
+	gGetApplicationName         func() ptr
+	gtkRecentManagerGetDefault  func() ptr
+	gtkRecentManagerAddItem     func(manager ptr, uri *byte) bool
+	gtkRecentManagerGetItems    func(manager ptr) ptr
+	gtkRecentInfoGetURI         func(info ptr) ptr
+	gtkRecentInfoHasApplication func(info, app ptr) bool
+	gtkRecentInfoUnref          func(info ptr)
+	gtkRecentManagerRemoveItem  func(manager ptr, uri *byte, gerr ptr) bool
+	gtkRecentManagerHasItem     func(manager ptr, uri *byte) bool
 )
-
-var webkitVersion string
 
 func load() error {
 	var err error
@@ -983,17 +854,6 @@ func load() error {
 	mustBind(t, &gtkAboutDialogSetComments, "gtk_about_dialog_set_comments")
 	mustBind(t, &gtkAboutDialogSetLogo, "gtk_about_dialog_set_logo")
 	mustBind(libGObject, &gTypeCheckInstanceIsA, "g_type_check_instance_is_a")
-	mustBind(t, &gtkPrintSettingsNew, "gtk_print_settings_new")
-	mustBind(t, &gtkPrintSettingsSet, "gtk_print_settings_set")
-	mustBind(t, &gtkPageSetupNew, "gtk_page_setup_new")
-	mustBind(t, &gtkPageSetupSetPaperSize, "gtk_page_setup_set_paper_size")
-	mustBind(t, &gtkPageSetupSetOrientation, "gtk_page_setup_set_orientation")
-	mustBind(t, &gtkPageSetupSetTopMargin, "gtk_page_setup_set_top_margin")
-	mustBind(t, &gtkPageSetupSetBottomMargin, "gtk_page_setup_set_bottom_margin")
-	mustBind(t, &gtkPageSetupSetLeftMargin, "gtk_page_setup_set_left_margin")
-	mustBind(t, &gtkPageSetupSetRightMargin, "gtk_page_setup_set_right_margin")
-	mustBind(t, &gtkPaperSizeNewCustom, "gtk_paper_size_new_custom")
-	mustBind(t, &gtkPaperSizeFree, "gtk_paper_size_free")
 	mustBind(t, &gtkRecentManagerGetDefault, "gtk_recent_manager_get_default")
 	mustBind(t, &gtkRecentManagerAddItem, "gtk_recent_manager_add_item")
 	mustBind(t, &gtkRecentManagerGetItems, "gtk_recent_manager_get_items")
@@ -1002,8 +862,6 @@ func load() error {
 	mustBind(t, &gtkRecentInfoUnref, "gtk_recent_info_unref")
 	mustBind(t, &gtkRecentManagerRemoveItem, "gtk_recent_manager_remove_item")
 	mustBind(t, &gtkRecentManagerHasItem, "gtk_recent_manager_has_item")
-	mustBind(libCairo, &cairoSurfaceWriteToPNGStream, "cairo_surface_write_to_png_stream")
-	mustBind(libCairo, &cairoSurfaceDestroy, "cairo_surface_destroy")
 
 	gtkGetCurrentEventTime = func() uint32 { return 0 } // GDK_CURRENT_TIME: GTK 4 has no current event
 	return nil
@@ -1027,35 +885,6 @@ func checkGTKVersion() error {
 		return fmt.Errorf("GTK %d.%d.%d is too old: MyGo needs GTK 4.14 or later", major(), gtkMinor, micro())
 	}
 	return nil
-}
-
-var (
-	webKitOnce sync.Once
-	errWebKit  error
-	// webKitLoaded reports, from any thread, that webKit loaded the
-	// libraries and bound their functions.
-	webKitLoaded atomic.Bool
-)
-
-// schemeOnce gives WebKitGTK the appearance the app set before it loaded
-// (colorSchemeToWebKit).
-var schemeOnce sync.Once
-
-// webKit loads WebKitGTK, JavaScriptCore and libsoup, the first time a
-// window shows a web page or browsing data is cleared, and returns why they
-// did not load. Windows that show Content need GTK alone: an app whose
-// windows all do never loads them, which saves it some 75 libraries, 7 MB
-// and 20 ms of startup.
-//
-// Loading only opens the libraries and binds functions, which any thread
-// may do (WebViewAvailable). WebKitGTK takes the first thread that calls
-// into it for its UI thread, and aborts when another calls later: the
-// first call, persistCookies, waits for the main thread, whose users of
-// WebKit all call webKit first.
-func webKit() error {
-	// Guigo builds without web views: the tag guigo_nowebview of the
-	// original is always in force, so webKit never loads WebKitGTK.
-	return errBuiltWithoutWebView
 }
 
 // connect connects a signal handler with the given user data.

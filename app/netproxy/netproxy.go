@@ -1,11 +1,10 @@
 // Package netproxy sends Go's HTTP requests through the proxy the user set
-// in the system's settings, as browsers and the app's web pages do, with
-// its bypass list and automatic configuration (PAC files, WPAD):
+// in the system's settings, with its bypass list and automatic
+// configuration (PAC files, WPAD):
 //
 //	client := &http.Client{Transport: netproxy.Transport()}
 //
-// MyGo's own requests go this way: the updater's, and those of the fetch
-// and websocket plugins unless their options name a client.
+// Guigo's own requests go this way, the updater's among them.
 //
 // Proxy decides, for each request:
 //

@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/wenfang/guigo/ui/state/reactive"
-	"github.com/wenfang/guigo/ui/render/scene"
-	"github.com/wenfang/guigo/ui/style"
-	"github.com/wenfang/guigo/ui/render/text"
 	"github.com/wenfang/guigo/platform"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/text"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // engine is a window's retained interface: its nodes, styles and what
@@ -412,8 +412,8 @@ type engine struct {
 	// that apps without one link none of it.
 	skipTab func(id nodeID) bool
 	// moved counts what moved or resized boxes (layout, scrolls, layers
-	// opening and closing, opacity), for what follows boxes, as web
-	// views, to skip the frames that moved none.
+	// opening and closing, opacity), for what follows boxes, to skip the
+	// frames that moved none.
 	moved uint32
 	// corners returns the radius the frames are cut to
 	// (surface.Conn.ContentCorners), cornerR the one the last frame was.
@@ -423,18 +423,18 @@ type engine struct {
 	// (surface.Conn.Escape): a flyout closes. It reports whether it did
 	// anything.
 	escape func() bool
-	// web is the window's web views and views of the platform, a
-	// *webViews (webview.go); drop its drop targets, a *drops (drop.go);
-	// touches its fingers, a *touches (touches.go); glass its system's
-	// glass, a *glasses (nativeglass.go); bar the room its controls take, a
-	// *Signal[TitleBar], and winCtl and maxBtn what a title bar drawn by
-	// the view does, a *windowControls and a *maximizeButton
-	// (titlebar.go); material whether the window shows its material, a
-	// *Signal[bool] (material.go). Each is nil until a view uses it, and not of its
-	// type, whose descriptors would come into every app. gesture follows
-	// presses beyond what elements do with them, as dragging values and
-	// data out of elements (dragdrop.go), and paints over the frame.
-	web, drop, touches, glass, bar, winCtl, maxBtn, material any
+	// drop is the drop targets of what the window shows, a *drops
+	// (drop.go); touches its fingers, a *touches (touches.go); glass its
+	// system's glass, a *glasses (nativeglass.go); bar the room its
+	// controls take, a *Signal[TitleBar], and winCtl and maxBtn what a
+	// title bar drawn by the view does, a *windowControls and a
+	// *maximizeButton (titlebar.go); material whether the window shows its
+	// material, a *Signal[bool] (material.go). Each is nil until a view
+	// uses it, and not of its type, whose descriptors would come into
+	// every app. gesture follows presses beyond what elements do with
+	// them, as dragging values and data out of elements (dragdrop.go), and
+	// paints over the frame.
+	drop, touches, glass, bar, winCtl, maxBtn, material any
 	// matches are the elements with a Match, a *matchTable (match.go);
 	// inViews those telling whether they show, an *inViews (inview.go),
 	// truncs whether their text is cut, a *truncations (truncated.go),

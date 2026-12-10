@@ -3,7 +3,7 @@ package platform
 // EnableAccessibility, where the platform has it, links the bridge of its
 // surfaces to assistive technology. A backend that can bridge it sets this
 // in its own initialization; the content calls it, as it attaches to a
-// window, so that apps with web pages alone link none of the bridge.
+// window.
 var EnableAccessibility func()
 
 // AccessTree is the content of a surface for assistive technology, such as
@@ -105,10 +105,6 @@ type AccessNode struct {
 	// HasPopup is the kind of popup the element opens, as ARIA's
 	// aria-haspopup.
 	HasPopup AccessPopup
-	// WebView is the web view whose page the node stands for, if any
-	// (Surface.NewWebView): assistive technology finds the page's elements
-	// inside it, and it has no children of its own.
-	WebView WebView
 	// TextRuns are the formats of the runes of a text field's Value, as a
 	// rich text editor's: runs in order, from rune Start to End, that
 	// screen readers read as bold, italic, links and headings. Runes no

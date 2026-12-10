@@ -103,7 +103,7 @@ func (a appController) SaveLocale(tag string) bool {
 	return true
 }
 
-// SetLanguages does nothing: AppKit and WKWebView take the app's language,
+// SetLanguages does nothing: AppKit takes the app's language,
 // and its direction, from its AppleLanguages, at launch.
 func (a appController) SetLanguages([]string, bool) {}
 

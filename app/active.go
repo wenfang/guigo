@@ -15,9 +15,8 @@ import "slices"
 // so that the first frame of a window about to take it does not show it
 // otherwise.
 //
-// Its native UI reads it with ui.Context.WindowActive, and its pages from
-// the attribute data-mygo-window-inactive of their <html>, which the bridge
-// sets while it is not. The system's materials follow the system's own
+// The content reads it with ui.Context.WindowActive. The system's
+// materials follow the system's own
 // state, which agrees: macOS keeps a window whose flyout has the keyboard
 // drawn as its main window, and Windows its owner (flyoutActivate).
 
@@ -71,8 +70,7 @@ func (w *Window) drawnActive(focused *Window) bool {
 	return false
 }
 
-// setActive draws w as active or not: its native UI, or its page and those
-// of its web views. Main thread only.
+// setActive draws w as active or not. Main thread only.
 func (w *Window) setActive(active bool) {
 	if w.active == active {
 		return
@@ -81,5 +79,4 @@ func (w *Window) setActive(active bool) {
 	if c := w.conn; c != nil && c.ActiveChanged != nil {
 		c.ActiveChanged()
 	}
-	w.sendActive()
 }

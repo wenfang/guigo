@@ -579,8 +579,7 @@ object Navigation {
 
     /**
      * A Material BottomSheetDialog that coordinates vertical scrolling inside
-     * native UI (SurfaceWindow) and WebView with BottomSheetBehavior before
-     * CoordinatorLayout intercepts touch events.
+     * native UI (SurfaceWindow) before CoordinatorLayout intercepts touch events.
      */
     class SheetDialog(context: Context, val sheet: Sheet) : BottomSheetDialog(context) {
         private var downX = 0f
@@ -620,13 +619,6 @@ object Navigation {
                                                 if (r != null && ScrollsAtReply(r).taken) {
                                                     behavior.isDraggable = false
                                                 }
-                                            }
-                                        }
-                                        w is WebWindow -> {
-                                            if ((dy > 0 && w.web.canScrollVertically(-1)) ||
-                                                (dy < 0 && sheet.atLargest() && w.web.canScrollVertically(1))
-                                            ) {
-                                                behavior.isDraggable = false
                                             }
                                         }
                                     }

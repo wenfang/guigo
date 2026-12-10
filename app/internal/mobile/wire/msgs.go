@@ -29,74 +29,57 @@ const (
 	CallPopWindow              = 23
 	CallSetStack               = 24
 	CallStackShown             = 25
-	CallLoadURL                = 26
-	CallLoadHTML               = 27
-	CallReload                 = 28
-	CallStopLoading            = 29
-	CallGoBack                 = 30
-	CallGoForward              = 31
-	CallEval                   = 32
-	CallCallAsync              = 33
-	CallSetZoom                = 34
-	CallSetUserAgent           = 35
-	CallSetUserScripts         = 36
-	CallCapturePage            = 37
-	CallUserAgent              = 38
-	CallSchemeRespond          = 39
-	CallSchemeData             = 40
-	CallSchemeFinish           = 41
-	CallSchemeFail             = 42
-	CallMessageBox             = 43
-	CallOpenFiles              = 44
-	CallShareFile              = 45
-	CallClipboardText          = 46
-	CallSetClipboardText       = 47
-	CallOpenURL                = 48
-	CallSecretGet              = 49
-	CallSecretSet              = 50
-	CallSecretDelete           = 51
-	CallNotify                 = 52
-	CallRemoveNotification     = 53
-	CallRemoveAllNotifications = 54
-	CallKeepAwake              = 55
-	CallNetworkStatus          = 56
-	CallWatchNetwork           = 57
-	CallBattery                = 58
-	CallSetSystemBars          = 59
-	CallSetOrientations        = 60
-	CallShare                  = 61
-	CallSaveFile               = 62
-	CallClipboardImage         = 63
-	CallSetClipboardImage      = 64
-	CallPopupMenu              = 65
-	CallSetBarItems            = 66
-	CallPluginCall             = 67
-	CallAudioOpen              = 68
-	CallAudioWrite             = 69
-	CallAudioClose             = 70
-	CallHaptic                 = 71
-	CallRequestFrame           = 72
-	CallSetTextInput           = 73
-	CallSetCursor              = 74
-	CallAccessibilityChanged   = 75
-	CallAnnounce               = 76
-	CallShowMenu               = 77
-	CallHideMenu               = 78
-	CallSetBackAvailable       = 79
-	CallShowMagnifier          = 80
-	CallHideMagnifier          = 81
-	CallTextMetrics            = 82
-	CallMeasureText            = 83
-	CallTextAdvances           = 84
-	CallMeasureTextRun         = 85
-	CallDrawText               = 86
-	CallRegisterFont           = 87
-	CallSetFrameRate           = 88
-	CallSetTabTitle            = 89
-	CallPresentSheet           = 90
-	CallDismissSheet           = 91
-	CallSetSheetDetent         = 92
-	CallSetTitleScroll         = 93
+	CallMessageBox             = 26
+	CallOpenFiles              = 27
+	CallShareFile              = 28
+	CallClipboardText          = 29
+	CallSetClipboardText       = 30
+	CallOpenURL                = 31
+	CallSecretGet              = 32
+	CallSecretSet              = 33
+	CallSecretDelete           = 34
+	CallNotify                 = 35
+	CallRemoveNotification     = 36
+	CallRemoveAllNotifications = 37
+	CallKeepAwake              = 38
+	CallNetworkStatus          = 39
+	CallWatchNetwork           = 40
+	CallBattery                = 41
+	CallSetSystemBars          = 42
+	CallSetOrientations        = 43
+	CallShare                  = 44
+	CallSaveFile               = 45
+	CallClipboardImage         = 46
+	CallSetClipboardImage      = 47
+	CallPopupMenu              = 48
+	CallSetBarItems            = 49
+	CallPluginCall             = 50
+	CallAudioOpen              = 51
+	CallAudioWrite             = 52
+	CallAudioClose             = 53
+	CallHaptic                 = 54
+	CallRequestFrame           = 55
+	CallSetTextInput           = 56
+	CallSetCursor              = 57
+	CallAccessibilityChanged   = 58
+	CallAnnounce               = 59
+	CallShowMenu               = 60
+	CallHideMenu               = 61
+	CallSetBackAvailable       = 62
+	CallShowMagnifier          = 63
+	CallHideMagnifier          = 64
+	CallTextMetrics            = 65
+	CallMeasureText            = 66
+	CallTextAdvances           = 67
+	CallMeasureTextRun         = 68
+	CallDrawText               = 69
+	CallRegisterFont           = 70
+	CallSetFrameRate           = 71
+	CallSetTabTitle            = 72
+	CallPresentSheet           = 73
+	CallDismissSheet           = 74
+	CallSetSheetDetent         = 75
+	CallSetTitleScroll         = 76
 )
 
 // Numbers of events.
@@ -113,59 +96,43 @@ const (
 	EventResized             = 10
 	EventBackGesture         = 11
 	EventStatusBarTapped     = 12
-	EventViewPressed         = 13
-	EventPluginResult        = 14
-	EventPluginEvent         = 15
-	EventNetworkChanged      = 16
-	EventShareResult         = 17
-	EventMenuPicked          = 18
-	EventBarItemClicked      = 19
-	EventTabSelected         = 20
-	EventStackPopped         = 21
-	EventPopped              = 22
-	EventBackPressed         = 23
-	EventMessage             = 24
-	EventWillNavigate        = 25
-	EventNewWindow           = 26
-	EventPageState           = 27
-	EventNavigationStarted   = 28
-	EventNavigationCommitted = 29
-	EventLoadFinished        = 30
-	EventLoadFailed          = 31
-	EventClosedByPage        = 32
-	EventWindowFront         = 33
-	EventProcessGone         = 34
-	EventPermissionRequested = 35
-	EventSchemeRequest       = 36
-	EventSchemeCancel        = 37
-	EventAsyncResult         = 38
-	EventCaptured            = 39
-	EventMessageBoxResult    = 40
-	EventFilesResult         = 41
-	EventNotifyDone          = 42
-	EventNotificationClicked = 43
-	EventFrame               = 44
-	EventSurfaceChanged      = 45
-	EventSurfaceDestroyed    = 46
-	EventTouch               = 47
-	EventScroll              = 48
-	EventKey                 = 49
-	EventTextReplace         = 50
-	EventTextMark            = 51
-	EventTextUnmark          = 52
-	EventTextDelete          = 53
-	EventTextSelect          = 54
-	EventTextCommand         = 55
-	EventTextState           = 56
-	EventTextRange           = 57
-	EventTextBounds          = 58
-	EventTextIndexAt         = 59
-	EventTextInputEnded      = 60
-	EventAccessibilityTree   = 61
-	EventAccessibilityAction = 62
-	EventSheetDismissed      = 63
-	EventSheetDetent         = 64
-	EventScrollsAt           = 65
+	EventPluginResult        = 13
+	EventPluginEvent         = 14
+	EventNetworkChanged      = 15
+	EventShareResult         = 16
+	EventMenuPicked          = 17
+	EventBarItemClicked      = 18
+	EventTabSelected         = 19
+	EventStackPopped         = 20
+	EventPopped              = 21
+	EventBackPressed         = 22
+	EventWindowFront         = 23
+	EventMessageBoxResult    = 24
+	EventFilesResult         = 25
+	EventNotifyDone          = 26
+	EventNotificationClicked = 27
+	EventFrame               = 28
+	EventSurfaceChanged      = 29
+	EventSurfaceDestroyed    = 30
+	EventTouch               = 31
+	EventScroll              = 32
+	EventKey                 = 33
+	EventTextReplace         = 34
+	EventTextMark            = 35
+	EventTextUnmark          = 36
+	EventTextDelete          = 37
+	EventTextSelect          = 38
+	EventTextCommand         = 39
+	EventTextState           = 40
+	EventTextRange           = 41
+	EventTextBounds          = 42
+	EventTextIndexAt         = 43
+	EventTextInputEnded      = 44
+	EventAccessibilityTree   = 45
+	EventAccessibilityAction = 46
+	EventSheetDismissed      = 47
+	EventSheetDetent         = 48
+	EventScrollsAt           = 49
 )
 
 // AppInfo is the app's bundle and the system's settings, asked once at start.
@@ -318,47 +285,23 @@ func (m *Log) Encode(w *Writer) {
 // Wait reports whether the caller waits for the host to run it.
 func (*Log) Wait() bool { return false }
 
-// CreateWindow is the screen's content: a web view, or a surface for native UI.
+// CreateWindow is the screen's content: a surface for native UI.
 type CreateWindow struct {
-	ID                     int
-	Surface                bool
-	OwnScene               bool
-	Background             int
-	HasBackground          bool
-	Schemes                []string
-	Scripts                []string
-	ScriptFlags            []string
-	UserAgent              string
-	UserAgentSuffix        string
-	Inspectable            bool
-	Autoplay               bool
-	SwipeNavigation        bool
-	PinchZoom              bool
-	NoBackgroundThrottling bool
-	ScrollToContainer      bool
-	Parent                 int
-	ViewType               string
-	ViewArgs               string
+	ID            int
+	OwnScene      bool
+	Background    int
+	HasBackground bool
+	Parent        int
+	ViewType      string
+	ViewArgs      string
 }
 
 func (m *CreateWindow) Encode(w *Writer) {
 	w.Uvarint(CallCreateWindow)
 	w.Int(m.ID)
-	w.Bool(m.Surface)
 	w.Bool(m.OwnScene)
 	w.Int(m.Background)
 	w.Bool(m.HasBackground)
-	w.Strings(m.Schemes)
-	w.Strings(m.Scripts)
-	w.Strings(m.ScriptFlags)
-	w.String(m.UserAgent)
-	w.String(m.UserAgentSuffix)
-	w.Bool(m.Inspectable)
-	w.Bool(m.Autoplay)
-	w.Bool(m.SwipeNavigation)
-	w.Bool(m.PinchZoom)
-	w.Bool(m.NoBackgroundThrottling)
-	w.Bool(m.ScrollToContainer)
 	w.Int(m.Parent)
 	w.String(m.ViewType)
 	w.String(m.ViewArgs)
@@ -641,253 +584,6 @@ func (m *StackShown) Encode(w *Writer) {
 
 // Wait reports whether the caller waits for the host to run it.
 func (*StackShown) Wait() bool { return false }
-
-type LoadURL struct {
-	ID  int
-	URL string
-}
-
-func (m *LoadURL) Encode(w *Writer) {
-	w.Uvarint(CallLoadURL)
-	w.Int(m.ID)
-	w.String(m.URL)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*LoadURL) Wait() bool { return false }
-
-type LoadHTML struct {
-	ID      int
-	HTML    string
-	BaseURL string
-}
-
-func (m *LoadHTML) Encode(w *Writer) {
-	w.Uvarint(CallLoadHTML)
-	w.Int(m.ID)
-	w.String(m.HTML)
-	w.String(m.BaseURL)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*LoadHTML) Wait() bool { return false }
-
-type Reload struct {
-	ID          int
-	IgnoreCache bool
-}
-
-func (m *Reload) Encode(w *Writer) {
-	w.Uvarint(CallReload)
-	w.Int(m.ID)
-	w.Bool(m.IgnoreCache)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*Reload) Wait() bool { return false }
-
-type StopLoading struct {
-	ID int
-}
-
-func (m *StopLoading) Encode(w *Writer) {
-	w.Uvarint(CallStopLoading)
-	w.Int(m.ID)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*StopLoading) Wait() bool { return false }
-
-type GoBack struct {
-	ID int
-}
-
-func (m *GoBack) Encode(w *Writer) {
-	w.Uvarint(CallGoBack)
-	w.Int(m.ID)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*GoBack) Wait() bool { return false }
-
-type GoForward struct {
-	ID int
-}
-
-func (m *GoForward) Encode(w *Writer) {
-	w.Uvarint(CallGoForward)
-	w.Int(m.ID)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*GoForward) Wait() bool { return false }
-
-type Eval struct {
-	ID int
-	JS string
-}
-
-func (m *Eval) Encode(w *Writer) {
-	w.Uvarint(CallEval)
-	w.Int(m.ID)
-	w.String(m.JS)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*Eval) Wait() bool { return false }
-
-// CallAsync is runs Body as an async function's; AsyncResult answers.
-type CallAsync struct {
-	ID   int
-	Req  int
-	Body string
-}
-
-func (m *CallAsync) Encode(w *Writer) {
-	w.Uvarint(CallCallAsync)
-	w.Int(m.ID)
-	w.Int(m.Req)
-	w.String(m.Body)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*CallAsync) Wait() bool { return false }
-
-type SetZoom struct {
-	ID     int
-	Factor float64
-}
-
-func (m *SetZoom) Encode(w *Writer) {
-	w.Uvarint(CallSetZoom)
-	w.Int(m.ID)
-	w.Float(m.Factor)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*SetZoom) Wait() bool { return false }
-
-type SetUserAgent struct {
-	ID        int
-	UserAgent string
-}
-
-func (m *SetUserAgent) Encode(w *Writer) {
-	w.Uvarint(CallSetUserAgent)
-	w.Int(m.ID)
-	w.String(m.UserAgent)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*SetUserAgent) Wait() bool { return false }
-
-type SetUserScripts struct {
-	ID          int
-	Scripts     []string
-	ScriptFlags []string
-}
-
-func (m *SetUserScripts) Encode(w *Writer) {
-	w.Uvarint(CallSetUserScripts)
-	w.Int(m.ID)
-	w.Strings(m.Scripts)
-	w.Strings(m.ScriptFlags)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*SetUserScripts) Wait() bool { return false }
-
-// CapturePage is a PNG of the page; Captured answers.
-type CapturePage struct {
-	ID  int
-	Req int
-}
-
-func (m *CapturePage) Encode(w *Writer) {
-	w.Uvarint(CallCapturePage)
-	w.Int(m.ID)
-	w.Int(m.Req)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*CapturePage) Wait() bool { return false }
-
-type UserAgent struct {
-	ID int
-}
-
-func (m *UserAgent) Encode(w *Writer) {
-	w.Uvarint(CallUserAgent)
-	w.Int(m.ID)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*UserAgent) Wait() bool { return true }
-
-type UserAgentReply struct {
-	UserAgent string
-}
-
-func (m *UserAgentReply) Decode(r *Reader) {
-	m.UserAgent = r.String()
-}
-
-// SchemeRespond is the status and headers of a SchemeRequest (Header: names and values in turn).
-type SchemeRespond struct {
-	Req    int
-	Status int
-	Header []string
-}
-
-func (m *SchemeRespond) Encode(w *Writer) {
-	w.Uvarint(CallSchemeRespond)
-	w.Int(m.Req)
-	w.Int(m.Status)
-	w.Strings(m.Header)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*SchemeRespond) Wait() bool { return false }
-
-type SchemeData struct {
-	Req  int
-	Data []byte
-}
-
-func (m *SchemeData) Encode(w *Writer) {
-	w.Uvarint(CallSchemeData)
-	w.Int(m.Req)
-	w.Bytes(m.Data)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*SchemeData) Wait() bool { return false }
-
-type SchemeFinish struct {
-	Req int
-}
-
-func (m *SchemeFinish) Encode(w *Writer) {
-	w.Uvarint(CallSchemeFinish)
-	w.Int(m.Req)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*SchemeFinish) Wait() bool { return false }
-
-type SchemeFail struct {
-	Req     int
-	Message string
-}
-
-func (m *SchemeFail) Encode(w *Writer) {
-	w.Uvarint(CallSchemeFail)
-	w.Int(m.Req)
-	w.String(m.Message)
-}
-
-// Wait reports whether the caller waits for the host to run it.
-func (*SchemeFail) Wait() bool { return false }
 
 // MessageBox is an alert; MessageBoxResult answers.
 type MessageBox struct {
@@ -2045,19 +1741,6 @@ type StatusBarTappedEvent struct {
 func (m *StatusBarTappedEvent) Decode(r *Reader) {
 }
 
-// ViewPressedEvent is a finger went down on a view a surface holds, which takes it.
-type ViewPressedEvent struct {
-	ID int
-	X  float64
-	Y  float64
-}
-
-func (m *ViewPressedEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.X = r.Float()
-	m.Y = r.Float()
-}
-
 type PluginResultEvent struct {
 	Req    int
 	Result string
@@ -2173,133 +1856,6 @@ func (m *BackPressedReply) Encode(w *Writer) {
 	w.Bool(m.Handled)
 }
 
-// MessageEvent is a message the page's bridge posted.
-type MessageEvent struct {
-	ID   int
-	Text string
-}
-
-func (m *MessageEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.Text = r.String()
-}
-
-type WillNavigateEvent struct {
-	ID            int
-	URL           string
-	MainFrame     bool
-	UserInitiated bool
-	Unasked       bool
-	Reload        bool
-}
-
-func (m *WillNavigateEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.URL = r.String()
-	m.MainFrame = r.Bool()
-	m.UserInitiated = r.Bool()
-	m.Unasked = r.Bool()
-	m.Reload = r.Bool()
-}
-
-type WillNavigateReply struct {
-	Allow bool
-}
-
-func (m *WillNavigateReply) Encode(w *Writer) {
-	w.Bool(m.Allow)
-}
-
-// NewWindowEvent is window.open or a link to _blank: whether the app opened it.
-type NewWindowEvent struct {
-	ID            int
-	URL           string
-	UserInitiated bool
-}
-
-func (m *NewWindowEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.URL = r.String()
-	m.UserInitiated = r.Bool()
-}
-
-type NewWindowReply struct {
-	Handled bool
-}
-
-func (m *NewWindowReply) Encode(w *Writer) {
-	w.Bool(m.Handled)
-}
-
-// PageStateEvent is what the page is at, after any change of it.
-type PageStateEvent struct {
-	ID           int
-	URL          string
-	Title        string
-	Loading      bool
-	CanGoBack    bool
-	CanGoForward bool
-}
-
-func (m *PageStateEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.URL = r.String()
-	m.Title = r.String()
-	m.Loading = r.Bool()
-	m.CanGoBack = r.Bool()
-	m.CanGoForward = r.Bool()
-}
-
-type NavigationStartedEvent struct {
-	ID  int
-	URL string
-}
-
-func (m *NavigationStartedEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.URL = r.String()
-}
-
-type NavigationCommittedEvent struct {
-	ID  int
-	URL string
-}
-
-func (m *NavigationCommittedEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.URL = r.String()
-}
-
-type LoadFinishedEvent struct {
-	ID int
-}
-
-func (m *LoadFinishedEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-}
-
-type LoadFailedEvent struct {
-	ID          int
-	URL         string
-	Code        int
-	Description string
-}
-
-func (m *LoadFailedEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.URL = r.String()
-	m.Code = r.Int()
-	m.Description = r.String()
-}
-
-type ClosedByPageEvent struct {
-	ID int
-}
-
-func (m *ClosedByPageEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-}
-
 // WindowFrontEvent is the user went to a window of its own scene, or (0) to the app's first.
 type WindowFrontEvent struct {
 	ID int
@@ -2307,89 +1863,6 @@ type WindowFrontEvent struct {
 
 func (m *WindowFrontEvent) Decode(r *Reader) {
 	m.ID = r.Int()
-}
-
-type ProcessGoneEvent struct {
-	ID     int
-	Reason string
-}
-
-func (m *ProcessGoneEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.Reason = r.String()
-}
-
-type PermissionRequestedEvent struct {
-	ID     int
-	Kinds  []string
-	Origin string
-}
-
-func (m *PermissionRequestedEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.Kinds = r.Strings()
-	m.Origin = r.String()
-}
-
-type PermissionRequestedReply struct {
-	Allow bool
-}
-
-func (m *PermissionRequestedReply) Encode(w *Writer) {
-	w.Bool(m.Allow)
-}
-
-// SchemeRequestEvent is a request of one of the app's schemes (Header: names and values in turn).
-type SchemeRequestEvent struct {
-	ID      int
-	Req     int
-	Method  string
-	URL     string
-	Header  []string
-	Body    []byte
-	HasBody bool
-}
-
-func (m *SchemeRequestEvent) Decode(r *Reader) {
-	m.ID = r.Int()
-	m.Req = r.Int()
-	m.Method = r.String()
-	m.URL = r.String()
-	m.Header = r.Strings()
-	m.Body = r.Bytes()
-	m.HasBody = r.Bool()
-}
-
-type SchemeCancelEvent struct {
-	Req int
-}
-
-func (m *SchemeCancelEvent) Decode(r *Reader) {
-	m.Req = r.Int()
-}
-
-type AsyncResultEvent struct {
-	Req    int
-	Result string
-	Error  string
-}
-
-func (m *AsyncResultEvent) Decode(r *Reader) {
-	m.Req = r.Int()
-	m.Result = r.String()
-	m.Error = r.String()
-}
-
-type CapturedEvent struct {
-	Req   int
-	PNG   []byte
-	Error string
-}
-
-func (m *CapturedEvent) Decode(r *Reader) {
-	m.Req = r.Int()
-	m.PNG = r.Bytes()
-	m.Error = r.String()
 }
 
 type MessageBoxResultEvent struct {
@@ -2877,7 +2350,7 @@ func (m *ScrollsAtReply) Encode(w *Writer) {
 // EventWaits reports whether the host waits for the reply of event op.
 func EventWaits(op uint64) bool {
 	switch op {
-	case EventBackground, EventTerminating, EventBackPressed, EventWillNavigate, EventNewWindow, EventPermissionRequested, EventSurfaceDestroyed, EventKey, EventTextReplace, EventTextMark, EventTextUnmark, EventTextDelete, EventTextSelect, EventTextCommand, EventTextState, EventTextRange, EventTextBounds, EventTextIndexAt, EventAccessibilityTree, EventAccessibilityAction, EventScrollsAt:
+	case EventBackground, EventTerminating, EventBackPressed, EventSurfaceDestroyed, EventKey, EventTextReplace, EventTextMark, EventTextUnmark, EventTextDelete, EventTextSelect, EventTextCommand, EventTextState, EventTextRange, EventTextBounds, EventTextIndexAt, EventAccessibilityTree, EventAccessibilityAction, EventScrollsAt:
 		return true
 	}
 	return false

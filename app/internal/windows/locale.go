@@ -111,9 +111,7 @@ func (a appController) SaveLocale(string) bool      { return false }
 
 // SetLanguages makes the app's languages the process's preferred display
 // languages, which the system's own texts, as those of message boxes and
-// file dialogs, are in where Windows has them, and the language of the
-// WebView2 environment, which the first web view creates: one created
-// already keeps its language, as WebView2 cannot change it.
+// file dialogs, are in where Windows has them.
 func (a appController) SetLanguages(tags []string, _ bool) {
 	if slices.Equal(tags, a.b.languages) {
 		return

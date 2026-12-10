@@ -17,7 +17,7 @@ import (
 // answering HTTRANSPARENT goes on to windows of the same thread alone, never
 // another app's. A layered window lets the mouse through its fully
 // transparent pixels only when it draws with UpdateLayeredWindow, which
-// neither WebView2 nor native UI's DirectComposition does. And SetWindowRgn,
+// neither native UI's DirectComposition does. And SetWindowRgn,
 // which shapes the window's input, shapes what it shows too: it would cut
 // off what the content draws outside the region, a shadow or a glow, along
 // pixel edges.

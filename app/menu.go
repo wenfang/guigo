@@ -107,7 +107,7 @@ const (
 	RoleViewMenu      MenuRole = "viewMenu"      // default View menu
 	RoleWindowMenu    MenuRole = "windowMenu"    // default Window menu
 	// The Format menu's roles format the selection of a rich text editor
-	// of native UI (ui/richtext), or of an editable web page.
+	// of the content (ui/richtext).
 	RoleBold          MenuRole = "bold"
 	RoleItalic        MenuRole = "italic"
 	RoleUnderline     MenuRole = "underline"
@@ -185,9 +185,6 @@ type MenuItem struct {
 	// in the language the app shows for as long as the app gives the item
 	// no label of its own (relabelMenus).
 	roleLabel string
-	// native is the backend's number of an item of a web view's own
-	// context menu (ContextMenuEvent), 0 for the app's items.
-	native int
 }
 
 // Menu is a list of menu items used as application menu, window menu,
@@ -315,14 +312,14 @@ func (m *Menu) Popup(win *Window) {
 }
 
 // PopupAt shows the menu as a context menu at a position relative to the
-// top-left corner of win's page area.
+// top-left corner of win's surface area.
 func (m *Menu) PopupAt(win *Window, x, y int) {
 	needsApp("Menu.PopupAt")
 	m.popup(win, &platform.Point{X: x, Y: y}, false)
 }
 
-// popup shows the menu at pos, laid out right to left with rtl, as those of
-// native UI laid out so.
+// popup shows the menu at pos, laid out right to left with rtl, as the
+// content laid out so.
 func (m *Menu) popup(win *Window, pos *platform.Point, rtl bool) {
 	snap := m.snapshot()
 	snap.RightToLeft = rtl
@@ -646,11 +643,6 @@ func (it *MenuItem) snapshotLocked() *platform.MenuItem {
 	if it.Icon != nil {
 		p.Icon = it.Icon.p
 	}
-	// A web view's item does what the web view does, unless the app gave
-	// it a Click of its own.
-	if it.native != 0 && it.Click == nil {
-		p.Native, p.Name = it.native, it.ID
-	}
 	switch it.Type {
 	case MenuItemSeparator:
 		p.Type = platform.MenuItemSeparator
@@ -726,50 +718,13 @@ func performRole(role MenuRole, win *Window) {
 		return
 	}
 	n := win.native
-	// A window showing native UI has no page to reload or zoom; it has
-	// its own inspector.
 	switch role {
 	case RoleToggleDevTools:
-		if c := win.conn; c != nil {
-			if c.ToggleDevTools != nil {
-				c.ToggleDevTools()
-			}
-			return
-		}
-	case RoleReload, RoleForceReload:
-		if win.content {
-			return
+		if c := win.conn; c != nil && c.ToggleDevTools != nil {
+			c.ToggleDevTools()
 		}
 	case RoleResetZoom, RoleZoomIn, RoleZoomOut:
-		if win.content {
-			// Native UI has no page to zoom: the command goes to the
-			// window, whose shortcuts of the item's key take it, as a
-			// timeline zooms with Cmd+= and Cmd+−; the menu takes the key
-			// before the window sees it.
-			win.contentCommand(string(role))
-			return
-		}
-	}
-	switch role {
-	case RoleReload:
-		n.Reload(false)
-	case RoleForceReload:
-		n.Reload(true)
-	case RoleToggleDevTools:
-		if n.IsDevToolsOpened() {
-			n.CloseDevTools()
-		} else {
-			n.OpenDevTools()
-		}
-	case RoleResetZoom:
-		n.SetZoom(1)
-		win.zoomChanged()
-	case RoleZoomIn:
-		n.SetZoom(nextZoom(n.Zoom(), 1))
-		win.zoomChanged()
-	case RoleZoomOut:
-		n.SetZoom(nextZoom(n.Zoom(), -1))
-		win.zoomChanged()
+		win.contentCommand(string(role))
 	case RoleToggleFullScreen:
 		n.SetFullScreen(!n.IsFullScreen())
 	case RoleMinimize:
@@ -781,30 +736,11 @@ func performRole(role MenuRole, win *Window) {
 			n.Maximize()
 		}
 	case RoleClose:
-		win.top().close()
+		win.close()
 	case RoleUndo, RoleRedo, RoleCut, RoleCopy, RolePaste, RoleDelete, RoleSelectAll, RolePasteAndMatchStyle:
-		cmd := map[MenuRole]string{
-			RoleUndo: "undo", RoleRedo: "redo", RoleCut: "cut", RoleCopy: "copy", RolePaste: "paste",
-			RoleDelete: "delete", RoleSelectAll: "selectAll", RolePasteAndMatchStyle: "pasteAndMatchStyle",
-		}[role]
-		if win.content {
-			win.contentCommand(cmd)
-			return
-		}
-		if role == RolePasteAndMatchStyle {
-			cmd = "paste"
-		}
-		n.Eval("document.execCommand(" + `"` + cmd + `"` + ")")
+		win.contentCommand(string(role))
 	case RoleBold, RoleItalic, RoleUnderline, RoleStrikethrough, RoleAlignLeft, RoleAlignCenter, RoleAlignRight:
-		if win.content {
-			win.contentCommand(string(role))
-			return
-		}
-		cmd := map[MenuRole]string{
-			RoleBold: "bold", RoleItalic: "italic", RoleUnderline: "underline", RoleStrikethrough: "strikeThrough",
-			RoleAlignLeft: "justifyLeft", RoleAlignCenter: "justifyCenter", RoleAlignRight: "justifyRight",
-		}[role]
-		n.Eval("document.execCommand(" + `"` + cmd + `"` + ")")
+		win.contentCommand(string(role))
 	}
 }
 

@@ -7,42 +7,40 @@ import (
 	"github.com/wenfang/guigo/platform/surface"
 )
 
-// fitContent is what a window that takes the size of its page's content
+// fitContent is what a window that takes the size of its content
 // (FlyoutOptions.FitContent, WindowOptions.FitContent) keeps: the limits
-// of that size, the zoom its page's scripts were made at, the size it
-// last took, and the content's size its page, or native UI, last told,
-// which another zoom makes another size. Main thread only.
+// of that size, the size it last took, and the content's size the content
+// last told. Main thread only.
 type fitContent struct {
 	min, max platform.Size // DIPs, 0 for none
-	zoom     float64
 	size     platform.Size
 	content  contentSize
-	told     bool // the page told content
+	told     bool // the content told its size
 	// native connects a flyout's native UI to it (connectFit), and show
 	// sizes it to that UI before it shows (fitBeforeShow), nil for a
-	// page: NewFlyout sets them, so that apps without one link none of
-	// it. measured tells that the native UI told content, which the
-	// flyout has yet to take (resizeFitNative).
+	// content that is not native UI: NewFlyout sets them, so that apps
+	// without one link none of it. measured tells that the native UI told
+	// content, which the flyout has yet to take (resizeFitNative).
 	native   func(w *Window, c *surface.Conn)
 	show     func(w *Window)
 	measured bool
 }
 
-// contentSize is the size of a page's content as its bridge tells it, in
-// CSS pixels: its root element's, and the room of the scrollbars the page
-// shows. A vertical scrollbar is shown while the window is shorter than
-// the content, as it is for a moment as the content grows, before the
-// window does: its room counts only where the window can't take the
-// content's height. A horizontal one the bridge tells only when the
-// content is wider than the root, as at the maximum width.
+// contentSize is the size of the content as it tells it, in CSS pixels:
+// its root element's, and the room of the scrollbars the content shows. A
+// vertical scrollbar is shown while the window is shorter than the
+// content, as it is for a moment as the content grows, before the window
+// does: its room counts only where the window can't take the content's
+// height. A horizontal one is told only when the content is wider than
+// the root, as at the maximum width.
 type contentSize struct {
 	Width, Height       float64
 	Scrollbar           float64 // the vertical scrollbar's width
 	HorizontalScrollbar float64 // the horizontal scrollbar's height
 }
 
-// maxFitDIPs bounds the sizes a page tells, so that no page makes an int
-// overflow: no display is that large.
+// maxFitDIPs bounds the sizes the content tells, so that no content makes
+// an int overflow: no display is that large.
 const maxFitDIPs = 1 << 16
 
 // fit returns the size in DIPs, within the limits and below maxHeight
@@ -175,8 +173,8 @@ func (w *Window) fitWorkArea() (width, height int) {
 	return max(wa.Width, 0), max(wa.Height, 0)
 }
 
-// fitContentSize sizes a window that takes its page's size to the size of
-// its content, as its bridge told it, unless that changes nothing. A
+// fitContentSize sizes a window that takes its content's size to the size of
+// its content, as it told it, unless that changes nothing. A
 // window, as opposed to a flyout, which the platform keeps in the work
 // area, keeps in the work area of its display, and changes only in the
 // dimension its content changed in: a size the user gave it holds until
@@ -188,7 +186,7 @@ func (w *Window) fitContentSize(c contentSize) {
 		return
 	}
 	if w.flyout != nil {
-		s, ok := f.fit(c, n.Zoom(), 0)
+		s, ok := f.fit(c, 1, 0)
 		if !ok {
 			return
 		}
@@ -208,7 +206,7 @@ func (w *Window) fitContentSize(c contentSize) {
 		maxW = max(wa.Width-(bounds.Width-content.Width), 1)
 		maxH = max(wa.Height-(bounds.Height-content.Height), 1)
 	}
-	s, ok := f.fit(c, n.Zoom(), maxH)
+	s, ok := f.fit(c, 1, maxH)
 	if !ok {
 		return
 	}

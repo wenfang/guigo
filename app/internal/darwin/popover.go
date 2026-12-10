@@ -8,7 +8,7 @@ import (
 	"github.com/wenfang/guigo/platform"
 )
 
-// A flyout with Flyout.Popover shows its web view or surface in an
+// A flyout with Flyout.Popover shows its surface in an
 // NSPopover, which draws the system's material and arrow, and animates.
 // AppKit places it against the anchor: the arrow points at the anchor's
 // middle, on the side the flyout asks for, which AppKit flips where the

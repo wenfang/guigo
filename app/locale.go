@@ -149,12 +149,11 @@ func (a *Application) Locale() string {
 // SetLocale makes the app show the language of tag, a BCP 47 tag such as
 // "de" or "zh-Hant-TW", of those it is written in, or "" to follow the
 // user's languages again, which is the default. The app shows it at once:
-// windows of native UI draw anew, menus say their items in it, pages hear
-// the mygo:locale event and those loaded later start with it, and
-// OnLocaleChanged listeners are called. It is kept for the next launches:
-// on macOS as the app's language in its defaults, which System Settings
-// shows and AppKit and WebKit say their own texts in from the next launch,
-// in browsers in localStorage, elsewhere in a file in PathUserData. The
+// windows draw anew, menus say their items in it, and OnLocaleChanged
+// listeners are called. It is kept for the next launches: on macOS as the
+// app's language in its defaults, which System Settings shows and AppKit
+// says its own texts in from the next launch, elsewhere in a file in
+// PathUserData. The
 // GUIGO_LOCALE environment variable (`mygo dev -lang`) chooses the language
 // for one run and keeps nothing.
 //
@@ -403,7 +402,6 @@ func (a *Application) updateLocale(tell bool) {
 	}
 	contentLocaleChanged()
 	if localeChanged {
-		pagesLocaleChanged(next.locale)
 		relabelMenus()
 		fire1(&locales.onLocaleChanged, next.locale)
 	}

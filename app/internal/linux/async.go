@@ -6,13 +6,10 @@ import (
 	"sync"
 
 	"github.com/ebitengine/purego"
-
-	"github.com/wenfang/guigo/platform"
 )
 
-// The async helpers and callbacks here were in window_web.go in the
-// original: asynchronous GIO calls are general, the web-specific ones are
-// stubbed out — guigo's windows show native UI only.
+// The asynchronous GIO helpers of the backend's dialogs, clipboard and
+// content transfers.
 
 // pending holds callbacks of asynchronous GIO operations by id.
 var pending = &asyncCalls{m: map[ptr]func(source, res ptr){}}
@@ -45,13 +42,3 @@ var cbAsyncReady = purego.NewCallback(func(source, res, data ptr) {
 		fn(source, res)
 	}
 })
-
-// The web-only callback initializers are no-ops: guigo builds without
-// WebKitGTK (the tag guigo_nowebview is always in force).
-func initDownloadCallbacks()    {}
-func initAuthCallbacks()        {}
-func initContextMenuCallbacks() {}
-func initWebViewCallbacks()     {}
-
-// ClearCookies does nothing: there are no web views to clear.
-func (a appController) ClearCookies(_ platform.DataStore, done func(error)) { done(nil) }

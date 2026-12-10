@@ -593,8 +593,8 @@ func (t *ThemeModule) apply() {
 // GTK 4 style sheet: the decorations GTK draws around windows, the title
 // buttons of hidden title bars (TitleBarStyle, windowcontrols buttons),
 // menus and dialogs, for a frame that matches the rest of the desktop, as
-// flat header bars and round title buttons. Pages and native UI, which
-// MyGo draws, never see it. GTK takes the sheet at the user's priority
+// flat header bars and round title buttons. The content, which Guigo
+// draws, never sees it. GTK takes the sheet at the user's priority
 // (GTK_STYLE_PROVIDER_PRIORITY_USER), above the theme's rules and MyGo's
 // own. A later call replaces the sheet, and "" removes it. A sheet that
 // does not parse returns GTK's error, and the sheet set before stays. On
@@ -1185,57 +1185,6 @@ func NotificationSendersSupported() bool {
 		}
 		return notificationSendersSupported(b)
 	})
-}
-
-// WebViewAvailable reports whether the system webview is there, and so
-// whether a window showing a web page can work: WKWebView on macOS,
-// WebKitGTK on Linux, the WebView2 Runtime on Windows. A window showing
-// native UI (WindowOptions.Content) needs none, so an app whose windows all
-// do runs without one, and this reports false in browsers, which show
-// native UI only.
-//
-// Ask before creating the first window showing a page, as NewWindow panics
-// when the platform has no webview. It may be called from any goroutine,
-// also in main before App.Run:
-//
-//	mygo.App.WhenReady(func() {
-//		if mygo.WebViewAvailable() {
-//			mygo.NewWindow(mygo.WindowOptions{URL: "/"})
-//		} else {
-//			mygo.NewWindow(mygo.WindowOptions{Content: ui.View(offlineView)})
-//		}
-//	})
-//
-// It looks for the runtime without starting it: on Windows for the
-// WebView2 Runtime or a WebView2Loader.dll next to the executable, on
-// Linux by loading WebKitGTK. A runtime that is there but broken still
-// reports true; the window then reports calls that need its page as
-// failed. Once a window showing a page started the runtime, it reports
-// whether that worked. A Windows app built with the tag mygo_nowebview,
-// which leaves WebView2 out, reports false.
-func WebViewAvailable() bool { return backend().WebViewAvailable() }
-
-var notificationImagesOnce sync.Once
-
-// NewNotification creates a notification; call Show to display it.
-func NewNotification(opts NotificationOptions) *Notification {
-	id := opts.ID
-	if id == "" {
-		// Unique across runs too, as notifications outlive them.
-		id = "mygo-" + randomText()
-	}
-	opts.Image = slices.Clone(opts.Image)
-	if len(opts.Image) > 0 {
-		notificationImagesOnce.Do(linkNotificationImages)
-	}
-	if opts.Sender != nil {
-		sender := *opts.Sender
-		sender.Name = cmp.Or(sender.Name, opts.Title)
-		sender.Avatar = slices.Clone(sender.Avatar)
-		opts.Sender = &sender
-		enableNotificationSenders()
-	}
-	return &Notification{id: id, opts: opts}
 }
 
 // ID returns the notification's ID: NotificationOptions.ID, or the one it

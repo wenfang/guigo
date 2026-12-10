@@ -529,9 +529,6 @@ final class Navigation: NSObject, UINavigationControllerDelegate, UITabBarContro
             }
             old.setViewControllers([], animated: false)
         }
-        if let web = w as? WebWindow {
-            c.setContentScrollView(web.webView.scrollView, for: .bottom)
-        }
         let nav = stack(c)
         nav.modalPresentationStyle = .pageSheet
         nav.isModalInPresentation = noDismiss

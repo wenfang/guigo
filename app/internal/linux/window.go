@@ -41,8 +41,6 @@ type window struct {
 	win     ptr
 	popover bool
 	box     ptr // GtkBox holding the menu bar and the content
-	web     ptr // WebKitWebView
-	ucm     ptr // WebKitUserContentManager
 	menubar ptr
 	// shortcuts is the GtkShortcutController of the menus' accelerators
 	// (menu.go).
@@ -65,24 +63,10 @@ type window struct {
 	// autoHideMenu shows the menu bar only while its menus are open;
 	// altAlone is an Alt press no other key or click has joined.
 	autoHideMenu, altAlone bool
-	// surface shows the content MyGo draws, in place of the web view.
+	// surface shows the content MyGo draws.
 	surface *surface
-	// webViews are the web views under the surface (webview.go), and host
-	// the window whose surface a web view is under; accessParent is the
-	// node of the content its page's accessible is in.
-	webViews     []*window
-	host         *window
-	accessParent ptr
-	// clip is the box a web view under a surface is in, which cuts it to
-	// its corners (webview.go).
-	clip ptr
-	// pageScale is how much the content scales a web view's page, which
-	// WebKit zooms by over the page's own zoom, and corners the radii,
-	// in its allocation's DIPs, its drawing is cut to (webview.go).
-	pageScale float64
-	corners   [4]float64
-	// controls are the title buttons over the page of a window with a
-	// hidden title bar (titlebar.go), in an overlay with the web view.
+	// controls are the title buttons over the content of a window with a
+	// hidden title bar (titlebar.go), in an overlay with it.
 	controls *windowControls
 	// csd tells that GTK decorates a frameless window or one with a hidden
 	// title bar itself, with an empty title bar: it draws the shadow and
@@ -129,9 +113,6 @@ type window struct {
 	// content (SetInputRegion), nil for none; ignoreMouse wins.
 	ignoreMouse bool
 	inputRegion []platform.Rect
-	// tlsRetry is the page to load again once WebKit finished its load
-	// that failed with a certificate the app allowed (auth.go).
-	tlsRetry string
 	// icon is the window's own icon, set on X11 (SetIcon).
 	icon []byte
 
@@ -163,18 +144,6 @@ type window struct {
 	maxW, maxH        int32
 	aspect            float64
 
-	// captureMuted tells, by platform.CaptureKind, the capture that
-	// SetCaptureState muted, until it stops, which SetAudioMuted mutes
-	// again. WebKit's own changes, which may be SetAudioMuted's on their
-	// way, don't change it.
-	captureMuted [3]bool
-
-	// dragged holds the paths of the files dragged over the page, dropped
-	// those of the files dropped on it, for DroppedFiles; draggedDrop is
-	// the GdkDrop dragged was read from.
-	dragged, dropped []string
-	draggedDrop      ptr
-
 	// The last button press on the window's content, in its surface's
 	// coordinates, used for moving the window and placing context menus.
 	press struct {
@@ -194,7 +163,7 @@ type window struct {
 	layerMove *layerMove
 
 	// cursor is the resize cursor shown over an edge of a frameless
-	// window, and the page's cursor it replaced.
+	// window, and the content's cursor it replaced.
 	cursor struct {
 		on    bool
 		edge  int32
@@ -205,9 +174,6 @@ type window struct {
 
 func (b *Backend) window(data ptr) *window {
 	w := b.windows[int(data)]
-	if w == nil {
-		w = b.webViews[int(data)]
-	}
 	if w == nil || w.closed {
 		return nil
 	}
@@ -221,11 +187,6 @@ popover.mygo-flyout, popover.mygo-flyout > contents { background: none; padding:
 popover.mygo-flyout > arrow { background: none; border: none; }`
 
 func (b *Backend) NewWindow(o *platform.WindowOptions, h platform.WindowHandler) (platform.Window, error) {
-	if !o.Surface {
-		if err := webKit(); err != nil {
-			return nil, err
-		}
-	}
 	styleOnce(windowCSS)
 	b.nextID++
 	w := &window{b: b, id: b.nextID, h: h, opts: o, autoHideMenu: o.AutoHideMenu}
@@ -245,11 +206,7 @@ func (b *Backend) NewWindow(o *platform.WindowOptions, h platform.WindowHandler)
 	if w.hiddenTitleBar() && !o.HideWindowButtons {
 		w.newControls()
 	}
-	if o.Surface {
-		w.createSurface()
-	} else {
-		w.createWebView()
-	}
+	w.createSurface()
 	content := w.contentWidget()
 	gtkWidgetSetVexpand(content, true)
 	gtkWidgetSetHexpand(content, true)
@@ -287,9 +244,6 @@ func (b *Backend) NewWindow(o *platform.WindowOptions, h platform.WindowHandler)
 	connectAfter(w.win, "map", cbWindowMap, data)
 
 	b.windows[w.id] = w
-	if w.web != 0 {
-		b.byWebView[w.web] = w
-	}
 	if o.Flyout != nil {
 		w.initFlyout()
 	}
@@ -433,27 +387,16 @@ func (w *window) cleanup() {
 	if w.closed {
 		return
 	}
-	w.closeWebViews()
 	w.closed = true
 	delete(w.b.windows, w.id)
 	w.leaveFlyout()
 	w.b.flyouts = slices.DeleteFunc(w.b.flyouts, func(x *window) bool { return x == w })
-	delete(w.b.byWebView, w.web)
 	dropOwner(w.owner)
 	w.shortcuts, w.roleShortcuts = 0, 0
 	if w.surface != nil {
 		w.surface.destroy()
 	}
-	if w.ucm != 0 {
-		webkitUserContentManagerUnregisterHandler(w.ucm, cs("mygo"), nil)
-		webkitUserContentManagerRemoveAllScripts(w.ucm)
-		gObjectUnref(w.ucm)
-	}
 	w.forgetPress()
-	if w.draggedDrop != 0 {
-		gObjectUnref(w.draggedDrop)
-		w.draggedDrop = 0
-	}
 	w.releaseCursor()
 }
 
@@ -465,8 +408,7 @@ func (w *window) forgetPress() {
 	}
 }
 
-func (w *window) Handle() uintptr        { return w.win }
-func (w *window) WebViewHandle() uintptr { return w.web }
+func (w *window) Handle() uintptr { return w.win }
 
 func (w *window) SetTitle(title string) {
 	if w.popover {
@@ -955,12 +897,6 @@ func (w *window) Hide() {
 func (w *window) IsVisible() bool { return gtkWidgetGetVisible(w.win) }
 
 func (w *window) Focus() {
-	if w.host != nil {
-		if !w.closed {
-			gtkWidgetGrabFocus(w.web)
-		}
-		return
-	}
 	if w.opts.Flyout != nil {
 		// A popover takes the keyboard only by its grab, as it shows.
 		w.showFlyout(w.flyout.Focusable)
@@ -1247,12 +1183,6 @@ func cmpBytes(a, b []byte) []byte {
 	return b
 }
 
-func (w *window) DroppedFiles() []string {
-	paths := w.dropped
-	w.dropped = nil
-	return paths
-}
-
 // Center centers the window in the primary display's work area on X11.
 // Wayland compositors place windows themselves.
 func (w *window) Center() {
@@ -1276,11 +1206,7 @@ func (w *window) Center() {
 	}
 }
 
-func (w *window) SetBackgroundColor(c platform.Color) {
-	if w.web != 0 {
-		webkitWebViewSetBackgroundColor(w.web, &gdkRGBA{float32(c.R) / 255, float32(c.G) / 255, float32(c.B) / 255, float32(c.A) / 255})
-	}
-}
+func (w *window) SetBackgroundColor(platform.Color) {}
 
 func (w *window) SetOpacity(v float64)            { gtkWidgetSetOpacity(w.win, v) }
 func (w *window) Opacity() float64                { return gtkWidgetGetOpacity(w.win) }
@@ -1591,10 +1517,6 @@ func (w *window) TitleBarDoubleClicked() {
 }
 
 func (w *window) Close() {
-	if w.host != nil {
-		w.closeWebView()
-		return
-	}
 	if w.closed {
 		return
 	}
@@ -1680,44 +1602,13 @@ const (
 	gdkTouchpadPinch = 22
 )
 
-// webEvent sees the events of a window's web view before WebKit, in the
-// capture phase: presses, which StartDrag and context menus take, and
-// which the edges of a frameless window take to resize it, the pointer's
-// motion over those edges, and the files dragged over the page, which
-// DroppedFiles returns once they drop. It reports whether it took the
-// event from WebKit.
-func (w *window) webEvent(event ptr) bool {
-	typ := gdkEventGetEventType(event)
-	switch typ {
-	case gdkDragEnter, gdkDragMotion:
-		w.readDraggedFiles(gdkDNDEventGetDrop(event))
-		return false
-	case gdkDropStart:
-		w.dropped, w.dragged = w.dragged, nil
-		return false
-	case gdkButtonPress, gdkMotionNotify:
-		return w.edgeEvent(event, typ)
-	}
-	return false
-}
-
 // edgeEvent sees a press or the pointer's motion over the window's content
-// (typ gdkButtonPress or gdkMotionNotify), before the page or the surface:
-// it takes note of presses, which StartDrag and context menus take, and
-// the edges of a frameless window take them to resize it, showing their
-// cursor as the pointer moves over them. It reports whether it took the
-// event.
+// (typ gdkButtonPress or gdkMotionNotify), before the surface: it takes
+// note of presses, which StartDrag and context menus take, and the edges
+// of a frameless window take them to resize it, showing their cursor as
+// the pointer moves over them. It reports whether it took the event.
 func (w *window) edgeEvent(event ptr, typ int32) bool {
 	sx, sy := surfacePoint(event)
-	if w.host != nil {
-		if typ == gdkButtonPress {
-			hx, hy := w.host.toWidget(w.host.contentWidget(), sx, sy)
-			w.webViewPressed(hx, hy, gdkButtonEventGetButton(event), gdkMods(gdkEventGetModifierState(event)))
-			// A web view's page drags the window it is in (StartDrag).
-			w.top().pressed(event, sx, sy)
-		}
-		return false
-	}
 	px, py := w.toWidget(w.contentWidget(), sx, sy)
 	if typ == gdkMotionNotify {
 		state := gdkEventGetModifierState(event)
@@ -1749,31 +1640,10 @@ func (w *window) edgeEvent(event ptr, typ int32) bool {
 	return false
 }
 
-// readDraggedFiles reads the paths of the files dragged over the page from
-// the drop, once for each drag: WebKit takes the drop itself.
-func (w *window) readDraggedFiles(drop ptr) {
-	if drop == 0 || drop == w.draggedDrop {
-		return
-	}
-	if w.draggedDrop != 0 {
-		gObjectUnref(w.draggedDrop)
-	}
-	w.draggedDrop = gObjectRef(drop)
-	w.dragged = nil
-	if !gdkContentFormatsContainMimeType(gdkDropGetFormats(drop), cs("text/uri-list")) {
-		return
-	}
-	readDrop(drop, "text/uri-list", func(data []byte) {
-		if !w.closed && w.draggedDrop == drop {
-			w.dragged = uriListPaths(data)
-		}
-	})
-}
-
 // Signal handlers of windows. data carries the window id.
 var (
 	cbCloseRequest, cbDestroy, cbActive, cbSurfaceLayout, cbToplevelState ptr
-	cbComputeSize, cbDecorationLayout, cbCloseLater, cbWebEvent           ptr
+	cbComputeSize, cbDecorationLayout, cbCloseLater                       ptr
 	cbWindowRealize, cbWindowMap, cbSurfaceScale                          ptr
 )
 
@@ -1786,7 +1656,6 @@ func at[T any](p ptr, offset uintptr) *T {
 
 func initWindowCallbacks() {
 	initGTK4Callbacks()
-	initWebCallbacks()
 	unboundSizes()
 	b := func() *Backend { return theBackend }
 	cbCloseRequest = purego.NewCallback(func(win, data ptr) bool {
@@ -1896,12 +1765,6 @@ func initWindowCallbacks() {
 		}
 		// Theme.WindowButtons too.
 		theBackend.h.ThemeChanged()
-	})
-	cbWebEvent = purego.NewCallback(func(controller, event, data ptr) bool {
-		if w := b().window(data); w != nil {
-			return w.webEvent(event)
-		}
-		return false
 	})
 }
 

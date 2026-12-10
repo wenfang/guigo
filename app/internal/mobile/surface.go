@@ -111,7 +111,7 @@ func (s *surface) back() bool {
 
 // Native is the CAMetalLayer of iOS, the ANativeWindow of Android.
 func (s *surface) Native() platform.SurfaceNative {
-	if mapsSchemes { // Android
+	if runtime.GOOS == "android" {
 		return platform.SurfaceNative{Window: s.handle}
 	}
 	return platform.SurfaceNative{Layer: s.handle}
@@ -331,58 +331,6 @@ func (s *surface) StartDataDrag(platform.DragRequest) {}
 func (s *surface) CancelDataDrag()                    {}
 func (s *surface) SetDropFormats([]transfer.Format)   {}
 
-// NewWebView makes a web view the host holds under the surface, hidden until
-// PlaceWebViews shows it.
-func (s *surface) NewWebView(o *platform.WindowOptions, h platform.WindowHandler) (platform.WebView, error) {
-	return s.w.b.makeWindow(o, h, s.w, "", "")
-}
-
-// NewPluginView makes a view of a plugin's native code, under the surface as a
-// web view is (platform.PluginViewSurface).
-func (s *surface) NewPluginView(viewType string, args []byte, h platform.WindowHandler) (platform.WebView, error) {
-	o := &platform.WindowOptions{}
-	return s.w.b.makeWindow(o, h, s.w, viewType, string(args))
-}
-
-// EmbedView shows a view of a native module's under the surface, as a
-// plugin's view is (platform.ViewSurface): the host finds it by its
-// handle, among the objects of the modules' Swift or Kotlin. It has no
-// page to tell of: its handler is its host's, which hears nothing from it.
-func (s *surface) EmbedView(view uintptr) (platform.WebView, error) {
-	return s.w.b.makeWindow(&platform.WindowOptions{}, s.w.h, s.w, nativeViewType, strconv.FormatUint(uint64(view), 10))
-}
-
-// nativeViewType is the type of plugin view of a native module's view.
-const nativeViewType = "mygo.native"
-
-// PlaceWebViews shows the views the surface holds where the content shows
-// them; the frames are transparent there, and the host routes fingers to them
-// but where the content painted over them.
-func (s *surface) PlaceWebViews(views []platform.WebViewPlacement) {
-	var w wire.Writer
-	for _, p := range views {
-		v, ok := p.WebView.(*window)
-		if !ok || v.closed {
-			continue
-		}
-		w.Int(v.id)
-		for _, r := range []platform.RectF{p.Frame, p.Clip} {
-			w.Float(r.X)
-			w.Float(r.Y)
-			w.Float(r.W)
-			w.Float(r.H)
-		}
-		w.Int(len(p.Covers))
-		for _, r := range p.Covers {
-			w.Float(r.X)
-			w.Float(r.Y)
-			w.Float(r.W)
-			w.Float(r.H)
-		}
-	}
-	s.w.b.call(&wire.PlaceViews{ID: s.w.id, Places: w.Buf}, nil)
-}
-
 // FirstFrame tells the host that there's something to show: Android holds its
 // splash until then, rather than showing a surface with nothing on it.
 func (s *surface) FirstFrame() { s.w.b.call(&wire.FirstFrame{ID: s.w.id}, nil) }
@@ -398,13 +346,6 @@ func (s *surface) touch(e *wire.TouchEvent) {
 	switch e.Phase {
 	case "down":
 		s.fingers[e.Pointer] = [2]float64{e.X, e.Y}
-		if len(s.fingers) == 4 && s.w.devTools {
-			// Four fingers open the inspector, as F12 does: a phone has no such
-			// key, and the system and games keep fewer fingers to themselves.
-			s.send(platform.SurfaceEvent{Kind: platform.KeyPressed, Key: platform.KeyF12})
-			s.send(platform.SurfaceEvent{Kind: platform.KeyReleased, Key: platform.KeyF12})
-			return
-		}
 		if len(s.fingers) == 2 {
 			s.pinchDist = s.spread()
 			if s.touching {
@@ -720,12 +661,6 @@ func (b *Backend) handleSurface(op uint64, r *wire.Reader, w *wire.Writer) bool 
 	case wire.EventStatusBarTapped:
 		if w := b.front(); w != nil && w.s != nil {
 			w.s.send(platform.SurfaceEvent{Kind: platform.SurfaceScrollToTop})
-		}
-	case wire.EventViewPressed:
-		var e wire.ViewPressedEvent
-		e.Decode(r)
-		if s := sf(e.ID); s != nil {
-			s.send(platform.SurfaceEvent{Kind: platform.WebViewPress, X: e.X, Y: e.Y})
 		}
 	case wire.EventTextReplace, wire.EventTextMark, wire.EventTextUnmark, wire.EventTextDelete, wire.EventTextSelect,
 		wire.EventTextCommand, wire.EventTextState, wire.EventTextRange, wire.EventTextBounds, wire.EventTextIndexAt, wire.EventTextInputEnded:

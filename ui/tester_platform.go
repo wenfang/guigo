@@ -14,11 +14,6 @@ import (
 
 // testPlatform is what a Tester's host records of the platform features.
 type testPlatform struct {
-	// placed is where the last frame placed web views.
-	placed []platform.WebViewPlacement
-	// embed stands for the window hosting a view of the platform
-	// (NativeView), nil for none.
-	embed func(h uintptr, gone func()) platform.WebView
 	// drags and doubles count the moves of the window a DragWindow
 	// handle started, and the double clicks on one the window had.
 	drags, doubles int
@@ -47,19 +42,6 @@ type DraggedData struct {
 	Local   any
 	Options transfer.DragOptions
 	At      Point
-}
-
-func (h *testHost) webViewOf(v NativeWebView) platform.WebView { return v.SurfaceWebView(nil) }
-
-func (h *testHost) embedView(view uintptr, gone func()) platform.WebView {
-	if h.plat.embed == nil {
-		return nil
-	}
-	return h.plat.embed(view, gone)
-}
-
-func (h *testHost) placeWebViews(list []platform.WebViewPlacement) {
-	h.plat.placed = slices.Clone(list)
 }
 
 func (h *testHost) startDrag()             { h.plat.drags++ }

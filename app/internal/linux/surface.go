@@ -107,12 +107,12 @@ var (
 	parentSnapshot, parentSizeAllocate, parentFocus, parentDispose ptr
 	cbWidgetDispose                                                ptr
 
-	cbWidgetClassInit, cbWidgetSnapshot, cbWidgetAllocate, cbWidgetContains   ptr
-	cbWidgetFocus, cbSurfaceEvent, cbSurfaceEnter, cbSurfaceLeave             ptr
-	cbSurfaceFocusIn, cbSurfaceFocusOut, cbSurfaceRealize                     ptr
-	cbSurfaceUnrealize, cbSurfaceTick, cbDrawHidden, cbPlaceLater, cbIMCommit ptr
-	cbIMPreedit, cbIMPreeditEnd, cbDMABUFRelease, cbDMABUFReleased            ptr
-	surfaceCursors                                                            = map[platform.Cursor]ptr{}
+	cbWidgetClassInit, cbWidgetSnapshot, cbWidgetAllocate, cbWidgetContains ptr
+	cbWidgetFocus, cbSurfaceEvent, cbSurfaceEnter, cbSurfaceLeave           ptr
+	cbSurfaceFocusIn, cbSurfaceFocusOut, cbSurfaceRealize                   ptr
+	cbSurfaceUnrealize, cbSurfaceTick, cbDrawHidden, cbIMCommit             ptr
+	cbIMPreedit, cbIMPreeditEnd, cbDMABUFRelease, cbDMABUFReleased          ptr
+	surfaceCursors                                                          = map[platform.Cursor]ptr{}
 )
 
 // gTypeQueryInfo is GTypeQuery.
@@ -212,8 +212,7 @@ func loadRegions() {
 	})
 }
 
-// newWidget returns a new MyGoWidget, which the surface and the clips of
-// web views (webview.go) are.
+// newWidget returns a new MyGoWidget, which the surface is.
 func newWidget() ptr {
 	loadSurface()
 	return gObjectRefSink(gObjectNewWithProperties(widgetType, 0, 0, 0))
@@ -223,7 +222,7 @@ type surface struct {
 	clientComposition platform.InputComposition
 	w                 *window
 	area              ptr // the MyGoWidget
-	offload           ptr // the GtkGraphicsOffload holding it, until web views come
+	offload           ptr // the GtkGraphicsOffload holding it
 	im                ptr // GtkIMContext
 	cursor            platform.Cursor
 	// texture is the frame the widget shows, width×height device pixels,
@@ -242,18 +241,12 @@ type surface struct {
 	// hidden, which GTK never paints, waits for its idle callback
 	// (drawHidden).
 	drawn, hiddenFrame bool
-	// placeLater tells that the web views move once GTK painted, as a
-	// frame drawn in the snapshot placed them (PlaceWebViews).
-	placeLater bool
 	// failed tells that a DMA-BUF could not be shown, which is logged once.
 	failed bool
 
 	// held are the keys the content got pressed and not yet released,
 	// whose releases the input method may take (keyEvent).
 	held platform.HeldKeys
-	// pressing is the key press the content handles now, which Tab into a
-	// web view hands the page (TabInto).
-	pressing ptr
 	// pinch is the scale of the touchpad's pinch in progress at its last
 	// event, from 1 as it began.
 	pinch float64
@@ -280,11 +273,6 @@ type surface struct {
 	dragEscaped  bool
 	dropTarget   ptr
 	dataDrop     *gtkDataDrop
-	// layers is the overlay of the area over web, the GtkFixed of the
-	// web views under it, and placed where the content shows them
-	// (webview.go), once the window has some.
-	layers, web ptr
-	placed      []platform.WebViewPlacement
 	// access is what assistive technology sees of the content, from the
 	// first time it asks (surface_access.go).
 	access *accessTree
@@ -322,20 +310,17 @@ func (w *window) createSurface() {
 	w.surface = s
 }
 
-// contentWidget returns the widget showing the window's content: the web
-// view or the surface, in the overlay over its web views once it has
-// some.
+// contentWidget returns the widget showing the window's content: the
+// surface, in the graphics offload that lets it be presented as a
+// DMA-BUF.
 func (w *window) contentWidget() ptr {
 	if s := w.surface; s != nil {
-		switch {
-		case s.layers != 0:
-			return s.layers
-		case s.offload != 0:
+		if s.offload != 0 {
 			return s.offload
 		}
 		return s.area
 	}
-	return w.web
+	return 0
 }
 
 func (s *surface) destroy() {
@@ -386,9 +371,8 @@ func (s *surface) Size() (float64, float64, float64) {
 	switch {
 	case w != 0 || h != 0:
 	case gtkWidgetGetMapped(s.area) && (s.allocatedWidth != 0 || s.allocatedHeight != 0):
-		// Moved under the overlay of web views (makeLayers), until GTK
-		// lays it out again: the size it had, which it gets back without
-		// a resize to tell.
+		// Until GTK lays it out again: the size it had, which it gets
+		// back without a resize to tell.
 		w, h = s.allocatedWidth, s.allocatedHeight
 	default:
 		// Not laid out yet, as in a window hidden, or one that just
@@ -552,12 +536,11 @@ func region(rects []image.Rectangle) ptr {
 }
 
 // memoryFormat returns the GdkMemoryFormat of the content's frames drawn
-// in memory, premultiplied BGRA: without alpha in an opaque window that
-// shows no web view under the content (B8G8R8X8, which GTK need not
-// blend).
+// in memory, premultiplied BGRA: without alpha in an opaque window
+// (B8G8R8X8, which GTK need not blend).
 func (s *surface) memoryFormat() int32 {
 	const premultipliedBGRA, opaqueBGRX = 0, 29
-	if s.w.opts.Transparent || s.layers != 0 {
+	if s.w.opts.Transparent {
 		return premultipliedBGRA
 	}
 	return opaqueBGRX
@@ -786,10 +769,9 @@ func gdkCursor(c platform.Cursor) ptr {
 // reaches.
 func (s *surface) CaptureKeys(on bool) { s.capture = on }
 
-// SetCursor shows c over the content: on the widget showing it, which
-// holds the web views too, whose pages show their own. The resize cursor
-// of an edge of a frameless window shows over it until the pointer leaves
-// the edge (showResizeCursor), which then shows c.
+// SetCursor shows c over the content, on the widget showing it. The
+// resize cursor of an edge of a frameless window shows over it until the
+// pointer leaves the edge (showResizeCursor), which then shows c.
 func (s *surface) SetCursor(c platform.Cursor) {
 	s.cursor = c
 	cur := gdkCursor(c)
@@ -1247,8 +1229,6 @@ func (s *surface) keyEvent(typ int32, event ptr) bool {
 		// or the release.
 		repeat = s.down.press(uint16(keycode))
 		s.clientComposition.Reset()
-		s.pressing = event
-		defer func() { s.pressing = 0 }()
 	}
 	if s.rawInput() {
 		if kind == platform.KeyPressed {
@@ -1305,7 +1285,7 @@ func (s *surface) key(kind platform.SurfaceEventKind, keyval, keycode, state uin
 	if !taken && kind == platform.KeyPressed && len(s.w.roleKeys) > 0 {
 		// The key stops here, so the shortcuts of items with a role,
 		// which are in the bubble phase, never see it: a key the content
-		// leaves runs its item, as under a web view (cbWebViewKey).
+		// leaves runs its item.
 		s.w.roleKey(keyval, keycode, state)
 	}
 	return true
@@ -1387,18 +1367,11 @@ func initSurfaceCallbacks() {
 	// before the window's destroy signal, closes the web view first: a
 	// widget leaves no children as it goes.
 	cbWidgetDispose = purego.NewCallback(func(object ptr) {
-		if v := clipViews[object]; v != nil {
-			v.closeWebView()
-		}
 		purego.SyscallN(parentDispose, object)
 	})
 	cbWidgetSnapshot = purego.NewCallback(func(widget, snapshot ptr) {
 		if s := surfaceAreas[widget]; s != nil {
 			s.snapshot(snapshot)
-			return
-		}
-		if v := clipViews[widget]; v != nil {
-			v.snapshotClip(widget, snapshot)
 			return
 		}
 		purego.SyscallN(parentSnapshot, widget, snapshot)
@@ -1411,23 +1384,11 @@ func initSurfaceCallbacks() {
 			s.allocated(width, height)
 		}
 	})
-	// The surface lets the pointer through to the web views where they
-	// take it (webViewAt).
+	// The surface takes the pointer everywhere in its box.
 	cbWidgetContains = purego.NewCallback(func(widget ptr, x, y float64) bool {
-		if x < 0 || y < 0 || x >= float64(gtkWidgetGetWidth(widget)) || y >= float64(gtkWidgetGetHeight(widget)) {
-			return false
-		}
-		if s := surfaceAreas[widget]; s != nil && len(s.placed) > 0 {
-			return s.webViewAt(x, y) == nil
-		}
-		return true
+		return x >= 0 && y >= 0 && x < float64(gtkWidgetGetWidth(widget)) && y < float64(gtkWidgetGetHeight(widget))
 	})
 	cbWidgetFocus = purego.NewCallback(func(widget ptr, direction int32) bool {
-		if v := clipViews[widget]; v != nil {
-			if handled, ok := v.clipFocus(direction); ok {
-				return handled
-			}
-		}
 		r, _, _ := purego.SyscallN(parentFocus, widget, uintptr(direction))
 		return uint32(r) != 0
 	})
@@ -1448,13 +1409,6 @@ func initSurfaceCallbacks() {
 			s.tick = 0
 		}
 		return s.again
-	})
-	cbPlaceLater = purego.NewCallback(func(data ptr) int32 {
-		if s := b().surfaceOf(data); s != nil && s.placeLater {
-			s.placeLater = false
-			s.placeWebViews()
-		}
-		return 0 // G_SOURCE_REMOVE
 	})
 	cbDrawHidden = purego.NewCallback(func(data ptr) int32 {
 		if s := b().surfaceOf(data); s != nil {

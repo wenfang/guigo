@@ -14,7 +14,7 @@ import (
 
 // The surface of a window that shows content Guigo draws itself is a child
 // window filling its client area, below the caption controls of a hidden
-// title bar, as the webview's window is. Renderers draw into it with a
+// title bar, as the surface's window is. Renderers draw into it with a
 // swap chain, or the backend copies frames drawn in memory onto it.
 
 const surfaceClass = "MyGoSurface"
@@ -209,16 +209,6 @@ type surface struct {
 	// under the surface, which show as it shrinks (fillUnder).
 	bg      platform.Color
 	bgBrush uintptr
-
-	// layer holds the web views under the frames, once there are some
-	// (webview_embed.go): placed are where the content shows them, and
-	// stacked those shown, in the order of their visuals. webHover is the
-	// web view under the pointer, and webCapture the one a press went to,
-	// which gets the mouse until the buttons are let go.
-	layer                *webLayer
-	placed               []platform.WebViewPlacement
-	stacked              []*window
-	webHover, webCapture *window
 }
 
 func registerSurfaceClass() {
@@ -274,9 +264,8 @@ func (s *surface) Native() platform.SurfaceNative {
 }
 
 // viaComposition reports whether the frames show through
-// DirectComposition: in a window without a redirection bitmap, and over
-// web views.
-func (s *surface) viaComposition() bool { return s.w.noRedirect || s.layer != nil }
+// DirectComposition: in a window without a redirection bitmap.
+func (s *surface) viaComposition() bool { return s.w.noRedirect }
 
 // ShowsMaterial reports whether the window shows its material behind the
 // content: it has one, no redirection bitmap to cover it, and DWM draws
@@ -889,24 +878,10 @@ func (s *surface) message(hwnd uintptr, m uint32, wp, lp uintptr) (uintptr, bool
 		return 0, true
 	}
 	switch m {
-	case wmMouseMove, wmLButtonDown, wmLButtonDblClk, wmLButtonUp, wmRButtonDown, wmRButtonDblClk, wmRButtonUp,
-		wmMButtonDown, wmMButtonDblClk, wmMButtonUp, wmXButtonDown, wmXButtonDblClk, wmXButtonUp, wmMouseWheel, wmMouseHWheel:
-		if s.forwardMouse(m, wp, lp) {
-			return 0, true // the web view under the pointer takes it
-		}
 	case wmTimer:
 		if wp == timerUncloak {
 			procKillTimer.Call(hwnd, timerUncloak)
 			s.uncloak()
-			return 0, true
-		}
-		if wp == timerWebView {
-			procKillTimer.Call(hwnd, timerWebView)
-			for _, v := range s.w.webViews {
-				if webViewBuilt && v.asksAgain() {
-					v.createWebView()
-				}
-			}
 			return 0, true
 		}
 	}
@@ -942,14 +917,6 @@ func (s *surface) message(hwnd uintptr, m uint32, wp, lp uintptr) (uintptr, bool
 	case wmEraseBkgnd:
 		return 1, true
 	case wmSize:
-		if s.layer != nil {
-			// The web views keep their place in DIPs, in other pixels after
-			// a change of DPI.
-			for _, v := range s.w.webViews {
-				v.placeEmbedded()
-			}
-			s.layer.commit()
-		}
 		s.dm.resize(int32(loword(lp)), int32(hiword(lp)))
 		s.send(platform.SurfaceEvent{Kind: platform.SurfaceResize})
 		// Draw at once, so the content follows the window while it is
@@ -1001,7 +968,6 @@ func (s *surface) message(hwnd uintptr, m uint32, wp, lp uintptr) (uintptr, bool
 			// gives the content the pointer's moves.
 			return 0, true
 		}
-		s.mouseLeft()
 		s.send(platform.SurfaceEvent{Kind: platform.PointerLeave})
 		return 0, true
 	case wmLButtonDown, wmLButtonDblClk, wmRButtonDown, wmRButtonDblClk, wmMButtonDown, wmMButtonDblClk:
@@ -1081,9 +1047,6 @@ func (s *surface) message(hwnd uintptr, m uint32, wp, lp uintptr) (uintptr, bool
 			s.cancelPress()
 		}
 		s.buttons = 0
-		if lp != hwnd {
-			s.webCapture = nil
-		}
 		return 0, true
 	case wmMouseWheel, wmMouseHWheel:
 		pt := point{int32(int16(loword(lp))), int32(int16(hiword(lp)))}
@@ -1111,9 +1074,6 @@ func (s *surface) message(hwnd uintptr, m uint32, wp, lp uintptr) (uintptr, bool
 		return 0, true
 	case wmSetCursor:
 		if loword(lp) == htClient {
-			if s.webCursor() {
-				return 1, true // the page's
-			}
 			procSetCursor.Call(cursorHandle(s.cursor))
 			return 1, true
 		}
@@ -1443,7 +1403,7 @@ func (w *window) Surface() platform.Surface {
 // content leaves: their keys are the content's own too, as Ctrl+C, which
 // copies in a field, interrupts in a terminal and is Edit › Copy's.
 func (s *surface) menuShortcut(vk uintptr, roles bool) bool {
-	w := s.w.top()
+	w := s.w
 	cmd, ok := w.accels[accelKey{vk: uint32(vk), mods: currentModifiers()}]
 	if !ok {
 		return false

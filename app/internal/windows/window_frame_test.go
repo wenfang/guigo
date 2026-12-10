@@ -21,13 +21,9 @@ func TestWindowRedirectionBitmap(t *testing.T) {
 		want        bool
 		wantCompose bool
 	}{
-		{name: "opaque web page", build: 19045},
-		{name: "opaque native UI", build: 19045, opts: platform.WindowOptions{Surface: true}},
-		{name: "transparent web page on Windows 10", build: 19045, opts: platform.WindowOptions{Transparent: true}, want: true},
-		{name: "transparent web page on Windows 11", build: 22621, opts: platform.WindowOptions{Transparent: true}, want: true},
-		{name: "transparent hidden title bar", build: 19045, opts: platform.WindowOptions{Transparent: true}, hiddenTitle: true, want: true},
-		{name: "native UI without composition", build: 19045, opts: platform.WindowOptions{Transparent: true, Surface: true}, wantCompose: true},
-		{name: "native UI with composition", build: 19045, opts: platform.WindowOptions{Transparent: true, Surface: true}, composes: true, want: true, wantCompose: true},
+		{name: "opaque native UI", build: 19045},
+		{name: "transparent native UI without composition", build: 19045, opts: platform.WindowOptions{Transparent: true}, wantCompose: true},
+		{name: "transparent native UI with composition", build: 19045, opts: platform.WindowOptions{Transparent: true}, composes: true, want: true, wantCompose: true},
 		{name: "flyout without composition", build: 19045, opts: platform.WindowOptions{Flyout: &platform.Flyout{}}, wantCompose: true},
 		{name: "flyout with composition", build: 19045, opts: platform.WindowOptions{Flyout: &platform.Flyout{}}, composes: true, want: true, wantCompose: true},
 		{name: "material on Windows 10", build: 19045, opts: platform.WindowOptions{Vibrancy: "mica"}},
@@ -69,22 +65,19 @@ func TestTransparentWindowSuppressesNativeFramePainting(t *testing.T) {
 		transparent bool
 		frameless   bool
 		shadow      bool
-		surface     bool
 		vibrancy    string
 		handled     bool
 	}{
-		{"transparent frameless web page", true, true, false, false, "", true},
-		{"opaque frameless window", false, true, false, false, "", false},
-		{"transparent framed window", true, false, false, false, "", false},
-		{"transparent window with shadow", true, true, true, false, "", false},
-		{"transparent native UI", true, true, false, true, "", true},
-		{"transparent native UI with shadow", true, true, true, true, "", false},
-		{"transparent material window", true, true, false, false, "acrylic", false},
+		{"transparent frameless window", true, true, false, "", true},
+		{"opaque frameless window", false, true, false, "", false},
+		{"transparent framed window", true, false, false, "", false},
+		{"transparent window with shadow", true, true, true, "", false},
+		{"transparent material window", true, true, false, "acrylic", false},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			w := &window{
 				b:         New(),
-				opts:      &platform.WindowOptions{Transparent: test.transparent, Surface: test.surface},
+				opts:      &platform.WindowOptions{Transparent: test.transparent},
 				frameless: test.frameless,
 				shadow:    test.shadow,
 				vibrancy:  test.vibrancy,

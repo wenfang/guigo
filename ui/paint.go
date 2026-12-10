@@ -5,8 +5,8 @@ import (
 	"runtime"
 
 	"github.com/wenfang/guigo/ui/render/scene"
-	"github.com/wenfang/guigo/ui/style"
 	"github.com/wenfang/guigo/ui/render/text"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // continuousCorners curves rounded corners as Apple does, on macOS.
@@ -214,8 +214,9 @@ type Painter struct {
 	// root's, covering the window, or that of an element around them, as
 	// a pane beside a sidebar over the window's material. under holds the
 	// boxes of the elements painting with a background around the one
-	// painting, and holes those painted for web views since the frame
-	// began, under which nothing is opaque. pin is the pose under which
+	// painting, and holes those painted for native views the content
+	// leaves a hole for, as the system's glass, under which nothing is
+	// opaque. pin is the pose under which
 	// glyphs keep subpixels: one that only moves what an element moving
 	// in a transition, or flying, by what is left to its resting pixels,
 	// which renderers make gray while it moves, so that they are the text
@@ -237,7 +238,7 @@ type opaqueBox struct {
 }
 
 // covered reports whether an opaque background around the element
-// painting holds all of r, when r has an area, and no web view's hole
+// painting holds all of r, when r has an area, and no hole
 // painted since shows there.
 func (p *Painter) covered(r Rect) bool {
 	if r.W <= 0 || r.H <= 0 {
@@ -565,12 +566,9 @@ func (p *Painter) copy(n *node, prevBase [3]int32) {
 	}
 }
 
-// copiedHoles notes the holes of web views among the ops copied from
-// index from on (Painter.holes): nothing over them is opaque.
+// copiedHoles notes the holes the content leaves among the ops copied
+// from index from on (Painter.holes): nothing over them is opaque.
 func (p *Painter) copiedHoles(from int32) {
-	if p.e.web == nil {
-		return
-	}
 	for _, op := range p.s.Ops[from:] {
 		if op.Kind == scene.OpHole {
 			p.holes = append(p.holes, holeRect(op, p.scale))
@@ -629,10 +627,6 @@ func (p *Painter) paintSelf(id nodeID, x, y float32, childPrev, start [3]int32, 
 			p.opacity *= o
 		}
 		if p.opacity <= 0 {
-			if f, ok := e.web.(fader); ok {
-				// The web views inside it show none of their pages.
-				f.fadedOut(id)
-			}
 			return
 		}
 		if m, ok := e.matrixOf(id, box); ok {

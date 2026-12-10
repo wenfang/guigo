@@ -14,8 +14,8 @@ import (
 	"github.com/wenfang/guigo/platform/transfer"
 )
 
-// Content is what a window shows in place of a web page: a user interface
-// MyGo draws itself, on the GPU where it can. Package ui provides it:
+// Content is what a window shows: a user interface Guigo draws itself, on
+// the GPU where it can. Package ui provides it:
 //
 //	mygo.NewWindow(mygo.WindowOptions{Title: "Counter", Content: ui.View(counter.View)})
 type Content interface {
@@ -49,7 +49,6 @@ func (w *Window) attachContent(content Content) {
 				w.native.TitleBarDoubleClicked()
 			}
 		},
-		Escape:        w.escape,
 		IsDark:        func() bool { return backend().Theme().IsDark() },
 		Preferences:   func() platform.Preferences { return backend().Theme().Preferences() },
 		Locale:        func() string { return App.Locale() },
@@ -88,9 +87,8 @@ func (w *Window) attachContent(content Content) {
 				}
 			})
 		},
-		PostMain:      postMain,
-		IsMainThread:  isMainThread,
-		PlaceWebViews: w.placeWebViews,
+		PostMain:     postMain,
+		IsMainThread: isMainThread,
 		PopupMenu: func(m *platform.Menu, x, y float64, chosen func(int)) {
 			pos := &platform.Point{X: int(math.Round(x)), Y: int(math.Round(y))}
 			menu := NewMenu(contentMenu(m, chosen))
@@ -158,10 +156,10 @@ func pageGet[T any](w *Window, fn func(n platform.Window) T) T {
 }
 
 // Invalidate redraws the window's Content, and looks again at its
-// vibrancy (SetVibrancy). It runs no view again: a native UI view shows
+// vibrancy (SetVibrancy). It runs no view again: the Content view shows
 // new state as the signals it reads change, set from a goroutine in
 // Update or Context.Post. It is safe from any goroutine; calls made
-// before the next frame make one frame. It does nothing for a web page.
+// before the next frame make one frame.
 func (w *Window) Invalidate() {
 	if !w.content || !w.invalidating.CompareAndSwap(false, true) {
 		return

@@ -9,14 +9,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/wenfang/guigo/ui/render/raster"
-	"github.com/wenfang/guigo/ui/state/reactive"
-	"github.com/wenfang/guigo/ui/render/scene"
-	"github.com/wenfang/guigo/ui/style"
-	"github.com/wenfang/guigo/ui/render/text"
 	"github.com/wenfang/guigo/i18n/link"
 	"github.com/wenfang/guigo/platform"
 	"github.com/wenfang/guigo/platform/transfer"
+	"github.com/wenfang/guigo/ui/render/raster"
+	"github.com/wenfang/guigo/ui/render/scene"
+	"github.com/wenfang/guigo/ui/render/text"
+	"github.com/wenfang/guigo/ui/state/reactive"
+	"github.com/wenfang/guigo/ui/style"
 )
 
 // Tester runs a view without a window, for tests: it lays out and paints
@@ -526,13 +526,6 @@ func (t *Tester) clickTarget(s string) (nodeID, error) {
 		if !t.reachable(r) {
 			continue
 		}
-		if taken, own := t.pageTakes(id, r); taken {
-			// A web view takes the press, whatever is over it.
-			if own {
-				return id, nil
-			}
-			continue
-		}
 		if _, under := e.hitUnder(r.Center()); under != 0 {
 			if bar, _, _ := e.barAt(under, r.Center()); bar != 0 {
 				// A scroll bar that shows takes the press.
@@ -581,12 +574,6 @@ func (t *Tester) rightClickTarget(s string) (nodeID, error) {
 	for _, id := range ids {
 		r := e.shownBox(id)
 		if !t.reachable(r) {
-			continue
-		}
-		if taken, own := t.pageTakes(id, r); taken {
-			if own {
-				return id, nil
-			}
 			continue
 		}
 		d := e.deepHit(r.Center())
