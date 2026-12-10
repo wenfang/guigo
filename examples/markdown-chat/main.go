@@ -5,10 +5,9 @@
 //
 //	go run ./examples/markdown-chat
 //
-// This headless copy renders one frame after a reply has finished streaming
-// to markdown-chat.png; the windowed original lives in
-// mygo/examples/markdown-chat, and the input and scroll interactions in
-// main_test.go.
+// The input and scroll interactions are in main_test.go; set
+// GUIGO_HEADLESS=1 to render one frame after a reply has finished streaming
+// to markdown-chat.png instead.
 package main
 
 import (
@@ -202,4 +201,5 @@ func main() {
 	app := newChat()
 	app.stream = true
 	demo.Run("markdown-chat", app.view, 820, 720)
+	demo.Wait()
 }

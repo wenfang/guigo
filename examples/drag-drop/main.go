@@ -4,10 +4,10 @@
 //
 // go run ./examples/drag-drop
 //
-// This headless copy renders the two panes each to its own PNG
-// (drag-drop-left.png, drag-drop-right.png); the windowed original lives in
-// mygo/examples/drag-drop, and the drag and drop interactions in
-// main_test.go.
+// Run opens two windows, Left and Right, side by side: drag a card between
+// them, or to another app, and drop files, text, and URLs from elsewhere.
+// The drag and drop interactions are in main_test.go; set GUIGO_HEADLESS=1
+// to render the two panes each to their own PNG instead.
 package main
 
 import (
@@ -158,8 +158,8 @@ func main() {
 		log.Fatal(err)
 	}
 	app := &demo{nextID: 2}
-	// The windowed original opens two windows side by side; headless, each
-	// pane renders on its own.
+	// The two windows open side by side; headless, each pane renders on
+	// its own.
 	for i, name := range []string{"Left", "Right"} {
 		p := &pane{
 			name:   name,
@@ -170,4 +170,5 @@ func main() {
 		}
 		example.Run("drag-drop-"+strings.ToLower(name), p.view, 440, 580)
 	}
+	example.Wait()
 }

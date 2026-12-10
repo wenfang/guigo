@@ -6,9 +6,8 @@
 //
 //	go run ./examples/chat-glow
 //
-// This headless copy renders one frame to chat-glow.png; the windowed
-// original lives in mygo/examples/chat-glow, and the send and stop
-// interactions in main_test.go.
+// The send and stop interactions are in main_test.go; set
+// GUIGO_HEADLESS=1 to render one frame to chat-glow.png instead.
 //
 // Each is a pattern of its own for an app, drawn by shaders written in Go
 // (package ui/shader): the edges' glow over the whole window, the
@@ -28,4 +27,5 @@ import (
 func main() {
 	a := newApp()
 	demo.Run("chat-glow", a.view, 860, 700)
+	demo.Wait()
 }

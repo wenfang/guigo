@@ -11,10 +11,9 @@
 // scene into a canvas, its brightest light blurred into a smaller one, and
 // both over the window with a lens's color fringes and a film's grain.
 // The scene renders at a resolution of its own, which drops while frames
-// come late and rises again once they keep up, as games do. This headless
-// copy renders one frame to blackhole.png; the windowed original lives in
-// mygo/examples/blackhole, and the drag and scroll interactions in
-// main_test.go.
+// come late and rises again once they keep up, as games do. The drag and
+// scroll interactions are in main_test.go; set GUIGO_HEADLESS=1 to render
+// one frame to blackhole.png instead.
 package main
 
 import (
@@ -24,4 +23,5 @@ import (
 func main() {
 	a := newApp()
 	demo.Run("blackhole", a.view, 1200, 760)
+	demo.Wait()
 }

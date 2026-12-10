@@ -183,4 +183,5 @@ func main() {
 	}
 	s := newWaveform(*mode, *samples)
 	demo.Run("chart-streaming", s.view, 1360, 800)
+	demo.Wait()
 }

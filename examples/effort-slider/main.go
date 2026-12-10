@@ -9,19 +9,19 @@
 // Drag the brain, click the track or press the arrow keys. The demo is a
 // web page, so the card draws as Chrome draws it: the system font without
 // font smoothing (Font.Antialiased), CSS's round corners, filter: blur()
-// on the letters of the level as they change.
-//
-// This headless copy renders one frame to effort-slider.png (in the
-// tester's light theme — the windowed original forces dark); it lives in
-// mygo/examples/effort-slider, and the drag and key interactions in
-// main_test.go.
+// on the letters of the level as they change. It is dark whatever the
+// system's appearance. The drag and key interactions are in main_test.go;
+// set GUIGO_HEADLESS=1 to render one frame to effort-slider.png instead.
 package main
 
 import (
+	"github.com/wenfang/guigo/app"
 	"github.com/wenfang/guigo/examples/internal/demo"
 )
 
 func main() {
+	app.Theme.SetSource(app.ThemeDark)
 	s := newSlider()
 	demo.Run("effort-slider", s.view, windowW, windowH)
+	demo.Wait()
 }

@@ -1,8 +1,7 @@
 // Timeline shows what a timeline is for: several tweens on one playhead,
-// arranged and controlled together. This headless copy renders the intro
-// after it has played out once to timeline.png; the windowed original lives
-// in mygo/examples/timeline, and the play, pause and scrub interactions in
-// main_test.go.
+// arranged and controlled together. The play, pause and scrub interactions
+// are in main_test.go; set GUIGO_HEADLESS=1 to render the intro after it has
+// played out once to timeline.png instead.
 //
 //	go run ./examples/timeline
 //
@@ -38,6 +37,7 @@ func newApp() *app { return &app{paused: ui.NewSignal(false), reverse: ui.NewSig
 func main() {
 	s := newApp()
 	demo.Run("timeline", s.view, windowW, windowH)
+	demo.Wait()
 }
 
 var (

@@ -13,9 +13,9 @@
 // (ui.OnFrame) paints the drawing anew while confetti flies, so hundreds
 // of pieces fly without building or laying out anything.
 //
-// This headless copy renders one frame after a burst has flown out to
-// confetti.png; the windowed original lives in mygo/examples/confetti,
-// and the picker and click interactions in main_test.go.
+// The picker and click interactions are in main_test.go; set
+// GUIGO_HEADLESS=1 to render one frame after a burst has flown out to
+// confetti.png instead.
 package main
 
 import (
@@ -27,4 +27,5 @@ const windowW, windowH = 980, 700
 func main() {
 	a := newApp()
 	demo.Run("confetti", a.view, windowW, windowH)
+	demo.Wait()
 }

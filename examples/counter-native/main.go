@@ -1,7 +1,7 @@
 // Counter-native is a counter in native UI: a window Guigo draws itself from
-// Go, with no web page. The arrow keys count too. This headless copy renders
-// one frame to counter-native.png; the windowed original lives in
-// mygo/examples/counter-native, and the clicks and keys in main_test.go.
+// Go, with no web page. The arrow keys count too. The clicks and keys are in
+// main_test.go; set GUIGO_HEADLESS=1 to render one frame to
+// counter-native.png instead.
 //
 //	go run ./examples/counter-native
 package main
@@ -41,4 +41,5 @@ func counter() {
 
 func main() {
 	demo.Run("counter-native", counter, 360, 260)
+	demo.Wait()
 }

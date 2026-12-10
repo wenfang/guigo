@@ -17,9 +17,8 @@
 // in sync. Its pictures reach the window's renderer where the decoder left
 // them, on the GPU.
 //
-// This headless copy renders one frame to video.png; the windowed original
-// lives in mygo/examples/video, and the play, seek and mute interactions in
-// main_test.go.
+// The play, seek and mute interactions are in main_test.go; set
+// GUIGO_HEADLESS=1 to render one frame to video.png instead.
 package main
 
 import (
@@ -202,4 +201,5 @@ func main() {
 		log.Fatal(err)
 	}
 	demo.Run("video", s.view, 640, 400)
+	demo.Wait()
 }
