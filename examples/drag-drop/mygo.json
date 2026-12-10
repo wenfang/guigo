@@ -1,0 +1,5 @@
+{
+  "name": "Guigo Drag Demo",
+  "identifier": "com.example.guigo.examples.drag-drop",
+  "out": "build"
+}
