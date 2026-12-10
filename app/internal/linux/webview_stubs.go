@@ -13,18 +13,18 @@ import (
 // half of the original was left out. These stubs keep *window a
 // platform.Window; each fails or answers as a page that never was.
 
-func (w *window) LoadURL(url string)                  { panic(errBuiltWithoutWebView) }
-func (w *window) LoadHTML(html, baseURL string)       { panic(errBuiltWithoutWebView) }
-func (w *window) LoadFile(path, readAccessDir string) { panic(errBuiltWithoutWebView) }
-func (w *window) Reload(ignoreCache bool)             { panic(errBuiltWithoutWebView) }
-func (w *window) StopLoading()                        {}
-func (w *window) GoBack()                             {}
-func (w *window) GoForward()                          {}
-func (w *window) CanGoBack() bool                     { return false }
-func (w *window) CanGoForward() bool                  { return false }
-func (w *window) URL() string                         { return "" }
-func (w *window) IsLoading() bool                     { return false }
-func (w *window) Eval(js string)                      { panic(errBuiltWithoutWebView) }
+func (w *window) LoadURL(url string)                           { panic(errBuiltWithoutWebView) }
+func (w *window) LoadHTML(html, baseURL string)                { panic(errBuiltWithoutWebView) }
+func (w *window) LoadFile(path, readAccessDir string)          { panic(errBuiltWithoutWebView) }
+func (w *window) Reload(ignoreCache bool)                      { panic(errBuiltWithoutWebView) }
+func (w *window) StopLoading()                                 {}
+func (w *window) GoBack()                                      {}
+func (w *window) GoForward()                                   {}
+func (w *window) CanGoBack() bool                              { return false }
+func (w *window) CanGoForward() bool                           { return false }
+func (w *window) URL() string                                  { return "" }
+func (w *window) IsLoading() bool                              { return false }
+func (w *window) Eval(js string)                               { panic(errBuiltWithoutWebView) }
 func (w *window) SetUserScripts(scripts []platform.UserScript) {}
 
 func (w *window) SetContentRules(lists []any) {}
@@ -33,13 +33,13 @@ func (w *window) CallAsyncFunction(body string, cb func(result string, err error
 	cb("", errBuiltWithoutWebView)
 }
 
-func (w *window) SetZoom(factor float64) {}
-func (w *window) Zoom() float64          { return 1 }
-func (w *window) SetUserAgent(ua string) {}
-func (w *window) UserAgent() string      { return "" }
-func (w *window) ProcessID() int         { return 0 }
-func (w *window) GPUProcessID() int      { return 0 }
-func (w *window) IsAudible() bool        { return false }
+func (w *window) SetZoom(factor float64)   {}
+func (w *window) Zoom() float64            { return 1 }
+func (w *window) SetUserAgent(ua string)   {}
+func (w *window) UserAgent() string        { return "" }
+func (w *window) ProcessID() int           { return 0 }
+func (w *window) GPUProcessID() int        { return 0 }
+func (w *window) IsAudible() bool          { return false }
 func (w *window) SetAudioMuted(muted bool) {}
 func (w *window) IsAudioMuted() bool       { return false }
 
@@ -63,7 +63,7 @@ func (w *window) PrintToPDF(opts platform.PDFOptions, cb func(pdf []byte, err er
 	cb(nil, errBuiltWithoutWebView)
 }
 
-func (w *window) Print()                 {}
+func (w *window) Print() {}
 
 // focusedWebView was a method of webview.go: the menu asked it for the
 // child window whose page has the keyboard. No page exists, so none.
